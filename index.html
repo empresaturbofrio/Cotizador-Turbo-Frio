@@ -404,7 +404,9 @@ function alCambiarFecha(iso){
 }
 
 /* ============ Vistas y opciones ============ */
+let editando=false;   // true solo mientras hay una cotización abierta en el editor
 function verVista(v){
+  if(v==='editor'&&!editando){nuevaCoti();return}   // sin cotización abierta: el editor empieza con una NUEVA
   const ed=v==='editor';
   $('vista-editor').style.display=ed?'block':'none';
   $('barra-controles').style.display=ed?'flex':'none';
@@ -552,6 +554,7 @@ async function guardarManual(){
   const r=await nubeGuardar();
   msg+=r.ok?`\n☁ Guardada en la nube${r.pdf?' (con PDF)':' (sin PDF: '+r.pdfErr+')'}.`:`\n⚠ No se pudo guardar en la nube: ${r.error}`;
   alert(msg);
+  editando=false;sucio=false;verVista('hist');
 }
 
 function resetCampos(){
@@ -570,14 +573,15 @@ function resetCampos(){
   setFormato('f1',false,[{c:'1',d:'',p:'0.00',t:'0.00'}]);
   toggleOpt();
 }
-function nuevaCoti(){
+function nuevaCoti(silencioso=false){
   if(sucio&&!confirm('Hay cambios sin guardar en la cotización actual.\n\n¿Descartarlos y crear una nueva?'))return;
   sucio=false;
   const l=getDB(),iso=hoyISO();idAct=Date.now().toString();
   $('cot-fecha-iso').value=iso;$('cot-fecha-txt').value=fechaLarga(iso);
   $('cot-dist').value=DEF.dist;$('cot-num').value=genNum(iso,l);
-  resetCampos();verVista('editor');
+  resetCampos();
   $('st-save').textContent='Nueva cotización (pulse 💾 Guardar para conservarla)';$('st-save').style.color='#475569';
+  if(!silencioso){editando=true;verVista('editor')}
 }
 function limpiarCoti(){
   if(!confirm('¿Limpiar esta cotización?\n\nSe borrarán empresa, materiales, montos y textos. Se conservan la fecha y el N° de cotización.'))return;
@@ -604,7 +608,7 @@ function cargarCoti(id,ver=true){
   (c.resumen&&c.resumen.length?c.resumen:[{conc:'Materiales y accesorios',val:'0.00'}]).forEach((r,i)=>addResFila(r.conc,r.val,i===0));
   setFormato(c.fmt==='f3'||!c.fmt?'f1':c.fmt,false,c.items||[]);
   toggleOpt();
-  if(ver)verVista('editor');
+  if(ver){editando=true;verVista('editor')}
   sucio=false;$('st-save').textContent='✓ Abierta';$('st-save').style.color='#1e7e34';
 }
 
@@ -623,9 +627,9 @@ async function delCoti(id){
   if(!confirm('¿Eliminar cotización?'))return;
   const l=getDB().filter(x=>x.id!==id);setDB(l);
   if(idAct===id){
-    sucio=false;
+    sucio=false;editando=false;
     if(l.length)cargarCoti(l[l.length-1].id,false);
-    else{nuevaCoti();verVista('hist')}
+    else nuevaCoti(true);
   }
   renderHist();
   const r=await nubeEliminar(id);
@@ -808,21 +812,21 @@ function tablaHTML(o){
     head=`<tr><th width="11%" style="${TH};width:11%">CANT.</th><th width="51%" style="${TH};width:51%">MATERIALES</th><th width="19%" style="${TH};width:19%">P/u $</th><th width="19%" style="${TH};width:19%">TOTAL $</th></tr>`;
     body=rows.map((x,i)=>`<tr bgcolor="${bg(i)}" style="background:${bg(i)}"><td style="${TD};text-align:center">${esc(x.c)}</td><td style="${TD}">${nl(x.d)}</td><td style="${TD};text-align:center">${mon(num(x.p))}</td><td style="${TD};text-align:center">${mon(r2(num(x.c)*num(x.p)))}</td></tr>`).join('');
   }
-  return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:12px"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;table-layout:fixed;border-collapse:collapse;margin-top:12px"><thead>${head}</thead><tbody>${body}</tbody></table>`;
 }
 function resumenHTML(o){
   const res=(o.resumen||[]);
   const sub=r2(res.reduce((a,r)=>a+num(r.val),0)),iva=o.onIva?r2(sub*0.13):0,tot=r2(sub+iva);
   const B='border-top:1px solid #d9d9d9;border-bottom:1px solid #d9d9d9';
   const base='padding:6px 10px;font-size:13.5px';
-  const line=(c,v)=>`<tr><td style="${base};${B};vertical-align:top">${nl(c)}</td><td width="28" style="${base};${B};width:28px;text-align:center;font-weight:bold">$</td><td width="130" style="${base};${B};width:130px;text-align:right;font-weight:bold">${mon(num(v))}</td></tr>`;
+  const line=(c,v)=>`<tr><td style="${base};${B};vertical-align:top">${nl(c)}</td><td width="28" style="${base};${B};width:28px;text-align:center;font-weight:bold">$</td><td width="130" style="${base};${B};width:130px;text-align:right;font-weight:bold;white-space:nowrap">${mon(num(v))}</td></tr>`;
   let h=res.filter(r=>String(r.conc||'').trim()||num(r.val)).map(r=>line(r.conc,r.val)).join('');
   const R='text-align:right;padding-right:16px';
-  h+=`<tr><td style="${base};${R};border-top:1.5px solid #000;font-weight:bold">SUBTOTAL</td><td style="${base};border-top:1.5px solid #000;text-align:center;font-weight:bold">$</td><td style="${base};border-top:1.5px solid #000;text-align:right;font-weight:bold">${mon(sub)}</td></tr>`;
-  if(o.onIva)h+=`<tr><td style="${base};${R}">IVA</td><td style="${base};text-align:center;font-weight:bold">$</td><td style="${base};text-align:right;font-weight:bold">${mon(iva)}</td></tr>`;
+  h+=`<tr><td style="${base};${R};border-top:1.5px solid #000;font-weight:bold">SUBTOTAL</td><td style="${base};border-top:1.5px solid #000;text-align:center;font-weight:bold">$</td><td style="${base};border-top:1.5px solid #000;text-align:right;font-weight:bold;white-space:nowrap">${mon(sub)}</td></tr>`;
+  if(o.onIva)h+=`<tr><td style="${base};${R}">IVA</td><td style="${base};text-align:center;font-weight:bold">$</td><td style="${base};text-align:right;font-weight:bold;white-space:nowrap">${mon(iva)}</td></tr>`;
   const T='border-top:1.5px solid #000;border-bottom:1.5px solid #000;font-weight:bold;font-size:14.5px;padding:6px 10px';
-  h+=`<tr><td style="${T};${R}">Total a cancelar</td><td bgcolor="#f4cccc" style="${T};background:#f4cccc;text-align:center">$</td><td bgcolor="#f4cccc" style="${T};background:#f4cccc;text-align:right">${mon(tot)}</td></tr>`;
-  return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:16px">${h}</table>`;
+  h+=`<tr><td style="${T};${R}">Total a cancelar</td><td bgcolor="#f4cccc" style="${T};background:#f4cccc;text-align:center">$</td><td bgcolor="#f4cccc" style="${T};background:#f4cccc;text-align:right;white-space:nowrap">${mon(tot)}</td></tr>`;
+  return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;table-layout:fixed;border-collapse:collapse;margin-top:16px"><colgroup><col><col width="28" style="width:28px"><col width="130" style="width:130px"></colgroup>${h}</table>`;
 }
 function cajaHTML(tit,txt){
   return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:12px"><tr><td bgcolor="#f8fafc" style="border-left:3px solid #1f4e78;background:#f8fafc;padding:8px 12px"><div style="font-weight:bold;font-size:13.5px;color:#1f4e78;text-decoration:underline;margin-bottom:4px">${esc(tit)}</div><div style="font-size:13px;line-height:1.45">${nl(txt)}</div></td></tr></table>`;
@@ -921,10 +925,13 @@ async function imprimir(){
 }
 
 /* --- PDF directo a la computadora --- */
+/* html2pdf crea un contenedor del ancho EXACTO útil de la página (página - márgenes, en pulgadas).
+   Si el documento es más ancho que eso, lo de la derecha se corta (por eso se cortaban los montos).
+   Por eso el ancho se calcula igual: pulgadas útiles x 96 px. */
 function pdfEl(o,im){
+  const pg=dimPag(o),wpx=Math.floor((pg.W-0.8)*96);
   const el=document.createElement('div');
-  const pg=dimPag(o),wpx=Math.round((pg.W-0.8)*98.7);   // misma escala de texto que en Carta
-  el.style.cssText=`width:${wpx}px;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif`;
+  el.style.cssText=`width:${wpx}px;box-sizing:border-box;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif`;
   el.innerHTML=docInner(o,im);
   return el;
 }
@@ -977,6 +984,22 @@ const NUBE_TABLA='cotizaciones',NUBE_BUCKET='cotizaciones-pdf';
 const nubeKey=id=>String(id).replace(/[^a-zA-Z0-9_-]/g,'_');
 const nubeMsg=e=>(e&&(e.message||e.error_description||e.error))||String(e);
 async function nubeSesion(){const {data:{session}}=await tfSupabase.auth.getSession();return session}
+/* Genera el PDF de la cotización o y lo sube al bucket. Devuelve la ruta en Storage (lanza error si falla). */
+async function nubeSubirPDF(o,ses){
+  if(typeof html2pdf==='undefined')throw new Error('no cargó el generador de PDF (revise la conexión a internet)');
+  const im=await getImgs();
+  const blob=await html2pdf().set(pdfOpt(o)).from(pdfEl(o,im)).outputPdf('blob');
+  const path=`${ses.user.id}/${nubeKey(o.id)}.pdf`;
+  const {error}=await tfSupabase.storage.from(NUBE_BUCKET).upload(path,blob,{contentType:'application/pdf',upsert:true});
+  if(error)throw error;
+  return path;
+}
+const nubeFila=(o,ses,path)=>{
+  const row={coti_id:o.id,user_id:ses.user.id,num:o.num,emp:o.emp,est:o.est,fmt:o.fmt,iso:o.iso,
+    total:parseFloat(String(o.totFmt).replace(/,/g,''))||0,data:o,updated_at:new Date().toISOString()};
+  if(path)row.pdf_url=path;           // solo se actualiza si el PDF se subió bien
+  return row;
+};
 async function nubeGuardar(){
   try{
     const ses=await nubeSesion();
@@ -984,21 +1007,8 @@ async function nubeGuardar(){
     const o=collect(),st=$('st-save');
     st.textContent='☁ Subiendo a la nube…';st.style.color='#475569';
     let path=null,pdfErr='';
-    if(typeof html2pdf==='undefined')pdfErr='no cargó el generador de PDF';
-    else{
-      try{
-        const im=await getImgs();
-        const blob=await html2pdf().set(pdfOpt(o)).from(pdfEl(o,im)).outputPdf('blob');
-        const p=`${ses.user.id}/${nubeKey(o.id)}.pdf`;
-        const {error}=await tfSupabase.storage.from(NUBE_BUCKET).upload(p,blob,{contentType:'application/pdf',upsert:true});
-        if(error)throw error;
-        path=p;
-      }catch(e){pdfErr=nubeMsg(e)}
-    }
-    const row={coti_id:o.id,user_id:ses.user.id,num:o.num,emp:o.emp,est:o.est,fmt:o.fmt,iso:o.iso,
-      total:parseFloat(String(o.totFmt).replace(/,/g,''))||0,data:o,updated_at:new Date().toISOString()};
-    if(path)row.pdf_url=path;           // solo se actualiza si el PDF se subió bien
-    const {error}=await tfSupabase.from(NUBE_TABLA).upsert(row,{onConflict:'coti_id'});
+    try{path=await nubeSubirPDF(o,ses)}catch(e){pdfErr=nubeMsg(e)}
+    const {error}=await tfSupabase.from(NUBE_TABLA).upsert(nubeFila(o,ses,path),{onConflict:'coti_id'});
     if(error)throw error;
     st.textContent=`✓ ${o.num} guardada en la nube`;st.style.color='#1e7e34';
     return{ok:true,pdf:!!path,pdfErr};
@@ -1020,17 +1030,30 @@ async function nubeEliminar(id){
     return{ok:true};
   }catch(e){return{ok:false,error:nubeMsg(e)}}
 }
+function abrirURL(u){const w=window.open(u,'_blank');if(!w)location.href=u}
 async function verPDFNube(id){
   try{
     const ses=await nubeSesion();if(!ses){alert('Inicie sesión primero.');return}
-    const {data:rows,error}=await tfSupabase.from(NUBE_TABLA).select('pdf_url').eq('coti_id',id).limit(1);
+    const {data:rows,error}=await tfSupabase.from(NUBE_TABLA).select('pdf_url,data').eq('coti_id',id).limit(1);
     if(error)throw error;
-    const p=rows&&rows[0]&&rows[0].pdf_url;
-    if(!p){alert('Esta cotización aún no tiene PDF en la nube.\n\nÁbrala y pulse "Guardar" para subirlo.');return}
-    const {data,error:e2}=await tfSupabase.storage.from(NUBE_BUCKET).createSignedUrl(p,300);
-    if(e2)throw e2;
-    window.open(data.signedUrl,'_blank');
-  }catch(e){alert('No se pudo abrir el PDF: '+nubeMsg(e))}
+    const row=rows&&rows[0],p=row&&row.pdf_url;
+    let motivo=p?'':'Esta cotización todavía no tiene PDF en la nube.';
+    if(p){
+      const {data,error:e2}=await tfSupabase.storage.from(NUBE_BUCKET).createSignedUrl(p,300);
+      if(!e2&&data&&data.signedUrl){abrirURL(data.signedUrl);return}
+      motivo='El PDF no se encuentra en la nube ('+nubeMsg(e2)+').';
+    }
+    // No existe en Storage: se genera de nuevo con los datos de la cotización y se sube
+    const o=getDB().find(x=>x.id===id)||(row&&row.data);
+    if(!o){alert(motivo+'\n\nNo se encontraron los datos de la cotización para volver a generarlo.');return}
+    if(!confirm(motivo+'\n\n¿Generarlo ahora y subirlo a la nube?'))return;
+    const path=await nubeSubirPDF(o,ses);
+    const {error:e3}=await tfSupabase.from(NUBE_TABLA).upsert(nubeFila(o,ses,path),{onConflict:'coti_id'});
+    if(e3)throw e3;
+    const {data:d2,error:e4}=await tfSupabase.storage.from(NUBE_BUCKET).createSignedUrl(path,300);
+    if(e4)throw e4;
+    abrirURL(d2.signedUrl);
+  }catch(e){alert('No se pudo abrir el PDF: '+nubeMsg(e)+'\n\nSi el mensaje habla de permisos o de "bucket", ejecute de nuevo el archivo supabase_setup.sql en Supabase (SQL Editor).')}
 }
 /* Trae de la nube las cotizaciones que este equipo no tenga */
 async function nubePull(){
@@ -1048,7 +1071,8 @@ async function nubePull(){
 window.onload=()=>{
   verImgs();driveInit();nubePull();
   const l=getDB();$('cnt-h').textContent=l.length;
-  l.length?cargarCoti(l[l.length-1].id):nuevaCoti();
+  nuevaCoti(true);        // borrador en blanco listo, pero el editor NO se abre
+  verVista('hist');       // primer plano: el Historial
   autoAll();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(autoAll);
 };
