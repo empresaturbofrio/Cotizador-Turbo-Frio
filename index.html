@@ -76,6 +76,8 @@ textarea.tf-contact-input,textarea.tf-cli-in{resize:none;overflow:hidden;display
 .res-conc input{width:100%;border:1px solid transparent;background:transparent;font-size:13.5px}
 .res-conc textarea{width:100%;border:1px solid transparent;background:transparent;font-size:13.5px;resize:none;overflow:hidden;line-height:1.35;display:block}
 #res-body td{vertical-align:top}
+.btn-mv{background:#eef3f9;color:#1f4e78;border:1px solid #c9d6e4;border-radius:3px;width:22px;height:22px;margin-left:2px;cursor:pointer;font-size:10px;line-height:1;padding:0}
+.btn-mv:hover{background:#1f4e78;color:#fff}
 .res-sym{width:28px;text-align:center;font-weight:bold}
 .res-val{width:130px;text-align:right;font-weight:bold}
 .res-val input{width:100%;text-align:right;border:1px solid transparent;background:transparent;font-size:13.5px;font-weight:bold}
@@ -121,6 +123,73 @@ input:focus,textarea:focus,.rich:focus{background:#f8fafc!important;border-color
 #tf-login button{width:100%;padding:12px;border:0;border-radius:6px;background:#1f4e78;color:white;font-weight:bold;font-size:15px}
 #tf-login-msg{font-size:13px;color:#b91c1c;margin-top:12px;white-space:pre-wrap}
 #tf-account{font-size:11px;color:#475569;display:flex;align-items:center;gap:6px;flex-wrap:wrap}#tf-account button{border:1px solid #cbd5e1;background:#f8fafc;padding:5px 8px;border-radius:5px}
+
+/* ===== Toque de color por apartado (solo pantalla; impresión, PDF y Word no cambian) ===== */
+body{background:linear-gradient(180deg,#dcebfa,#eef2f7 260px)}
+.topbar{border-top:5px solid #0b5cab}
+.subbar{border-top:5px solid #7b3fc4}
+#nav-editor{background:#e3effb;color:#0b5cab;border-color:#0b5cab}
+#nav-editor.active{background:#0b5cab;color:#fff}
+#nav-editor::before{content:"📝 "}
+#nav-hist{background:#dff3f3;color:#0f8b8d;border-color:#0f8b8d}
+#nav-hist.active{background:#0f8b8d;color:#fff}
+#nav-hist::before{content:"📚 "}
+.btn-new{background:#1e8e5a}
+.btn-new::before{content:"✨ "}
+.btn-save{background:#0b5cab}
+.btn-print{background:#7b3fc4}
+.btn-pdf{background:#c0392b}
+.btn-new,.btn-save,.btn-print,.btn-pdf,.btn-word,.btn-clear,.btn-drive,.btn-bkp{box-shadow:0 2px 4px rgba(0,0,0,.18);transition:filter .15s,transform .1s}
+.btn-new:hover,.btn-save:hover,.btn-print:hover,.btn-pdf:hover,.btn-word:hover,.btn-clear:hover,.btn-drive:hover,.btn-bkp:hover{filter:brightness(.9)}
+.btn-new:active,.btn-save:active,.btn-print:active,.btn-pdf:active,.btn-word:active{transform:translateY(1px)}
+.fmt-tabs{background:#fdecd9;border-left:4px solid #c2570a;padding:8px 10px;border-radius:6px}
+.fmt-tabs>span:first-child{color:#8f3f06!important}
+.fmt-tabs>span:first-child::before{content:"📋 "}
+.fmt-tabs .tab-btn{background:#fff;color:#c2570a;border-color:#e8b88a}
+.fmt-tabs .tab-btn.active{background:#c2570a;color:#fff;border-color:#c2570a}
+.subbar .opt-row{background:#e1f4ea;border:none;border-left:4px solid #1e8e5a;padding:8px 10px;border-radius:6px;color:#14683f}
+.opt-row>span:first-child{color:#14683f!important}
+.opt-row>span:first-child::before{content:"👁 "}
+.pag-row{background:#efe6fa;border:none;border-left:4px solid #7b3fc4;padding:8px 10px;border-radius:6px;color:#55289a}
+.pag-row>span:first-child::before{content:"📄 "}
+.hist-panel{border-top:5px solid #0f8b8d}
+.hist-head h2{color:#0f8b8d!important}
+.hist-head h2::before{content:"📚 "}
+.hist-table th{background:#0f8b8d}
+.hist-table tbody tr:hover{background:#e0f4f4}
+.btn-open,.btn-bkp{background:#0f8b8d}
+#tf-login{background:linear-gradient(160deg,#dcebfa,#eef2f7)}
+#tf-login .panel{border-top:5px solid #c0392b}
+#tf-login h2::before{content:"🔐 "}
+#tf-login button{background:linear-gradient(100deg,#0b5cab,#0f8b8d)}
+@media screen{
+  .sheet{border-top:5px solid #0b5cab;border-radius:0 0 8px 8px}
+  .tf-header{border-bottom:3px solid #0b5cab;padding-bottom:14px}
+  body .tf-client,#box-det,#box-tabla,#box-comp,body .tf-terms,body .tf-nota{position:relative;margin-top:28px;padding:18px 12px 10px;border-radius:8px;border-left:4px solid var(--ac);background:var(--acl)}
+  body .tf-client::before,#box-det::before,#box-tabla::before,#box-comp::before,body .tf-terms::before,body .tf-nota::before{position:absolute;top:-12px;left:10px;background:var(--ac);color:#fff;font-size:11px;font-weight:bold;padding:3px 11px;border-radius:999px;z-index:1;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  body .tf-client{--ac:#1e8e5a;--acl:#f2fbf6}.tf-client::before{content:"👤 Datos del cliente"}
+  #box-det{--ac:#0f8b8d;--acl:#f0fafa}#box-det::before{content:"🧾 Detalle de materiales"}
+  #box-tabla{--ac:#0b5cab;--acl:#f1f7fd}#box-tabla::before{content:"📦 Tabla de cotización"}
+  #box-comp{--ac:#c2570a;--acl:#fff6ec}#box-comp::before{content:"🛠 Qué comprende"}
+  body .tf-terms{--ac:#c0392b;--acl:#fff3f1}.tf-terms::before{content:"📜 Términos y condiciones"}
+  body .tf-nota{--ac:#b7791f;--acl:#fffaec}.tf-nota::before{content:"📌 Nota"}
+  #box-tabla .btn-add{background:#0b5cab}
+  .sec-lbl{display:inline-block;margin-top:24px;background:#7b3fc4;color:#fff;font-size:11px;font-weight:bold;padding:3px 11px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .sec-lbl+.tf-resumen{margin-top:6px}
+  .tf-resumen~.btn-add{background:#7b3fc4}
+  .btn-mv:hover{background:#7b3fc4;border-color:#7b3fc4}
+  .btn-del{border-radius:50%}
+}
+/* ===== Historial: tabla completa, sin cortes ===== */
+.hist-panel{max-width:1180px;padding:26px 28px;overflow-x:auto}
+.hist-table{min-width:880px}
+.hist-table th,.hist-table td{vertical-align:middle}
+.hist-table td:nth-child(1),.hist-table td:nth-child(2),.hist-table td:nth-child(4),.hist-table td:nth-child(5),.hist-table td:nth-child(6),.hist-table th{white-space:nowrap}
+.hist-table td:nth-child(3){min-width:260px}
+.hist-table td:nth-child(6){display:table-cell}
+.hist-table td:nth-child(6) button{margin:2px 3px 2px 0;vertical-align:middle}
+.hist-table td:nth-child(6) .btn-del-h{margin-left:0}
+.hist-search{width:260px}
 </style>
 </head>
 <body>
@@ -234,6 +303,7 @@ input:focus,textarea:focus,.rich:focus{background:#f8fafc!important;border-color
     <textarea id="comp-txt" rows="3" oninput="autoH(this);save()"></textarea>
   </div>
 
+  <div class="sec-lbl no-print">💲 Resumen de costos</div>
   <table class="tf-resumen">
     <tbody id="res-body"></tbody>
     <tfoot>
@@ -243,6 +313,7 @@ input:focus,textarea:focus,.rich:focus{background:#f8fafc!important;border-color
     </tfoot>
   </table>
   <button class="btn-add no-print" onclick="addResFila();calc();save()">+ Agregar fila al resumen</button>
+  <button class="btn-add no-print" onclick="addResFila('','0.00',false,true);calc();save()" title="La nueva fila queda en primer lugar. Puedes moverla con ▲▼">+ Agregar fila arriba</button>
 
   <div class="tf-terms" id="box-term">
     <input type="text" id="term-tit" value="Términos y Condiciones:" oninput="save()">
@@ -432,7 +503,7 @@ function leerItems(){
 }
 function leerRes(){
   return [...document.querySelectorAll('#res-body tr')].map((tr,i)=>({
-    esMat:i===0,conc:tr.querySelector('.rc')?.value??'',val:tr.querySelector('.rv')?.value??'0.00'
+    esMat:tr.querySelector('#rv-mat')!==null,conc:tr.querySelector('.rc')?.value??'',val:tr.querySelector('.rv')?.value??'0.00'
   }));
 }
 function setFormato(f,sv=true,pre=null){
@@ -468,12 +539,19 @@ function addFila(c='1',d='',p='0.00',t='0.00'){
   $('t-body').appendChild(tr);
   autoH(tr.querySelector('.id'));
 }
-function addResFila(conc='',val='0.00',pri=false){
+const MV='<td class="no-print" style="border:none;width:50px;white-space:nowrap"><button type="button" class="btn-mv" title="Subir" onclick="moverRes(this,-1)">▲</button><button type="button" class="btn-mv" title="Bajar" onclick="moverRes(this,1)">▼</button></td>';
+function moverRes(b,d){
+  const tr=b.closest('tr'),o=d<0?tr.previousElementSibling:tr.nextElementSibling;
+  if(!o)return;
+  d<0?tr.parentNode.insertBefore(tr,o):tr.parentNode.insertBefore(o,tr);
+  calc();save();
+}
+function addResFila(conc='',val='0.00',pri=false,arriba=false){
   const tr=document.createElement('tr');
   tr.innerHTML=pri
-    ?`<td class="res-conc"><textarea class="rc" rows="1" oninput="autoH(this);save()">${esc(conc||'Materiales y accesorios')}</textarea></td><td class="res-sym">$</td><td class="res-val"><input type="number" class="rv" id="rv-mat" value="${esc(val)}" step="0.01" onfocus="limpiarNum(this)" onblur="restaurarNum(this,2);calc();save()" oninput="calc();save()"></td><td class="no-print" style="border:none;width:30px"></td>`
-    :`<td class="res-conc"><textarea class="rc" rows="1" placeholder="Ej: Mano de obra, equipo, instalación..." oninput="autoH(this);save()">${esc(conc)}</textarea></td><td class="res-sym">$</td><td class="res-val"><input type="number" class="rv" value="${esc(val)}" step="0.01" onfocus="limpiarNum(this)" onblur="restaurarNum(this,2);calc();save()" oninput="calc();save()"></td><td class="no-print" style="border:none;width:30px;text-align:center"><button class="btn-del" onclick="this.closest('tr').remove();calc();save()">✕</button></td>`;
-  $('res-body').appendChild(tr);
+    ?`<td class="res-conc"><textarea class="rc" rows="1" oninput="autoH(this);save()">${esc(conc||'Materiales y accesorios')}</textarea></td><td class="res-sym">$</td><td class="res-val"><input type="number" class="rv" id="rv-mat" value="${esc(val)}" step="0.01" onfocus="limpiarNum(this)" onblur="restaurarNum(this,2);calc();save()" oninput="calc();save()"></td><td class="no-print" style="border:none;width:30px"></td>${MV}`
+    :`<td class="res-conc"><textarea class="rc" rows="1" placeholder="Ej: Mano de obra, equipo, instalación..." oninput="autoH(this);save()">${esc(conc)}</textarea></td><td class="res-sym">$</td><td class="res-val"><input type="number" class="rv" value="${esc(val)}" step="0.01" onfocus="limpiarNum(this)" onblur="restaurarNum(this,2);calc();save()" oninput="calc();save()"></td><td class="no-print" style="border:none;width:30px;text-align:center"><button class="btn-del" onclick="this.closest('tr').remove();calc();save()">✕</button></td>${MV}`;
+  arriba?$('res-body').prepend(tr):$('res-body').appendChild(tr);
   autoH(tr.querySelector('.rc'));
 }
 
@@ -605,7 +683,7 @@ function cargarCoti(id,ver=true){
   $('chk-term').checked=c.onTerm!==false;$('term-tit').value=c.termTit||'Términos y Condiciones:';setTerm(c.termTxt||'');
   $('chk-iva').checked=c.onIva!==false;
   $('res-body').innerHTML='';
-  (c.resumen&&c.resumen.length?c.resumen:[{conc:'Materiales y accesorios',val:'0.00'}]).forEach((r,i)=>addResFila(r.conc,r.val,i===0));
+  (()=>{const L=(c.resumen&&c.resumen.length)?c.resumen:[{conc:'Materiales y accesorios',val:'0.00',esMat:true}];const hay=L.some(x=>x.esMat===true);L.forEach((r,i)=>addResFila(r.conc,r.val,hay?r.esMat===true:i===0));})();
   setFormato(c.fmt==='f3'||!c.fmt?'f1':c.fmt,false,c.items||[]);
   toggleOpt();
   if(ver){editando=true;verVista('editor')}
