@@ -271,6 +271,70 @@ body{height:100vh;height:100dvh;overflow:hidden;padding:0;display:flex;flex-dire
 [data-sty]:focus{outline:none;background:#f8fafc;box-shadow:inset 0 0 0 1px #2e75b6}
 .fmtbar #rt-size{min-width:78px}
 .fmtbar #rt-case{width:62px;font-weight:bold}
+
+/* ===== Estado de la carpeta de respaldo: ahora bien visible ===== */
+.tb-sub #st-drive{background:#22c55e;color:#052e16;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:bold;box-shadow:0 1px 4px rgba(0,0,0,.3);border:1px solid #16a34a}
+.tb-sub #st-drive.ok{background:#22c55e;color:#052e16;border-color:#16a34a}
+.tb-sub #st-drive.warn{background:#fbbf24;color:#451a03;border-color:#d97706}
+.tb-sub #st-drive.bad{background:#f87171;color:#450a0a;border-color:#dc2626}
+.tb-sub #st-drive:empty{display:none}
+
+/* ===== Botón Cerrar ===== */
+.topbar .btn-cerrar{background:#c0392b;border-color:#fff;color:#fff;font-weight:bold}
+.topbar .btn-cerrar:hover{background:#a52d20}
+
+/* ===== Pestañas de Reportes ===== */
+#nav-rep{background:#efe6fa;color:#7b3fc4;border-top-color:#7b3fc4}
+#nav-rep.active{background:#fff;color:#7b3fc4;border-color:#d6dee8;border-top-color:#7b3fc4}
+#nav-rep::before{content:"📄 "}
+#nav-rephist{background:#fdecd9;color:#c2570a;border-top-color:#c2570a}
+#nav-rephist.active{background:#fff;color:#c2570a;border-color:#d6dee8;border-top-color:#c2570a}
+#nav-rephist::before{content:"🗂 "}
+
+/* ===== Barra de opciones del reporte ===== */
+#barra-reporte .rp-meta{background:#efe6fa;border-left:4px solid #7b3fc4;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-radius:6px;font-size:12.5px;font-weight:bold;color:#55289a}
+#barra-reporte .rp-meta>span:first-child::before{content:"📝 "}
+#barra-reporte .rp-meta label{display:flex;align-items:center;gap:6px}
+#barra-reporte input[type=text],#barra-reporte input[type=date],#barra-reporte select{font-size:12.5px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#000}
+#rp-titulo{width:260px}
+
+/* ===== Hoja del reporte (como Word) ===== */
+#vista-reporte.sheet{padding:0;max-width:none;width:var(--rp-w,816px);position:relative;background:#fff;border-top:5px solid #7b3fc4;border-radius:0 0 4px 4px;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.rp-page{box-sizing:border-box;min-height:var(--rp-h,1056px);padding:.4in .4in .5in .4in;font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.45;color:#000}
+.rp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.35}
+.rp-head-l{width:60%}
+.rp-head-r{width:36%;text-align:center;display:flex;flex-direction:column;align-items:stretch}
+.rp-logo{cursor:pointer;margin-bottom:6px;text-align:center}
+.rp-logo img{display:inline-block;max-width:190px;max-height:85px}
+#vista-reporte .rp-emp{font-size:18px;font-weight:bold;color:#111;margin-bottom:10px}
+#vista-reporte .rp-lbl{font-weight:bold;color:#1f3864;border-bottom:1.5px solid #8ea9db!important;padding:3px 0;text-align:left}
+#vista-reporte .rp-val{text-align:center;padding:3px 2px}
+#vista-reporte .rp-dest{margin-top:28px}
+#vista-reporte .rp-body{margin-top:22px;text-align:justify;min-height:9em}
+.rp-keep{margin-top:70px;padding:0 4px;font-family:Arial,Helvetica,sans-serif;font-size:13.5px;line-height:1.35}
+.rp-sigs{display:flex;justify-content:space-between;gap:14%}
+.rp-sig{flex:1;min-width:0}
+.rp-sig-ln{display:flex;align-items:flex-end;gap:4px}
+.rp-sig-ln b{font-size:14px}
+#vista-reporte .rp-ln{flex:1;min-height:1.45em;text-align:center;border-bottom:1.5px solid #000}
+#vista-reporte .rp-cap{text-align:center;font-weight:bold;margin-top:5px;min-height:2.7em}
+.rp-stamp{text-align:center;margin-top:8px;cursor:pointer}
+.rp-stamp img{max-width:240px;max-height:100px;mix-blend-mode:multiply}
+#vista-reporte .rf:focus{background:#f6faff!important;border-color:transparent!important;box-shadow:0 0 0 1px #9ec1e8}
+#vista-reporte .rp-ln:focus{border-bottom-color:#000!important}
+#rp-guias{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none}
+.rp-pb{position:absolute;left:0;right:0;border-top:2px dashed #8fa3bd}
+.rp-pb span{position:absolute;right:8px;top:-9px;background:#fff;padding:0 8px;font:bold 10px Arial,sans-serif;color:#64748b}
+
+/* ===== Reportes guardados ===== */
+#vista-rephist{border-top-color:#c2570a}
+#vista-rephist .hist-head h2{color:#c2570a!important}
+#vista-rephist .hist-head h2::before{content:"🗂 "}
+#vista-rephist .hist-table th{background:#c2570a}
+#vista-rephist .hist-table tbody tr:hover{background:#fff1e3}
+#vista-rephist .btn-open{background:#c2570a}
+#vista-rephist .hist-table td:nth-child(3){min-width:240px}
+#vista-rephist .hist-table td:nth-child(4){white-space:nowrap}
 </style>
 </head>
 <body>
@@ -287,19 +351,22 @@ body{height:100vh;height:100dvh;overflow:hidden;padding:0;display:flex;flex-dire
     <div class="tb-sub"><span id="st-save" style="font-size: 12px; color: rgb(71, 85, 105); font-weight: bold;">Nueva cotización (pulse 💾 Guardar para conservarla)</span><span id="st-drive">☁ COTIZACIONES RESPALDO</span><span id="tf-account" class="no-print"></span></div>
   </div>
   <div class="tb-actions">
-    <button class="btn-new" onclick="nuevaCoti()">+ Nueva</button>
+    <button class="btn-new" onclick="accNueva()">+ Nueva</button>
+    <button class="btn-cerrar" id="btn-cerrar" onclick="accCerrar()" title="Cierra lo que tienes abierto sin guardar cambios nuevos" style="display:none">✕ Cerrar</button>
     <button class="btn-drive" id="btn-drive" onclick="botonDrive()" title="Guarda cada cotización (PDF + respaldo) en una carpeta de Google Drive">☁ Drive ✓</button>
-    <button class="btn-clear" onclick="limpiarCoti()" title="Borra el contenido de esta cotización">🧹 Limpiar</button>
-    <button class="btn-save" onclick="guardarManual()">💾 Guardar</button>
-    <button class="btn-print" onclick="imprimir()">🖨 Imprimir</button>
-    <button class="btn-pdf" onclick="guardarPDF()" title="Descarga el PDF en la computadora">⬇ PDF</button>
-    <button class="btn-word" onclick="guardarWord()" title="Descarga el documento para Word">⬇ Word</button>
+    <button class="btn-clear" onclick="accLimpiar()" title="Borra el contenido de lo que tienes abierto">🧹 Limpiar</button>
+    <button class="btn-save" onclick="accGuardar()">💾 Guardar</button>
+    <button class="btn-print" onclick="accImprimir()">🖨 Imprimir</button>
+    <button class="btn-pdf" onclick="accPDF()" title="Descarga el PDF en la computadora">⬇ PDF</button>
+    <button class="btn-word" onclick="accWord()" title="Descarga el documento para Word">⬇ Word</button>
   </div>
 </div>
 <div id="top-static">
 <div class="tabsrow nav-tabs no-print">
   <button class="nav-btn" id="nav-editor" onclick="verVista('editor')">Editor de Cotización</button>
   <button class="nav-btn active" id="nav-hist" onclick="verVista('hist')">Historial Guardado (<span id="cnt-h">0</span>)</button>
+  <button class="nav-btn" id="nav-rep" onclick="verVista('rep')">Editor de Reportes</button>
+  <button class="nav-btn" id="nav-rephist" onclick="verVista('rephist')">Reportes Guardados (<span id="cnt-r">0</span>)</button>
   <button type="button" class="opts-toggle" id="btn-opts" onclick="toggleOpts()" title="Ocultar o mostrar las opciones del documento" style="display: none;">⚙ Ocultar opciones ▴</button>
 </div>
 <div class="fmtbar no-print off" id="fmt-global" style="display: none;">
@@ -345,6 +412,43 @@ body{height:100vh;height:100dvh;overflow:hidden;padding:0;display:flex;flex-dire
     <span id="pag-info" style="font-weight:normal;color:#475569">21.59 x 27.94 cm</span>
   </div>
 </div>
+<div class="subbar no-print" id="barra-reporte" style="display:none">
+  <div class="rp-meta">
+    <span>Datos del reporte:</span>
+    <label>Título <input type="text" id="rp-titulo" placeholder="Ej: Solicitud de garantía compresor" oninput="save()"></label>
+    <label>Fecha <input type="date" id="rp-fecha-iso" onchange="repAlFecha(this.value)"></label>
+    <label>Plantilla
+      <select id="rp-tpl" onchange="repPlantilla(this.value)">
+        <option value="">Elegir…</option>
+        <option value="blanco">Carta en blanco</option>
+        <option value="garantia">Solicitud de garantía</option>
+        <option value="servicio">Reporte de servicio</option>
+      </select>
+    </label>
+  </div>
+  <div class="opt-row" style="display:none">
+    <span style="color:#475569">Mostrar:</span>
+    <label><input type="checkbox" id="rp-chk-logo" checked onchange="repToggle();save()"> Logo</label>
+    <label><input type="checkbox" id="rp-chk-firmas" checked onchange="repToggle();save()"> Firmas</label>
+    <label><input type="checkbox" id="rp-chk-sello" checked onchange="repToggle();save()"> Sello</label>
+    <label>Letra
+      <select id="rp-fuente" onchange="repFuente();save()">
+        <option value="times">Times New Roman</option>
+        <option value="arial">Arial</option>
+        <option value="calibri">Calibri</option>
+      </select>
+    </label>
+  </div>
+  <div class="pag-row">
+    <span>Tamaño de página:</span>
+    <select id="rp-sel-pag" onchange="repCambiarPagina()"></select>
+    <select id="rp-sel-ori" onchange="repCambiarPagina()">
+      <option value="v">Vertical</option>
+      <option value="h">Horizontal</option>
+    </select>
+    <span id="rp-pag-info" style="font-weight:normal;color:#475569">21.59 x 27.94 cm</span>
+  </div>
+</div>
 </div>
 <div id="doc-scroll">
 <main class="sheet" id="vista-editor" style="display: none;">
@@ -352,7 +456,7 @@ body{height:100vh;height:100dvh;overflow:hidden;padding:0;display:flex;flex-dire
     <div class="tf-company">
       <div class="rf" id="emp-nom" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)">AIRE ACONDICIONADO Y REFRIGERACIÓN</div>
       <div class="tf-contact-row"><div class="tf-icon">📍</div><textarea rows="1" class="tf-contact-input" id="emp-dir" oninput="autoH(this);save()" style="height: 28px;">Lotificación Santa Marta, Pol.1, Lote # 10, Kilómetro 14</textarea></div>
-      <div class="tf-contact-row"><div class="tf-icon">📞</div><input type="text" class="tf-contact-input" id="emp-tel" value="+ 503 7701 2602" oninput="save()"></div>
+      <div class="tf-contact-row"><div class="tf-icon">📞</div><input type="text" class="tf-contact-input" id="emp-tel" value="+ 503 25324617" oninput="save()"></div>
       <div class="tf-contact-row"><div class="tf-icon">✉</div><input type="text" class="tf-contact-input" id="emp-mail" value="turbo-frio@hotmail.com / turbo_frio@yahoo.com" oninput="save()"></div>
     </div>
     <div class="tf-right">
@@ -446,6 +550,40 @@ Técnico Supervisor</div>
   </div>
 </main>
 
+<main class="sheet" id="vista-reporte" style="display:none">
+  <div class="rp-page" id="rp-page">
+    <div class="rp-head">
+      <div class="rp-head-l">
+        <div class="rf rp-emp" id="rp-emp" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+        <div class="tf-contact-row"><div class="tf-icon">📍</div><div class="rf tf-contact-input" id="rp-dir" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+        <div class="tf-contact-row"><div class="tf-icon">📞</div><div class="rf tf-contact-input" id="rp-tel" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+        <div class="tf-contact-row"><div class="tf-icon">✉</div><div class="rf tf-contact-input" id="rp-mail" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+      </div>
+      <div class="rp-head-r">
+        <div class="rp-logo" id="rp-box-logo" onclick="document.getElementById('in-logo').click()" title="Clic para cambiar logo"><img id="rp-img-logo" alt="Logo"></div>
+        <div class="rf rp-lbl" id="rp-lbl-fecha" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+        <div class="rf rp-val" id="rp-fecha" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+        <div class="rf rp-val" id="rp-dist" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+      </div>
+    </div>
+    <div class="rf rp-dest" id="rp-dest" contenteditable="true" spellcheck="true" data-ph="Estimado(a): " oninput="rfIn(this)"></div>
+    <div class="rf rp-body" id="rp-body" contenteditable="true" spellcheck="true" data-ph="Escriba aquí el contenido del reporte…" oninput="rfIn(this)"></div>
+    <div class="rp-keep" id="rp-keep">
+      <div class="rp-sigs" id="rp-sigs">
+        <div class="rp-sig">
+          <div class="rp-sig-ln"><b>F.</b><div class="rf rp-ln" id="rp-f1" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+          <div class="rf rp-cap" id="rp-c1" contenteditable="true" spellcheck="true" oninput="rfIn(this)"></div>
+        </div>
+        <div class="rp-sig">
+          <div class="rp-sig-ln"><b>F.</b><div class="rf rp-ln" id="rp-f2" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+          <div class="rf rp-cap" id="rp-c2" contenteditable="true" spellcheck="true" oninput="rfIn(this)"></div>
+        </div>
+      </div>
+      <div class="rp-stamp" id="rp-stamp" onclick="document.getElementById('in-sello').click()" title="Clic para cambiar sello"><img id="rp-img-sello" alt="Sello"></div>
+    </div>
+  </div>
+  <div id="rp-guias"></div>
+</main>
 <section class="hist-panel" id="vista-hist" style="display: block;">
   <div class="hist-head">
     <h2 style="color:#1f4e78;font-size:18px">Historial de Cotizaciones Guardadas</h2>
@@ -460,6 +598,19 @@ Técnico Supervisor</div>
   <table class="hist-table">
     <thead><tr><th>Fecha</th><th>N° Cotización</th><th>Empresa / Cliente</th><th>Formato</th><th>Total</th><th>Acciones</th></tr></thead>
     <tbody id="hist-body"></tbody>
+  </table>
+</section>
+<section class="hist-panel" id="vista-rephist" style="display:none">
+  <div class="hist-head">
+    <h2 style="font-size:18px">Reportes Guardados</h2>
+    <div class="hist-tools">
+      <input type="text" class="hist-search" id="rp-buscador" placeholder="Buscar título, fecha, destinatario..." oninput="repRenderHist()">
+      <button class="btn-bkp" id="btn-rbkp-pdf" style="background:#b91c1c" onclick="repExpBkpPDF()" title="ZIP con un PDF por cada reporte">⬇ Respaldo PDF</button>
+    </div>
+  </div>
+  <table class="hist-table">
+    <thead><tr><th>Fecha</th><th>Título</th><th>Destinatario</th><th>Acciones</th></tr></thead>
+    <tbody id="rep-hist-body"></tbody>
   </table>
 </section>
 </div>
@@ -501,6 +652,8 @@ async function tfLogout(){await tfSupabase.auth.signOut();document.getElementByI
 /* ============ Constantes y utilidades ============ */
 const DB='tf_db_v5';
 const NOM={f1:'1. P/U + Total',f2:'2. Sin P/U',f4:'3. Solo Total'};
+const TEL_NUEVO='+ 503 25324617';
+const fixTel=t=>(!t||/^\+\s*503\s*(7701\s*2602|2532-?4617)$/.test(String(t).trim()))?TEL_NUEVO:t;
 const DEF={
   dist:'Distrito de San Salvador',
   intro:'Por este medio y de la manera más atenta sometemos a su consideración nuestra cotización que incluye:',
@@ -510,7 +663,7 @@ const DEF={
   sig2:'Contratista\nÓscar Martínez\nTécnico Supervisor',
   nota:'NOTA: INCLUYE TRABAJOS DE MANTENIMIENTO DÍAS SÁBADOS DE 9:00 AM – 5:00 PM PARA ÁREAS ESPECIALES.'
 };
-let idAct=null,fmtAct='f1',TH={};
+let idAct=null,fmtAct='f1',TH={},modo='cot';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const nl=s=>esc(s).replace(/\r?\n/g,'<br>');
@@ -640,7 +793,7 @@ function cambiaCaso(t,m){
 }
 
 (function(){
-  const bar=$('fmt-global'),root=$('vista-editor'),selT=$('rt-size'),selC=$('rt-case');
+  const bar=$('fmt-global'),root={contains:n=>$('vista-editor').contains(n)||$('vista-reporte').contains(n)},selT=$('rt-size'),selC=$('rt-case');
   let act=null,tam='';
   const ED='[contenteditable="true"]';
   const FC='input:not([type=file]):not([type=date]):not([type=checkbox]):not([type=hidden]),textarea,[data-sty]';
@@ -846,18 +999,42 @@ function alCambiarFecha(iso){
 
 /* ============ Vistas y opciones ============ */
 let editando=false;   // true solo mientras hay una cotización abierta en el editor
-function verVista(v){
-  if(v==='editor'&&!editando){nuevaCoti();return}   // sin cotización abierta: el editor empieza con una NUEVA
-  const ed=v==='editor';
-  $('vista-editor').style.display=ed?'block':'none';
-  $('barra-controles').style.display=ed?'flex':'none';$('fmt-global').style.display=ed?'flex':'none';
-  $('vista-hist').style.display=ed?'none':'block';
-  $('nav-editor').classList.toggle('active',ed);
-  $('nav-hist').classList.toggle('active',!ed);
-  $('btn-opts').style.display=ed?'':'none';$('doc-scroll').scrollTop=0;
-  if(ed)autoAll();else renderHist();
+const ESTADO={};
+function cambiaModo(n){
+  if(n===modo)return;
+  const st=$('st-save');ESTADO[modo]={t:st.textContent,c:st.style.color};
+  modo=n;const e=ESTADO[n];if(e){st.textContent=e.t;st.style.color=e.c}
 }
-function toggleOpts(){const b=$('barra-controles'),m=b.classList.toggle('min');$('btn-opts').textContent=m?'⚙ Mostrar opciones ▾':'⚙ Ocultar opciones ▴'}
+function verVista(v){
+  if(v==='editor'&&!editando){cambiaModo('cot');nuevaCoti();return}   // sin cotización abierta: el editor empieza con una NUEVA
+  if(v==='rep'&&!repEditando){cambiaModo('rep');nuevoReporte();return} // igual con reportes
+  cambiaModo((v==='rep'||v==='rephist')?'rep':'cot');
+  const ed=v==='editor',rp=v==='rep';
+  $('vista-editor').style.display=ed?'block':'none';
+  $('vista-reporte').style.display=rp?'block':'none';
+  $('barra-controles').style.display=ed?'flex':'none';
+  $('barra-reporte').style.display=rp?'flex':'none';
+  $('fmt-global').style.display=(ed||rp)?'flex':'none';
+  $('vista-hist').style.display=v==='hist'?'block':'none';
+  $('vista-rephist').style.display=v==='rephist'?'block':'none';
+  ['editor','hist','rep','rephist'].forEach(k=>$('nav-'+k).classList.toggle('active',k===v));
+  $('btn-opts').style.display=(ed||rp)?'':'none';
+  $('btn-cerrar').style.display=(ed||rp)?'':'none';
+  $('doc-scroll').scrollTop=0;
+  const bar=$(rp?'barra-reporte':'barra-controles');
+  $('btn-opts').textContent=bar.classList.contains('min')?'⚙ Mostrar opciones ▾':'⚙ Ocultar opciones ▴';
+  if(ed){aplicarPagina();autoAll()}
+  else if(rp){repAplicarPagina()}
+  else if(v==='hist')renderHist();
+  else repRenderHist();
+}
+function cerrarCoti(){
+  if(sucio&&!confirm('Hay cambios sin guardar en esta cotización.\n\n¿Cerrarla y descartar los cambios?'))return;
+  sucio=false;editando=false;
+  nuevaCoti(true);             // deja un borrador en blanco, sin abrir el editor
+  verVista('hist');
+}
+function toggleOpts(){const b=$(modo==='rep'?'barra-reporte':'barra-controles'),m=b.classList.toggle('min');$('btn-opts').textContent=m?'⚙ Mostrar opciones ▾':'⚙ Ocultar opciones ▴'}
 function toggleOpt(){
   [['tabla','box-tabla'],['det','box-det'],['comp','box-comp'],['term','box-term'],['nota','box-nota']]
     .forEach(([k,b])=>{$(b).style.display=$('chk-'+k).checked?'block':'none'});
@@ -898,7 +1075,7 @@ function setFormato(f,sv=true,pre=null){
   th.querySelectorAll('th[data-k]').forEach(t=>{TH[t.dataset.k]=limpiaRich(t.innerHTML)});
   const H=(k,d,w)=>`<th data-k="${k}" data-m="1" contenteditable="true" spellcheck="false" oninput="save()" style="width:${w}">${TH[k]!=null?TH[k]:d}</th>`;
   if(f==='f1')th.innerHTML='<tr>'+H('c','CANT.','11%')+H('m','MATERIALES','51%')+H('p','P/u $','19%')+H('t','TOTAL $','19%')+X+'</tr>';
-  else if(f==='f2')th.innerHTML='<tr>'+H('m','MATERIALES','100%')+X+'</tr>';
+  else if(f==='f2')th.innerHTML='<tr>'+H('c','CANT.','11%')+H('m','MATERIALES','89%')+X+'</tr>';
   else th.innerHTML='<tr>'+H('c','CANT.','12%')+H('m','MATERIALES','68%')+H('t','TOTAL $','20%')+X+'</tr>';
   $('t-body').innerHTML='';
   if(it.length)it.forEach(x=>addFila(x.c,x.d,x.p,x.t,x.s));else addFila();
@@ -911,7 +1088,7 @@ function addFila(c='1',d='',p='0.00',t='0.00',s=null){
   if(fmtAct==='f1')
     tr.innerHTML=`<td class="c-num"><input type="number" class="ic c-num" value="${esc(c)}" step="any" onfocus="limpiarNum(this)" onblur="restaurarNum(this,0);calc();save()" oninput="calc();save()"></td><td><textarea class="id" rows="1" placeholder="Descripción..." oninput="autoH(this);save()">${esc(d)}</textarea></td><td class="c-num"><input type="number" class="ip c-num" value="${esc(p)}" step="0.01" onfocus="limpiarNum(this)" onblur="restaurarNum(this,2);calc();save()" oninput="calc();save()"></td><td class="c-num col-tot" data-sty tabindex="0">0.00</td>${del}`;
   else if(fmtAct==='f2')
-    tr.innerHTML=`<td><textarea class="id" rows="1" placeholder="Área, equipo o descripción..." oninput="autoH(this);save()">${esc(d)}</textarea></td>${del}`;
+    tr.innerHTML=`<td class="c-num"><input type="number" class="ic c-num" value="${esc(c)}" step="any" onfocus="limpiarNum(this)" onblur="restaurarNum(this,0);save()" oninput="save()"></td><td><textarea class="id" rows="1" placeholder="Área, equipo o descripción..." oninput="autoH(this);save()">${esc(d)}</textarea></td>${del}`;
   else
     tr.innerHTML=`<td class="c-num"><input type="number" class="ic c-num" value="${esc(c)}" step="any" onfocus="limpiarNum(this)" onblur="restaurarNum(this,0);save()" oninput="save()"></td><td><textarea class="id" rows="1" placeholder="Material..." oninput="autoH(this);save()">${esc(d)}</textarea></td><td class="c-num"><input type="number" class="it c-num" value="${esc(t)}" step="0.01" onfocus="limpiarNum(this)" onblur="restaurarNum(this,2);calc();save()" oninput="calc();save()"></td>${del}`;
   $('t-body').appendChild(tr);
@@ -982,6 +1159,7 @@ function collect(){
 /* Guardado SOLO con el botón 💾 Guardar (o Ctrl+S). Escribir solo marca "cambios sin guardar". */
 let sucio=false;
 function save(){
+  if(modo==='rep')return repSave();
   if(!idAct)return false;
   sucio=true;
   $('st-save').textContent='● Cambios sin guardar (pulse 💾 Guardar)';
@@ -1001,7 +1179,7 @@ function guardarReal(){
   return ok;
 }
 window.addEventListener('beforeunload',e=>{if(sucio){e.preventDefault();e.returnValue=''}});
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();guardarManual()}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();accGuardar()}});
 async function guardarManual(){
   const ok=guardarReal();
   const n=$('cot-num').value,e=$('cli-emp').value.trim()||'Sin empresa';
@@ -1052,7 +1230,7 @@ function cargarCoti(id,ver=true){
   if(sucio&&id!==idAct&&!confirm('Hay cambios sin guardar en la cotización actual.\n\n¿Descartarlos y abrir la otra?'))return;
   sucio=false;idAct=c.id;
   $('emp-dir').value=c.dir||'Lotificación Santa Marta, Pol.1, Lote # 10, Kilómetro 14';
-  $('emp-tel').value=c.tel||'+ 503 7701 2602';$('emp-mail').value=c.mail||'turbo-frio@hotmail.com';
+  $('emp-tel').value=fixTel(c.tel);$('emp-mail').value=c.mail||'turbo-frio@hotmail.com';
   $('cot-fecha-iso').value=c.iso||hoyISO();$('cot-fecha-txt').value=c.fechaTxt||fechaLarga(c.iso||hoyISO());
   $('cot-dist').value=c.dist||DEF.dist;$('cot-num').value=c.num||'';
   $('cli-emp').value=c.emp||'';$('cli-est').value=c.est||'Estimado: ';$('cot-intro').value=c.intro||'';$('cli-lbl').textContent=c.cliLbl??'Empresa';
@@ -1107,6 +1285,7 @@ async function idbGet(k){const d=await idb();return new Promise((res,rej)=>{cons
 function setDriveUI(est,info=''){
   const b=$('btn-drive'),s=$('st-drive');
   b.className='btn-drive'+(est==='reconnect'?' warn':est==='error'?' bad':'');
+  s.className=est==='ok'?'ok':est==='reconnect'?'warn':est==='error'?'bad':'';
   if(est==='none'){b.textContent='☁ Conectar Drive';s.textContent=''}
   else if(est==='reconnect'){b.textContent='☁ Reconectar Drive';s.textContent=`Carpeta "${driveDir.name}": falta permiso`}
   else if(est==='ok'){b.textContent='☁ Drive ✓';s.textContent=`☁ ${driveDir.name}${info?' · '+info:''}`}
@@ -1239,6 +1418,7 @@ function verImgs(){
   const lg=localStorage.getItem('tf_img6_logo'),sl=localStorage.getItem('tf_img6_sello');
   if(lg)$('img-logo').src=lg;
   if(sl)$('img-sello').src=sl;
+  const ra=$('rp-img-logo'),rb=$('rp-img-sello');if(ra)ra.src=$('img-logo').src;if(rb)rb.src=$('img-sello').src;
 }
 
 /* ============ Documento limpio (para Imprimir / PDF / Word) ============ */
@@ -1266,8 +1446,8 @@ function tablaHTML(o){
   const S=(x,k)=>stCss(x.s&&x.s[k]);
   let head,body;
   if(o.fmt==='f2'){
-    head=`<tr><th style="${TH_}">${HL('m','MATERIALES')}</th></tr>`;
-    body=rows.map((x,i)=>`<tr bgcolor="${bg(i)}" style="background:${bg(i)}"><td style="${TD};${S(x,'d')}">${nl(x.d)}</td></tr>`).join('');
+    head=`<tr><th width="11%" style="${TH_};width:11%">${HL('c','CANT.')}</th><th width="89%" style="${TH_};width:89%">${HL('m','MATERIALES')}</th></tr>`;
+    body=rows.map((x,i)=>`<tr bgcolor="${bg(i)}" style="background:${bg(i)}"><td style="${TD};text-align:center;${S(x,'c')}">${esc(x.c)}</td><td style="${TD};${S(x,'d')}">${nl(x.d)}</td></tr>`).join('');
   }else if(o.fmt==='f4'){
     head=`<tr><th width="12%" style="${TH_};width:12%">${HL('c','CANT.')}</th><th width="68%" style="${TH_};width:68%">${HL('m','MATERIALES')}</th><th width="20%" style="${TH_};width:20%">${HL('t','TOTAL $')}</th></tr>`;
     body=rows.map((x,i)=>`<tr bgcolor="${bg(i)}" style="background:${bg(i)}"><td style="${TD};text-align:center;${S(x,'c')}">${esc(x.c)}</td><td style="${TD};${S(x,'d')}">${nl(x.d)}</td><td style="${TD};text-align:center;${S(x,'t')}">${mon(num(x.t))}</td></tr>`).join('');
@@ -1292,7 +1472,25 @@ function resumenHTML(o){
   return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;table-layout:fixed;border-collapse:collapse;margin-top:16px"><colgroup><col><col width="28" style="width:28px"><col width="130" style="width:130px"></colgroup>${h}</table>`;
 }
 function cajaHTML(tit,txt,o,idT,idX){
-  return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:12px"><tr><td bgcolor="#f8fafc" style="border-left:3px solid #1f4e78;background:#f8fafc;padding:8px 12px"><div style="font-weight:bold;font-size:13.5px;color:#1f4e78;text-decoration:underline;margin-bottom:4px">${o?rt(o,idT,tit):esc(tit)}</div><div style="font-size:13px;line-height:1.45">${o?rt(o,idX,txt):nl(txt)}</div></td></tr></table>`;
+  return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:12px"><tr><td bgcolor="#f8fafc" style="border-left:3px solid #1f4e78;background:#f8fafc;padding:8px 12px"><div style="font-weight:bold;font-size:13.5px;color:#1f4e78;text-decoration:underline;margin-bottom:4px">${o?rt(o,idT,tit):esc(tit)}</div><div style="font-size:13px;line-height:1.45">${pbl(o?rt(o,idX,txt):nl(txt))}</div></td></tr></table>`;
+}
+/* Cada renglón de un texto largo va en su propio bloque "indivisible": el PDF nunca lo parte a la mitad entre dos páginas */
+function pbl(h){
+  const t=document.createElement('template');t.innerHTML=String(h||'');
+  const out=[],S='break-inside:avoid;page-break-inside:avoid';let cur=[];
+  const ser=n=>{const d=document.createElement('div');d.appendChild(n.cloneNode(true));return d.innerHTML};
+  const flush=()=>{out.push(`<div class="pbl" style="${S}">${cur.length?cur.join(''):'<br>'}</div>`);cur=[]};
+  [...t.content.childNodes].forEach(n=>{
+    if(n.nodeType===1&&n.tagName==='BR'){flush();return}
+    if(n.nodeType===1&&/^(DIV|P|LI)$/.test(n.tagName)){
+      if(cur.length)flush();
+      const c=n.cloneNode(true);c.classList.add('pbl');c.style.breakInside='avoid';c.style.pageBreakInside='avoid';
+      out.push(c.outerHTML);return;
+    }
+    cur.push(ser(n));
+  });
+  if(cur.length)flush();
+  return out.join('');
 }
 function docInner(o,im){
   const F=o.fst||{};const contacto=(t,k)=>`<div style="background:#f2f2f2;padding:4px 8px;font-size:13px;margin-bottom:6px;${stCss(F[k])}">${t}</div>`;
@@ -1315,15 +1513,15 @@ function docInner(o,im){
   h+=`${String(o.cliLbl??'Empresa').trim()?`<div style="margin-top:12px"><table cellspacing="0" cellpadding="0" style="border-collapse:collapse"><tr><td style="font-weight:bold;font-size:13.5px;color:#1f3864;border-bottom:1.5px solid #8ea9db;padding:0 40px 2px 0">${rt(o,'cli-lbl',o.cliLbl??'Empresa')}</td></tr></table></div>`:'<div style="margin-top:12px"></div>'}
     <div style="font-size:13.5px;padding:3px 4px">${rt(o,'cli-emp',o.emp)}</div>
     <div style="font-size:13.5px;padding:3px 4px">👤 ${rt(o,'cli-est',o.est)}</div>
-    <div style="font-size:13.5px;line-height:1.4;margin-top:10px">${rt(o,'cot-intro',o.intro)}</div>`;
+    <div style="font-size:13.5px;line-height:1.4;margin-top:10px">${pbl(rt(o,'cot-intro',o.intro))}</div>`;
   if(o.onDet&&String(o.detTxt||'').trim())h+=cajaHTML(o.detTit,o.detTxt,o,'det-tit','det-txt');
   if(o.onTabla!==false)h+=tablaHTML(o);
   if(o.onComp&&String(o.compTxt||'').trim())h+=cajaHTML(o.compTit,o.compTxt,o,'comp-tit','comp-txt');
   h+=resumenHTML(o);
   if(o.onTerm!==false&&String(o.termTxt||'').trim())
-    h+=`<div style="margin-top:16px"><div style="font-weight:bold;font-size:13.5px;margin-bottom:4px">${rt(o,'term-tit',o.termTit)}</div><div style="font-size:13px;line-height:1.45">${o.termHtml!=null?limpiaRich(o.termHtml):bold(nl(o.termTxt))}</div></div>`;
+    h+=`<div class="keep" style="margin-top:16px;break-inside:avoid;page-break-inside:avoid"><div class="pbl" style="font-weight:bold;font-size:13.5px;margin-bottom:4px;break-inside:avoid;page-break-inside:avoid">${rt(o,'term-tit',o.termTit)}</div><div style="font-size:13px;line-height:1.45">${pbl(o.termHtml!=null?limpiaRich(o.termHtml):bold(nl(o.termTxt)))}</div></div>`;
   if(o.onNota&&String(o.notaTxt||'').trim())
-    h+=`<div style="margin-top:12px;font-weight:bold;font-size:13px;line-height:1.4">${rt(o,'nota-txt',o.notaTxt)}</div>`;
+    h+=`<div style="margin-top:12px;font-weight:bold;font-size:13px;line-height:1.4">${pbl(rt(o,'nota-txt',o.notaTxt))}</div>`;
   if(String(o.cierre||"").trim())h+=`<p style="margin:20px 0 0 0;font-size:13.5px;line-height:1.4">${nl(o.cierre)}</p>`;
   const SL='border-bottom:1.5px solid #000;font-weight:bold;font-size:14px;padding:0 0 2px 0;text-align:left';
   const SP='text-align:center;padding-top:5px;font-weight:bold;font-size:13.5px;line-height:1.35;vertical-align:top';
@@ -1376,9 +1574,9 @@ function cambiarPagina(){
 }
 
 /* --- Imprimir --- */
-async function imprimir(){
-  const o=collect(),im=await getImgs(),pg=dimPag(o);
-  const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(tituloDoc(o))}</title><style>@page{size:${pg.cmW}cm ${pg.cmH}cm;margin:0.5in}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,Helvetica,sans-serif;color:#000;margin:0}tr{page-break-inside:avoid}</style></head><body>${docInner(o,im)}</body></html>`;
+async function imprimir(o0,inner0){
+  const o=o0||collect(),inner=inner0||docInner,im=await getImgs(),pg=dimPag(o);
+  const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(tituloDoc(o))}</title><style>@page{size:${pg.cmW}cm ${pg.cmH}cm;margin:0.5in}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,Helvetica,sans-serif;color:#000;margin:0}tr{page-break-inside:avoid}</style></head><body>${inner(o,im)}</body></html>`;
   const fr=document.createElement('iframe');
   fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
   document.body.appendChild(fr);
@@ -1403,7 +1601,7 @@ const pdfOpt=o=>({
   image:{type:'jpeg',quality:0.98},
   html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
   jsPDF:{unit:'in',format:[dimPag(o).W,dimPag(o).H],orientation:dimPag(o).land?'landscape':'portrait'},
-  pagebreak:{mode:['css','legacy'],avoid:['tr','.keep']}
+  pagebreak:{mode:['avoid','css','legacy'],avoid:['tr','.keep','.pbl']}
 });
 async function guardarPDF(){
   if(typeof html2pdf==='undefined'){
@@ -1424,8 +1622,8 @@ function b64utf8(s){
   for(let i=0;i<b.length;i+=0x8000)bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));
   return btoa(bin).replace(/(.{76})/g,'$1\r\n');
 }
-async function guardarWord(){
-  const o=collect(),im=await getImgs(),partes=[],wim={},pg=dimPag(o);
+async function guardarWord(o0,inner0,nom0){
+  const o=(o0&&o0.f)?o0:collect(),inner=inner0||docInner,im=await getImgs(),partes=[],wim={},pg=dimPag(o);
   for(const k of ['logo','sello']){
     const d=im[k];
     if(!d||!d.src){wim[k]=null;continue}
@@ -1433,13 +1631,13 @@ async function guardarWord(){
     partes.push({loc,tipo:tp,data:d.src.split(',')[1].replace(/(.{76})/g,'$1\r\n')});
     wim[k]={...d,src:loc};
   }
-  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(tituloDoc(o))}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page WordSection1{size:${pg.cmW}cm ${pg.cmH}cm;${pg.land?'mso-page-orientation:landscape;':''}margin:0.6in 0.6in 0.6in 0.6in}div.WordSection1{page:WordSection1}body{font-family:Arial,Helvetica,sans-serif;color:#000}table{border-collapse:collapse}</style></head><body><div class="WordSection1">${docInner(o,wim)}</div></body></html>`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(tituloDoc(o))}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page WordSection1{size:${pg.cmW}cm ${pg.cmH}cm;${pg.land?'mso-page-orientation:landscape;':''}margin:0.6in 0.6in 0.6in 0.6in}div.WordSection1{page:WordSection1}body{font-family:Arial,Helvetica,sans-serif;color:#000}table{border-collapse:collapse}</style></head><body><div class="WordSection1">${inner(o,wim)}</div></body></html>`;
   const B='----=_NextPart_TF_'+Date.now();
   let m=`MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="${B}"; type="text/html"\r\n\r\n`;
   m+=`--${B}\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: base64\r\nContent-Location: file:///C:/tf/documento.htm\r\n\r\n${b64utf8(html)}\r\n\r\n`;
   partes.forEach(p=>{m+=`--${B}\r\nContent-Type: ${p.tipo}\r\nContent-Transfer-Encoding: base64\r\nContent-Location: ${p.loc}\r\n\r\n${p.data}\r\n\r\n`});
   m+=`--${B}--`;
-  descargar(new Blob([m],{type:'application/msword'}),nombreArchivo(o)+'.doc');
+  descargar(new Blob([m],{type:'application/msword'}),(nom0?nom0(o):nombreArchivo(o))+'.doc');
 }
 
 /* ============ Nube (Supabase): tabla + PDF en Storage ============ */
@@ -1541,7 +1739,7 @@ window.addEventListener('focus',()=>nubePull());   // al volver a la ventana
 
 /* ============ Inicio ============ */
 window.onload=()=>{
-  verImgs();driveInit();nubePull();
+  verImgs();driveInit();nubePull();repInit();
   const l=getDB();$('cnt-h').textContent=l.length;
   nuevaCoti(true);        // borrador en blanco listo, pero el editor NO se abre
   verVista('hist');       // primer plano: el Historial
@@ -1549,7 +1747,382 @@ window.onload=()=>{
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(autoAll);
 };
 </script>
+<script>
+/* =====================================================================
+   REPORTES: editor tipo Word + Reportes Guardados + PDF en Supabase
+   ===================================================================== */
+const REPDB='tf_rep_v1';
+const getRep=()=>{try{const a=JSON.parse(localStorage.getItem(REPDB));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const setRep=l=>{try{localStorage.setItem(REPDB,JSON.stringify(l));return true}catch(e){return false}};
+let repId=null,repEditando=false,repSucio=false;
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const FUENTES={times:"'Times New Roman',Times,serif",arial:"Arial,Helvetica,sans-serif",calibri:"Calibri,Carlito,Arial,sans-serif"};
+const RPF=['rp-emp','rp-dir','rp-tel','rp-mail','rp-lbl-fecha','rp-fecha','rp-dist','rp-dest','rp-body','rp-f1','rp-c1','rp-f2','rp-c2'];
+const REP_DEF={emp:'AIRE ACONDICIONADO Y REFRIGERACIÓN',dist:'Distrito de San Salvador',dest:'Estimado(a): ',body:'',f1:'',c1:'Recibí conforme',f2:'',c2:'Óscar Martínez<br>Técnico Supervisor'};
+const REP_TPL={
+  blanco:{dest:'Estimado(a): ',body:''},
+  garantia:{
+    dest:'Estimado(a): <b>[Nombre del técnico o proveedor]</b>',
+    body:'Por este medio se informa que se adquirió un [equipo / descripción del producto] a nombre de [cliente o empresa]. Se instaló el día [fecha], el cual presentó [falla o problema], por ello solicitamos su apoyo para [solución solicitada].<br><br><b>Agradeceré su ayuda a la brevedad posible.</b>'
+  },
+  servicio:{
+    dest:'Estimado(a): <b>[Nombre del cliente]</b>',
+    body:'Por este medio informamos el trabajo realizado en [cliente / dirección]:<br><br>- Equipo: [marca / modelo / BTU]<br>- Fecha del servicio: [fecha]<br>- Trabajo realizado: [detalle]<br>- Observaciones: [observaciones]<br><br><b>Quedamos a sus órdenes para cualquier consulta.</b>'
+  }
+};
+function repEst(t,c){const s=$('st-save');s.textContent=t;s.style.color=c||'#475569'}
 
+/* ---------- Edición ---------- */
+function repSave(){
+  if(!repId)return false;
+  repSucio=true;repEst('● Cambios sin guardar (pulse 💾 Guardar)','#b45309');
+  requestAnimationFrame(repGuias);
+  return true;
+}
+function repToggle(){
+  $('rp-box-logo').style.visibility=$('rp-chk-logo').checked?'visible':'hidden';
+  $('rp-sigs').style.display=$('rp-chk-firmas').checked?'flex':'none';
+  $('rp-stamp').style.display=$('rp-chk-sello').checked?'block':'none';
+  repGuias();
+}
+function repFuente(){$('rp-page').style.fontFamily=FUENTES[$('rp-fuente').value]||FUENTES.times;repGuias()}
+function repAlFecha(iso){
+  if(!iso)return;
+  $('rp-fecha').textContent=fechaLarga(iso);
+  save();
+}
+function repPlantilla(k){
+  $('rp-tpl').value='';
+  const t=REP_TPL[k];if(!t)return;
+  if(rfText($('rp-body')).trim()&&!confirm('Se reemplazará el destinatario y el texto del reporte por la plantilla.\n\n¿Continuar?'))return;
+  $('rp-dest').innerHTML=limpiaRich(t.dest);
+  $('rp-body').innerHTML=limpiaRich(t.body);
+  save();
+}
+function repLimpiar(){
+  if(!confirm('¿Limpiar este reporte?\n\nSe borrarán el destinatario y el texto. Se conservan fecha, firmas y sello.'))return;
+  $('rp-dest').textContent=REP_DEF.dest;$('rp-body').innerHTML='';$('rp-titulo').value='';
+  save();
+}
 
+/* ---------- Tamaño de página (igual que Word) ---------- */
+function repInitPagSel(){
+  const sel=$('rp-sel-pag');if(sel.options.length)return;
+  Object.entries(PAGS).forEach(([k,v])=>{const op=document.createElement('option');op.value=k;op.textContent=`${v[0]} (${v[1]} x ${v[2]} cm)`;sel.appendChild(op)});
+}
+function repSetPagina(k,ori){
+  repInitPagSel();
+  $('rp-sel-pag').value=PAGS[k]?k:'carta';$('rp-sel-ori').value=ori==='h'?'h':'v';
+  repAplicarPagina();
+}
+function repAplicarPagina(){
+  const d=dimPag({pag:$('rp-sel-pag').value,ori:$('rp-sel-ori').value});
+  $('rp-pag-info').textContent=`${d.cmW} x ${d.cmH} cm`;
+  const wpx=Math.round(d.W*96),hpx=Math.round(d.H*96);
+  const avail=Math.max(320,Math.min(1250,document.documentElement.clientWidth-50));
+  const z=wpx>avail?avail/wpx:1,sh=$('vista-reporte');
+  sh.style.setProperty('--rp-w',wpx+'px');sh.style.setProperty('--rp-h',hpx+'px');sh.style.zoom=z;
+  if(modo==='rep')document.documentElement.style.setProperty('--sheet-w',Math.max(640,Math.min(1250,Math.round(wpx*z)))+'px');
+  repGuias();
+}
+function repCambiarPagina(){
+  repAplicarPagina();
+  try{localStorage.setItem('tf_rep_pag',$('rp-sel-pag').value);localStorage.setItem('tf_rep_ori',$('rp-sel-ori').value)}catch(e){}
+  save();
+}
+/* Líneas punteadas donde el PDF cambia de página */
+function repGuias(){
+  const g=$('rp-guias');if(!g||$('vista-reporte').style.display==='none')return;
+  const d=dimPag({pag:$('rp-sel-pag').value,ori:$('rp-sel-ori').value});
+  const ch=(d.H-0.9)*96,top=0.4*96,alto=$('rp-page').offsetHeight-0.9*96;
+  const n=Math.max(0,Math.floor((alto-1)/ch));
+  let h='';for(let k=1;k<=n;k++)h+=`<div class="rp-pb" style="top:${Math.round(top+k*ch)}px"><span>Fin de la página ${k}</span></div>`;
+  g.innerHTML=h;
+}
+window.addEventListener('resize',()=>{if(modo==='rep'&&$('vista-reporte').style.display!=='none')repAplicarPagina()});
+
+/* ---------- Leer / poner datos ---------- */
+function repCollect(){
+  const f={};RPF.forEach(id=>{f[id]=limpiaRich($(id).innerHTML)});
+  return {
+    id:repId,titulo:$('rp-titulo').value.trim(),iso:$('rp-fecha-iso').value||hoyISO(),f,
+    showLogo:$('rp-chk-logo').checked,showFirmas:$('rp-chk-firmas').checked,showSello:$('rp-chk-sello').checked,
+    fuente:$('rp-fuente').value,pag:$('rp-sel-pag').value,ori:$('rp-sel-ori').value,
+    destTxt:rfText($('rp-dest')).replace(/\s+/g,' ').trim()
+  };
+}
+function repPon(o){
+  const base=repEncabezado(o.iso||hoyISO()),of=o.f||{};
+  if(!('rp-dist' in of))base['rp-dist']='';
+  const F=Object.assign({},base,of);
+  {const tl=document.createElement('div');tl.innerHTML=F['rp-tel']||'';const tx=tl.textContent.trim(),nt=fixTel(tx);if(nt!==tx)F['rp-tel']=esc(nt)}
+  RPF.forEach(id=>{$(id).innerHTML=limpiaRich(F[id]??'')});
+  $('rp-titulo').value=o.titulo||'';$('rp-fecha-iso').value=o.iso||hoyISO();
+  $('rp-chk-logo').checked=o.showLogo!==false;$('rp-chk-firmas').checked=o.showFirmas!==false;$('rp-chk-sello').checked=o.showSello!==false;
+  $('rp-fuente').value=FUENTES[o.fuente]?o.fuente:'times';
+  repSetPagina(o.pag||'carta',o.ori||'v');repFuente();repToggle();
+}
+/* Encabezado igual al de las cotizaciones: toma los datos que tengas puestos allí */
+function repEncabezado(iso){
+  const v=id=>{const e=$(id);return e?esc(e.value):''};
+  return {'rp-emp':limpiaRich($('emp-nom').innerHTML)||esc(REP_DEF.emp),
+    'rp-dir':v('emp-dir'),'rp-tel':v('emp-tel'),'rp-mail':v('emp-mail'),
+    'rp-lbl-fecha':limpiaRich($('lbl-fecha').innerHTML)||'Fecha',
+    'rp-fecha':esc(fechaLarga(iso)),'rp-dist':esc($('cot-dist').value||REP_DEF.dist)};
+}
+function repNuevoContenido(){
+  const iso=hoyISO();
+  return {
+    titulo:'',iso,showLogo:true,showFirmas:true,showSello:true,fuente:'times',
+    pag:localStorage.getItem('tf_rep_pag')||'carta',ori:localStorage.getItem('tf_rep_ori')||'v',
+    f:Object.assign(repEncabezado(iso),{'rp-dest':esc(REP_DEF.dest),'rp-body':'',
+       'rp-f1':esc(REP_DEF.f1),'rp-c1':esc(REP_DEF.c1),'rp-f2':esc(REP_DEF.f2),'rp-c2':REP_DEF.c2})
+  };
+}
+
+/* ---------- Nuevo / abrir / cerrar ---------- */
+function nuevoReporte(silencioso=false){
+  if(repSucio&&!confirm('Hay cambios sin guardar en el reporte actual.\n\n¿Descartarlos y crear uno nuevo?'))return;
+  repSucio=false;repId='r'+Date.now();
+  repPon(repNuevoContenido());
+  if(!silencioso){repEditando=true;verVista('rep');repEst('Nuevo reporte (pulse 💾 Guardar para conservarlo)')}
+}
+function repAbrir(id){
+  const o=getRep().find(x=>x.id===id);if(!o)return;
+  if(repSucio&&id!==repId&&!confirm('Hay cambios sin guardar en el reporte actual.\n\n¿Descartarlos y abrir el otro?'))return;
+  repSucio=false;repId=o.id;repPon(o);
+  repEditando=true;verVista('rep');
+  repSucio=false;repEst('✓ Abierto','#1e7e34');
+}
+function repCerrar(){
+  if(repSucio&&!confirm('Hay cambios sin guardar en este reporte.\n\n¿Cerrarlo y descartar los cambios?'))return;
+  repSucio=false;repEditando=false;
+  nuevoReporte(true);          // deja un borrador en blanco, sin abrir el editor
+  verVista('rephist');
+}
+
+/* ---------- Guardar ---------- */
+function repGuardarReal(){
+  if(!repId)return false;
+  const o=repCollect();
+  if(!o.titulo){o.titulo='Reporte '+o.iso;$('rp-titulo').value=o.titulo}
+  o.upd=Date.now();
+  const l=getRep(),i=l.findIndex(x=>x.id===repId);
+  i>=0?l[i]=o:l.push(o);
+  const ok=setRep(l);
+  $('cnt-r').textContent=l.length;
+  if(ok)repSucio=false;
+  repEst(ok?`✓ Guardado (${new Date().toLocaleTimeString()})`:'⚠ NO se pudo guardar (almacenamiento lleno)',ok?'#1e7e34':'#c00000');
+  return ok;
+}
+async function repGuardarManual(){
+  if(!repGuardarReal()){alert('No se pudo guardar: el almacenamiento del navegador está lleno.');return}
+  const o=getRep().find(x=>x.id===repId);
+  let msg=`Reporte "${o.titulo}" guardado en Reportes Guardados.`;
+  const r=await repNubeGuardar(o);
+  msg+=r.ok?`\n☁ Guardado en la nube${r.pdf?' (con PDF)':' (sin PDF: '+r.pdfErr+')'}.`:`\n⚠ No se pudo guardar en la nube: ${r.error}`;
+  alert(msg);
+  repEditando=false;repSucio=false;verVista('rephist');
+}
+
+/* ---------- Documento limpio (PDF / Imprimir / Word) ---------- */
+function repDocInner(o,im){
+  const f=o.f||{},R=id=>limpiaRich(f[id]||''),fam=FUENTES[o.fuente]||FUENTES.times;
+  const PRE='white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere';
+  let h=`<div style="font-family:${fam};font-size:12pt;line-height:1.45;color:#000">`;
+  const contacto=(ic,id)=>`<div style="background:#f2f2f2;padding:4px 8px;font-size:13px;margin-bottom:6px;font-family:Arial,Helvetica,sans-serif;${PRE}">${ic} ${R(id)}</div>`;
+  const LBL='font-weight:bold;color:#1f3864;border-bottom:1.5px solid #8ea9db;padding:3px 0;font-size:13px;text-align:left;font-family:Arial,Helvetica,sans-serif';
+  const VAL='text-align:center;padding:3px 2px;font-size:13px;font-family:Arial,Helvetica,sans-serif';
+  h+=`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse"><tr>
+    <td width="60%" valign="top" style="width:60%;vertical-align:top;padding-right:14px">
+      <div style="font-size:18px;font-weight:bold;color:#111;margin-bottom:10px;font-family:Arial,Helvetica,sans-serif">${R('rp-emp')}</div>
+      ${contacto('📍','rp-dir')}${contacto('📞','rp-tel')}${contacto('✉','rp-mail')}
+    </td>
+    <td width="40%" valign="top" align="center" style="width:40%;vertical-align:top;text-align:center">
+      <div style="margin-bottom:6px;text-align:center">${o.showLogo!==false?imgTag(im.logo,190,85):''}</div>
+      <table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse">
+        <tr><td style="${LBL}">${R('rp-lbl-fecha')}</td></tr>
+        <tr><td style="${VAL}">${R('rp-fecha')}</td></tr>
+        <tr><td style="${VAL}">${R('rp-dist')}</td></tr>
+      </table>
+    </td></tr></table>`;
+  h+=`<div style="margin-top:28px;${PRE}">${R('rp-dest')}</div>`;
+  h+=`<div style="margin-top:22px;text-align:justify;${PRE}">${pbl(R('rp-body'))}</div>`;
+  if(o.showFirmas!==false||(o.showSello!==false&&im.sello&&im.sello.src)){
+    h+=`<div class="keep" style="page-break-inside:avoid;break-inside:avoid;margin-top:70px;padding:0 4px">`;
+    if(o.showFirmas!==false){
+      const sig=(a,b)=>`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:13.5px;line-height:1.35"><tr><td width="24" style="width:24px;font-weight:bold;font-size:14px;vertical-align:bottom">F.</td><td style="border-bottom:1.5px solid #000;text-align:center;vertical-align:bottom;${PRE}">${R(a)||'&nbsp;'}</td></tr><tr><td></td><td style="text-align:center;font-weight:bold;padding-top:4px;${PRE}">${R(b)}</td></tr></table>`;
+      h+=`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse"><tr><td width="43%" valign="top" style="width:43%;vertical-align:top">${sig('rp-f1','rp-c1')}</td><td width="14%" style="width:14%"></td><td width="43%" valign="top" style="width:43%;vertical-align:top">${sig('rp-f2','rp-c2')}</td></tr></table>`;
+    }
+    if(o.showSello!==false&&im.sello&&im.sello.src)h+=`<div style="text-align:center;margin-top:8px">${imgTag(im.sello,240,100)}</div>`;
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+function repPdfEl(o,im){
+  const pg=dimPag(o),wpx=Math.floor((pg.W-0.8)*96),el=document.createElement('div');
+  el.style.cssText=`width:${wpx}px;box-sizing:border-box;background:#fff;color:#000`;
+  el.innerHTML=repDocInner(o,im);return el;
+}
+const repNombreArchivo=o=>`Reporte_${slug(o.titulo)||'sin_titulo'}_${o.iso||hoyISO()}`;
+const repPdfOpt=o=>Object.assign(pdfOpt(o),{filename:repNombreArchivo(o)+'.pdf'});
+const repShim=o=>Object.assign({},o,{num:o.titulo||'Reporte',emp:o.destTxt||''});
+function repActual(){const o=repCollect();if(!o.titulo)o.titulo='Reporte '+o.iso;return o}
+function repImprimir(){return imprimir(repShim(repActual()),repDocInner)}
+function repWord(){return guardarWord(repActual(),repDocInner,repNombreArchivo)}
+async function repPDFLocal(){
+  if(typeof html2pdf==='undefined'){alert('No se pudo cargar el generador de PDF (necesita internet). Se abrirá la ventana de impresión: elija "Guardar como PDF".');return repImprimir()}
+  const o=repActual(),im=await getImgs();
+  repEst('Generando PDF…');
+  try{await html2pdf().set(repPdfOpt(o)).from(repPdfEl(o,im)).save();repEst('✓ PDF descargado','#1e7e34')}
+  catch(e){repEst('⚠ Error al crear el PDF','#c00000');alert('No se pudo crear el PDF: '+(e&&e.message||e))}
+}
+
+/* ---------- Nube (Supabase): tabla "reportes" + carpeta "reportes-pdf" ---------- */
+const REP_TABLA='reportes',REP_BUCKET='reportes-pdf';
+const REP_AYUDA='\n\nSi el mensaje habla de que no existe la tabla, el bucket o de permisos, ejecute el archivo supabase_reportes.sql en Supabase (SQL Editor).';
+async function repSubirPDF(o,ses){
+  if(typeof html2pdf==='undefined')throw new Error('no cargó el generador de PDF (revise la conexión a internet)');
+  const im=await getImgs();
+  const blob=await html2pdf().set(repPdfOpt(o)).from(repPdfEl(o,im)).outputPdf('blob');
+  const path=`${nubeKey(o.id)}.pdf`;   // carpeta común: cualquier correo autorizado lo ve y lo actualiza
+  const {error}=await tfSupabase.storage.from(REP_BUCKET).upload(path,blob,{contentType:'application/pdf',upsert:true});
+  if(error)throw error;
+  return path;
+}
+const repFila=(o,ses,path)=>{
+  const row={rep_id:o.id,user_id:ses.user.id,titulo:o.titulo,dest:o.destTxt||'',iso:o.iso,data:o,updated_at:new Date().toISOString()};
+  if(path)row.pdf_url=path;
+  return row;
+};
+async function repNubeGuardar(o){
+  try{
+    const ses=await nubeSesion();
+    if(!ses)return{ok:false,error:'no hay sesión iniciada'};
+    repEst('☁ Subiendo reporte a la nube…');
+    let path=null,pdfErr='';
+    try{path=await repSubirPDF(o,ses)}catch(e){pdfErr=nubeMsg(e)}
+    const {error}=await tfSupabase.from(REP_TABLA).upsert(repFila(o,ses,path),{onConflict:'rep_id'});
+    if(error)throw error;
+    repEst(`✓ ${o.titulo} guardado en la nube`,'#1e7e34');
+    return{ok:true,pdf:!!path,pdfErr};
+  }catch(e){
+    repEst('⚠ Error al guardar en la nube','#c00000');
+    return{ok:false,error:nubeMsg(e)+REP_AYUDA};
+  }
+}
+async function repNubeEliminar(id){
+  try{
+    const ses=await nubeSesion();
+    if(!ses)return{ok:false,error:'no hay sesión iniciada'};
+    const {data:rows,error:e1}=await tfSupabase.from(REP_TABLA).select('pdf_url').eq('rep_id',id);
+    if(e1)throw e1;
+    const paths=(rows||[]).map(r=>r.pdf_url).filter(Boolean);
+    if(paths.length){const {error}=await tfSupabase.storage.from(REP_BUCKET).remove(paths);if(error)throw error}
+    const {error}=await tfSupabase.from(REP_TABLA).update({data:{id,borrada:true,upd:Date.now()},pdf_url:null,titulo:'',dest:'',updated_at:new Date().toISOString()}).eq('rep_id',id);
+    if(error)throw error;
+    return{ok:true};
+  }catch(e){return{ok:false,error:nubeMsg(e)}}
+}
+async function repVerPDF(id){
+  try{
+    const ses=await nubeSesion();if(!ses){alert('Inicie sesión primero.');return}
+    const {data:rows,error}=await tfSupabase.from(REP_TABLA).select('pdf_url,data').eq('rep_id',id).limit(1);
+    if(error)throw error;
+    const row=rows&&rows[0],p=row&&row.pdf_url;
+    let motivo=p?'':'Este reporte todavía no tiene PDF en la nube.';
+    if(p){
+      const {data,error:e2}=await tfSupabase.storage.from(REP_BUCKET).createSignedUrl(p,300);
+      if(!e2&&data&&data.signedUrl){abrirURL(data.signedUrl);return}
+      motivo='El PDF no se encuentra en la nube ('+nubeMsg(e2)+').';
+    }
+    const o=getRep().find(x=>x.id===id)||(row&&row.data);
+    if(!o){alert(motivo+'\n\nNo se encontraron los datos del reporte para volver a generarlo.');return}
+    if(!confirm(motivo+'\n\n¿Generarlo ahora y subirlo a la nube?'))return;
+    const path=await repSubirPDF(o,ses);
+    const {error:e3}=await tfSupabase.from(REP_TABLA).upsert(repFila(o,ses,path),{onConflict:'rep_id'});
+    if(e3)throw e3;
+    const {data:d2,error:e4}=await tfSupabase.storage.from(REP_BUCKET).createSignedUrl(path,300);
+    if(e4)throw e4;
+    abrirURL(d2.signedUrl);
+  }catch(e){alert('No se pudo abrir el PDF: '+nubeMsg(e)+REP_AYUDA)}
+}
+async function repPull(){
+  try{
+    const ses=await nubeSesion();if(!ses)return;
+    const {data,error}=await tfSupabase.from(REP_TABLA).select('rep_id,data').not('data','is',null);
+    if(error)throw error;
+    let l=getRep(),n=0;
+    (data||[]).forEach(r=>{
+      const c=r.data;if(!c||!c.id)return;
+      const i=l.findIndex(x=>x.id===c.id);
+      if(c.borrada){if(i>=0&&(c.upd||0)>(l[i].upd||0)){l.splice(i,1);n++}return}
+      if(i<0){l.push(c);n++}
+      else if((c.upd||0)>(l[i].upd||0)){l[i]=c;n++}
+    });
+    if(n){setRep(l);$('cnt-r').textContent=l.length;repRenderHist()}
+  }catch(e){console.warn('repPull:',e)}
+}
+window.addEventListener('focus',()=>repPull());
+setInterval(()=>{if(!document.hidden){nubePull();repPull()}},20000);   // lo que guarde cualquier correo aparece en todos
+
+/* ---------- Reportes Guardados ---------- */
+function repRenderHist(){
+  const l=getRep().sort((a,b)=>(b.iso||'').localeCompare(a.iso||'')||(b.upd||0)-(a.upd||0));
+  const q=$('rp-buscador').value.toLowerCase(),hb=$('rep-hist-body');hb.innerHTML='';$('cnt-r').textContent=l.length;
+  l.forEach(c=>{
+    if(!`${c.iso} ${c.titulo} ${c.destTxt}`.toLowerCase().includes(q))return;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${esc(c.iso)}</td><td><strong>${esc(c.titulo)||'Sin título'}</strong></td><td>${esc(c.destTxt)}</td><td><button class="btn-open" onclick="repAbrir('${esc(c.id)}')">Abrir / Editar</button><button class="btn-open" onclick="repVerPDF('${esc(c.id)}')" title="Abrir el PDF guardado en la nube" style="margin-left:4px">PDF</button><button class="btn-del-h" onclick="repEliminar('${esc(c.id)}')">X</button></td>`;
+    hb.appendChild(tr);
+  });
+}
+async function repEliminar(id){
+  if(!confirm('¿Eliminar reporte?\n\nTambién se borrará su PDF de la nube.'))return;
+  const l=getRep().filter(x=>x.id!==id);setRep(l);
+  if(repId===id){repSucio=false;repEditando=false;nuevoReporte(true)}
+  repRenderHist();
+  const r=await repNubeEliminar(id);
+  if(!r.ok)alert('Se eliminó de este equipo, pero NO de la nube:\n'+r.error);
+}
+
+async function repExpBkpPDF(){
+  const l=getRep().slice().sort((a,b)=>(a.iso||'').localeCompare(b.iso||'')||(a.upd||0)-(b.upd||0));
+  if(!l.length){alert('No hay reportes guardados para respaldar.');return}
+  if(typeof html2pdf==='undefined'||typeof JSZip==='undefined'){alert('No se pudieron cargar las herramientas de PDF/ZIP (se necesita internet). Revise la conexión y recargue la página.');return}
+  if(!confirm(`Se generará un ZIP con ${l.length} PDF (uno por reporte).\nPuede tardar unos segundos por cada uno.\n\n¿Continuar?`))return;
+  const btn=$('btn-rbkp-pdf'),txt=btn.textContent;btn.disabled=true;
+  try{
+    const zip=new JSZip(),im=await getImgs(),usados=new Set();
+    for(let i=0;i<l.length;i++){
+      btn.textContent=`Generando ${i+1} de ${l.length}…`;
+      const o=l[i],blob=await html2pdf().set(repPdfOpt(o)).from(repPdfEl(o,im)).outputPdf('blob');
+      let base=repNombreArchivo(o),k=base,c=2;
+      while(usados.has(k))k=base+'_'+c++;
+      usados.add(k);zip.file(k+'.pdf',blob);
+    }
+    btn.textContent='Comprimiendo…';
+    descargar(await zip.generateAsync({type:'blob'}),`Respaldo_PDF_Reportes_TurboFrio_${hoyISO()}.zip`);
+  }catch(e){alert('No se pudo crear el respaldo en PDF: '+(e&&e.message||e))}
+  finally{btn.disabled=false;btn.textContent=txt}
+}
+
+/* ---------- Botones de la barra superior: actúan sobre lo que esté abierto ---------- */
+const accNueva=()=>modo==='rep'?nuevoReporte():nuevaCoti();
+const accLimpiar=()=>modo==='rep'?repLimpiar():limpiarCoti();
+const accGuardar=()=>modo==='rep'?repGuardarManual():guardarManual();
+const accImprimir=()=>modo==='rep'?repImprimir():imprimir();
+const accPDF=()=>modo==='rep'?repPDFLocal():guardarPDF();
+const accWord=()=>modo==='rep'?repWord():guardarWord();
+const accCerrar=()=>modo==='rep'?repCerrar():cerrarCoti();
+window.addEventListener('beforeunload',e=>{if(repSucio){e.preventDefault();e.returnValue=''}});
+
+function repInit(){
+  repInitPagSel();
+  $('cnt-r').textContent=getRep().length;
+  nuevoReporte(true);
+  repPull();
+}
+</script>
 
 </body></html>
