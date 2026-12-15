@@ -615,6 +615,76 @@ Técnico Supervisor</div>
 </section>
 </div>
 
+<style>
+/* ===== Cuadros de diálogo centrados (mismos colores del inicio de sesión) ===== */
+.tfd-ov{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(18,44,78,.52);backdrop-filter:blur(3px);animation:tfdFade .16s ease-out}
+.tfd-card{width:100%;max-width:440px;background:#fff;border-radius:14px;border-top:5px solid #c0392b;box-shadow:0 18px 50px rgba(10,30,60,.38);padding:26px 28px 24px;text-align:center;font-family:Arial,Helvetica,sans-serif;animation:tfdPop .2s cubic-bezier(.2,1.2,.4,1)}
+.tfd-ic{width:78px;height:78px;margin:2px auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:4px solid var(--tfd-c-soft);background:var(--tfd-c-bg)}
+.tfd-ic svg{width:40px;height:40px;stroke:var(--tfd-c);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.tfd-tit{font-size:21px;font-weight:bold;color:#1f4e78;line-height:1.25;margin-bottom:8px;word-wrap:break-word}
+.tfd-msg{font-size:14px;color:#475569;line-height:1.55;white-space:pre-line;word-wrap:break-word;max-height:42vh;overflow:auto;margin-bottom:6px}
+.tfd-msg:empty{display:none}
+.tfd-btns{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.tfd-btns button{flex:1;max-width:170px;padding:12px 14px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;border:0}
+.tfd-ok{background:linear-gradient(100deg,#0b5cab,#0f8b8d);color:#fff;box-shadow:0 3px 10px rgba(11,92,171,.3)}
+.tfd-ok:hover{filter:brightness(1.08)}
+.tfd-no{background:#eef2f7;color:#334155;border:1px solid #cbd5e1!important}
+.tfd-no:hover{background:#e2e8f0}
+.tfd-btns button:focus-visible{outline:3px solid #9ec1e8;outline-offset:2px}
+.tfd-ok-t{--tfd-c:#16a34a;--tfd-c-soft:#bbf7d0;--tfd-c-bg:#f0fdf4}
+.tfd-err-t{--tfd-c:#c0392b;--tfd-c-soft:#fecaca;--tfd-c-bg:#fef2f2}
+.tfd-warn-t{--tfd-c:#d97706;--tfd-c-soft:#fde68a;--tfd-c-bg:#fffbeb}
+.tfd-ask-t,.tfd-info-t{--tfd-c:#0b5cab;--tfd-c-soft:#bfdbfe;--tfd-c-bg:#eff6ff}
+@keyframes tfdFade{from{opacity:0}to{opacity:1}}
+@keyframes tfdPop{from{opacity:0;transform:scale(.88) translateY(8px)}to{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+  const IC={
+    ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    err:'<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+    warn:'<svg viewBox="0 0 24 24"><path d="M12 6v7.5"/><circle cx="12" cy="17.6" r=".6"/></svg>',
+    ask:'<svg viewBox="0 0 24 24"><path d="M9 9.2a3 3 0 1 1 4.6 2.5c-1 .7-1.6 1.2-1.6 2.5"/><circle cx="12" cy="17.8" r=".6"/></svg>',
+    info:'<svg viewBox="0 0 24 24"><path d="M12 11v6"/><circle cx="12" cy="7.4" r=".6"/></svg>'
+  };
+  const limpia=t=>t.replace(/^[\s⚠✓✔☁⛔❌ℹ️]+/u,'').trim();
+  function clasifica(m,esConfirm){
+    const l1=m.split('\n')[0];
+    if(esConfirm)return /eliminar|descart|limpiar|borrar|reemplazar/i.test(m)?'warn':'ask';
+    if(/⚠/.test(m))return 'warn';
+    if(/^(✓|✔)|guardad|descargad|actualizad|restaurad|listo|creado/i.test(l1)&&!/no se pudo|error/i.test(l1))return 'ok';
+    if(/no se pudo|error|fall[óo]|no hay |inicie sesi|no se encontr|lleno|no cargó|no se pudieron/i.test(l1))return 'err';
+    return 'info';
+  }
+  function abrir(msg,esConfirm){
+    return new Promise(res=>{
+      const tipo=clasifica(msg,esConfirm);
+      const lineas=msg.replace(/\r/g,'').split('\n');
+      let tit=limpia(lineas[0]),cuerpo=lineas.slice(1).join('\n').replace(/^\n+/,'').trim();
+      if(tit.length>70){cuerpo=limpia(msg);tit=esConfirm?'Confirmar':(tipo==='ok'?'¡Listo!':tipo==='err'||tipo==='warn'?'Atención':'Aviso')}
+      const ov=document.createElement('div');ov.className='tfd-ov';
+      ov.innerHTML=`<div class="tfd-card tfd-${tipo}-t" role="alertdialog" aria-modal="true"><div class="tfd-ic">${IC[tipo]}</div><div class="tfd-tit"></div><div class="tfd-msg"></div><div class="tfd-btns">${esConfirm?'<button type="button" class="tfd-no">Cancelar</button>':''}<button type="button" class="tfd-ok">Aceptar</button></div></div>`;
+      ov.querySelector('.tfd-tit').textContent=tit;ov.querySelector('.tfd-msg').textContent=cuerpo;
+      const cerrar=v=>{document.removeEventListener('keydown',tecla,true);ov.remove();res(v)};
+      const tecla=e=>{
+        if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cerrar(false)}
+        else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();cerrar(true)}
+        else if(e.key==='Tab'){e.preventDefault();const b=[...ov.querySelectorAll('button')];const i=b.indexOf(document.activeElement);b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}
+      };
+      ov.querySelector('.tfd-ok').onclick=()=>cerrar(true);
+      const no=ov.querySelector('.tfd-no');if(no)no.onclick=()=>cerrar(false);
+      ov.addEventListener('mousedown',e=>{if(e.target===ov&&!esConfirm)cerrar(true)});
+      document.addEventListener('keydown',tecla,true);
+      document.body.appendChild(ov);
+      ov.querySelector('.tfd-ok').focus();
+    });
+  }
+  let cola=Promise.resolve();
+  const encola=(m,c)=>{const p=cola.then(()=>abrir(String(m==null?'':m),c));cola=p.catch(()=>{});return p};
+  window.alert=m=>{encola(m,false)};                 // aviso (no bloquea el resto del código)
+  window.confirmar=m=>encola(m,true);                // pregunta: devuelve una promesa true/false
+})();
+</script>
 <script>
 // Conexión de autenticación: la clave incluida es pública y está diseñada para el navegador.
 const TF_SUPABASE_URL='https://sdfqdwzmnhdwagbddltr.supabase.co';
@@ -988,11 +1058,11 @@ function genNum(iso,l,ign=null){
   return p+String(m+1).padStart(4,'0');
 }
 function abrirFecha(){const i=$('cot-fecha-iso');try{i.showPicker()}catch(e){i.click()}}
-function alCambiarFecha(iso){
+async function alCambiarFecha(iso){
   if(!iso)return;
   $('cot-fecha-txt').value=fechaLarga(iso);
   const existe=getDB().some(x=>x.id===idAct);
-  if(!existe||confirm('¿Actualizar también el N° de cotización según la nueva fecha?\n\nAceptar = cambiar el número\nCancelar = mantener el número actual'))
+  if(!existe||await confirmar('¿Actualizar también el N° de cotización según la nueva fecha?\n\nAceptar = cambiar el número\nCancelar = mantener el número actual'))
     $('cot-num').value=genNum(iso,getDB(),idAct);
   save();
 }
@@ -1028,8 +1098,8 @@ function verVista(v){
   else if(v==='hist')renderHist();
   else repRenderHist();
 }
-function cerrarCoti(){
-  if(sucio&&!confirm('Hay cambios sin guardar en esta cotización.\n\n¿Cerrarla y descartar los cambios?'))return;
+async function cerrarCoti(){
+  if(sucio&&!await confirmar('Hay cambios sin guardar en esta cotización.\n\n¿Cerrarla y descartar los cambios?'))return;
   sucio=false;editando=false;
   nuevaCoti(true);             // deja un borrador en blanco, sin abrir el editor
   verVista('hist');
@@ -1211,8 +1281,8 @@ function resetCampos(){
   setFormato('f1',false,[{c:'1',d:'',p:'0.00',t:'0.00'}]);
   toggleOpt();
 }
-function nuevaCoti(silencioso=false){
-  if(sucio&&!confirm('Hay cambios sin guardar en la cotización actual.\n\n¿Descartarlos y crear una nueva?'))return;
+async function nuevaCoti(silencioso=false){
+  if(sucio&&!await confirmar('Hay cambios sin guardar en la cotización actual.\n\n¿Descartarlos y crear una nueva?'))return;
   sucio=false;
   const l=getDB(),iso=hoyISO();idAct=Date.now().toString();
   $('cot-fecha-iso').value=iso;$('cot-fecha-txt').value=fechaLarga(iso);
@@ -1221,13 +1291,13 @@ function nuevaCoti(silencioso=false){
   $('st-save').textContent='Nueva cotización (pulse 💾 Guardar para conservarla)';$('st-save').style.color='#475569';
   if(!silencioso){editando=true;verVista('editor')}
 }
-function limpiarCoti(){
-  if(!confirm('¿Limpiar esta cotización?\n\nSe borrarán empresa, materiales, montos y textos. Se conservan la fecha y el N° de cotización.'))return;
+async function limpiarCoti(){
+  if(!await confirmar('¿Limpiar esta cotización?\n\nSe borrarán empresa, materiales, montos y textos. Se conservan la fecha y el N° de cotización.'))return;
   resetCampos();save();
 }
-function cargarCoti(id,ver=true){
+async function cargarCoti(id,ver=true){
   const c=getDB().find(x=>x.id===id);if(!c)return;
-  if(sucio&&id!==idAct&&!confirm('Hay cambios sin guardar en la cotización actual.\n\n¿Descartarlos y abrir la otra?'))return;
+  if(sucio&&id!==idAct&&!await confirmar('Hay cambios sin guardar en la cotización actual.\n\n¿Descartarlos y abrir la otra?'))return;
   sucio=false;idAct=c.id;
   $('emp-dir').value=c.dir||'Lotificación Santa Marta, Pol.1, Lote # 10, Kilómetro 14';
   $('emp-tel').value=fixTel(c.tel);$('emp-mail').value=c.mail||'turbo-frio@hotmail.com';
@@ -1263,7 +1333,7 @@ function renderHist(){
   });
 }
 async function delCoti(id){
-  if(!confirm('¿Eliminar cotización?'))return;
+  if(!await confirmar('¿Eliminar cotización?'))return;
   const l=getDB().filter(x=>x.id!==id);setDB(l);
   if(idAct===id){
     sucio=false;editando=false;
@@ -1303,7 +1373,7 @@ async function botonDrive(){
     if(driveDir){
       let p=await driveDir.queryPermission(PERM);
       if(p!=='granted')p=await driveDir.requestPermission(PERM);
-      if(p==='granted'&&!confirm(`Carpeta conectada: "${driveDir.name}".\n\nAceptar = cambiar de carpeta\nCancelar = dejar esta`)){setDriveUI('ok');driveSync(true,true);return}
+      if(p==='granted'&&!await confirmar(`Carpeta conectada: "${driveDir.name}".\n\nAceptar = cambiar de carpeta\nCancelar = dejar esta`)){setDriveUI('ok');driveSync(true,true);return}
       if(p!=='granted'){setDriveUI('reconnect')}
     }
     const h=await window.showDirectoryPicker({id:'turbofrio',mode:'readwrite'});
@@ -1354,7 +1424,7 @@ async function expBkpPDF(){
   const l=getDB().slice().sort((a,b)=>(a.iso||'').localeCompare(b.iso||'')||(a.num||'').localeCompare(b.num||''));
   if(!l.length){alert('No hay cotizaciones guardadas para respaldar.');return}
   if(typeof html2pdf==='undefined'||typeof JSZip==='undefined'){alert('No se pudieron cargar las herramientas de PDF/ZIP (se necesita internet). Revise la conexión y recargue la página.');return}
-  if(!confirm(`Se generará un ZIP con ${l.length} PDF (uno por cotización).\nPuede tardar unos segundos por cada una.\n\n¿Continuar?`))return;
+  if(!await confirmar(`Se generará un ZIP con ${l.length} PDF (uno por cotización).\nPuede tardar unos segundos por cada una.\n\n¿Continuar?`))return;
   const btn=$('btn-bkp-pdf'),txt=btn.textContent;btn.disabled=true;
   try{
     const zip=new JSZip(),im=await getImgs(),usados=new Set();
@@ -1377,13 +1447,13 @@ function expBkp(){
 function impBkp(e){
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();
-  r.onload=ev=>{
+  r.onload=async ev=>{
     try{
       const a=JSON.parse(ev.target.result);
       const arr=Array.isArray(a)?a:(a&&Array.isArray(a.quotes)?a.quotes:null);
       if(!arr)throw new Error('formato');
       const val=arr.filter(x=>x&&typeof x==='object'&&x.id);
-      if(!confirm(`El respaldo trae ${val.length} cotizaciones.\nSe unirán a las actuales (si el ID coincide, se reemplaza).\n\n¿Continuar?`))return;
+      if(!await confirmar(`El respaldo trae ${val.length} cotizaciones.\nSe unirán a las actuales (si el ID coincide, se reemplaza).\n\n¿Continuar?`))return;
       const l=getDB();
       val.forEach(x=>{const i=l.findIndex(y=>y.id===x.id);i>=0?l[i]=x:l.push(x)});
       setDB(l);
@@ -1650,7 +1720,7 @@ async function nubeSubirPDF(o,ses){
   if(typeof html2pdf==='undefined')throw new Error('no cargó el generador de PDF (revise la conexión a internet)');
   const im=await getImgs();
   const blob=await html2pdf().set(pdfOpt(o)).from(pdfEl(o,im)).outputPdf('blob');
-  const path=`${ses.user.id}/${nubeKey(o.id)}.pdf`;
+  const path=`${ses.user.id}/${nubeKey(o.id)}.v2.pdf`;   // .v2 = PDF con saltos de página corregidos
   const {error}=await tfSupabase.storage.from(NUBE_BUCKET).upload(path,blob,{contentType:'application/pdf',upsert:true});
   if(error)throw error;
   return path;
@@ -1675,7 +1745,8 @@ async function nubeGuardar(){
     return{ok:true,pdf:!!path,pdfErr};
   }catch(e){
     $('st-save').textContent='⚠ Error al guardar en la nube';$('st-save').style.color='#c00000';
-    return{ok:false,error:nubeMsg(e)};
+    const m=nubeMsg(e);
+    return{ok:false,error:m+(/row-level|policy|permission|denied|not allowed/i.test(m)?'\n\nSolución: ejecute el archivo supabase_reportes.sql en Supabase (SQL Editor) para que todos los correos compartan todo.':'')};
   }
 }
 async function nubeEliminar(id){
@@ -1695,28 +1766,31 @@ async function nubeEliminar(id){
 }
 function abrirURL(u){const w=window.open(u,'_blank');if(!w)location.href=u}
 async function verPDFNube(id){
+  const w=window.open('','_blank');
+  if(w)try{w.document.write('<p style="font-family:Arial;padding:24px">Preparando PDF…</p>')}catch(e){}
+  const ir=u=>{if(w&&!w.closed)w.location.href=u;else abrirURL(u)};
+  const cerrar=()=>{try{if(w&&!w.closed)w.close()}catch(e){}};
   try{
-    const ses=await nubeSesion();if(!ses){alert('Inicie sesión primero.');return}
+    const ses=await nubeSesion();if(!ses){cerrar();alert('Inicie sesión primero.');return}
     const {data:rows,error}=await tfSupabase.from(NUBE_TABLA).select('pdf_url,data').eq('coti_id',id).limit(1);
     if(error)throw error;
     const row=rows&&rows[0],p=row&&row.pdf_url;
-    let motivo=p?'':'Esta cotización todavía no tiene PDF en la nube.';
-    if(p){
+    // PDF vigente (versión .v2): se abre tal cual
+    if(p&&/\.v2\.pdf$/.test(p)){
       const {data,error:e2}=await tfSupabase.storage.from(NUBE_BUCKET).createSignedUrl(p,300);
-      if(!e2&&data&&data.signedUrl){abrirURL(data.signedUrl);return}
-      motivo='El PDF no se encuentra en la nube ('+nubeMsg(e2)+').';
+      if(!e2&&data&&data.signedUrl){ir(data.signedUrl);return}
     }
-    // No existe en Storage: se genera de nuevo con los datos de la cotización y se sube
+    // No existe o es de una versión anterior: se genera de nuevo con los datos actuales y se sube
     const o=getDB().find(x=>x.id===id)||(row&&row.data);
-    if(!o){alert(motivo+'\n\nNo se encontraron los datos de la cotización para volver a generarlo.');return}
-    if(!confirm(motivo+'\n\n¿Generarlo ahora y subirlo a la nube?'))return;
+    if(!o){cerrar();alert('No se encontraron los datos de la cotización para generar el PDF.');return}
     const path=await nubeSubirPDF(o,ses);
     const {error:e3}=await tfSupabase.from(NUBE_TABLA).upsert(nubeFila(o,ses,path),{onConflict:'coti_id'});
     if(e3)throw e3;
+    if(p&&p!==path){try{await tfSupabase.storage.from(NUBE_BUCKET).remove([p])}catch(e){}}
     const {data:d2,error:e4}=await tfSupabase.storage.from(NUBE_BUCKET).createSignedUrl(path,300);
     if(e4)throw e4;
-    abrirURL(d2.signedUrl);
-  }catch(e){alert('No se pudo abrir el PDF: '+nubeMsg(e)+'\n\nSi el mensaje habla de permisos o de "bucket", ejecute de nuevo el archivo supabase_setup.sql en Supabase (SQL Editor).')}
+    ir(d2.signedUrl);
+  }catch(e){cerrar();alert('No se pudo abrir el PDF: '+nubeMsg(e)+'\n\nSi el mensaje habla de permisos o de "bucket", ejecute el archivo supabase_reportes.sql en Supabase (SQL Editor).')}
 }
 /* Trae de la nube las cotizaciones nuevas y las que se guardaron más recientemente en otro equipo */
 async function nubePull(){
@@ -1791,16 +1865,16 @@ function repAlFecha(iso){
   $('rp-fecha').textContent=fechaLarga(iso);
   save();
 }
-function repPlantilla(k){
+async function repPlantilla(k){
   $('rp-tpl').value='';
   const t=REP_TPL[k];if(!t)return;
-  if(rfText($('rp-body')).trim()&&!confirm('Se reemplazará el destinatario y el texto del reporte por la plantilla.\n\n¿Continuar?'))return;
+  if(rfText($('rp-body')).trim()&&!await confirmar('Se reemplazará el destinatario y el texto del reporte por la plantilla.\n\n¿Continuar?'))return;
   $('rp-dest').innerHTML=limpiaRich(t.dest);
   $('rp-body').innerHTML=limpiaRich(t.body);
   save();
 }
-function repLimpiar(){
-  if(!confirm('¿Limpiar este reporte?\n\nSe borrarán el destinatario y el texto. Se conservan fecha, firmas y sello.'))return;
+async function repLimpiar(){
+  if(!await confirmar('¿Limpiar este reporte?\n\nSe borrarán el destinatario y el texto. Se conservan fecha, firmas y sello.'))return;
   $('rp-dest').textContent=REP_DEF.dest;$('rp-body').innerHTML='';$('rp-titulo').value='';
   save();
 }
@@ -1881,21 +1955,21 @@ function repNuevoContenido(){
 }
 
 /* ---------- Nuevo / abrir / cerrar ---------- */
-function nuevoReporte(silencioso=false){
-  if(repSucio&&!confirm('Hay cambios sin guardar en el reporte actual.\n\n¿Descartarlos y crear uno nuevo?'))return;
+async function nuevoReporte(silencioso=false){
+  if(repSucio&&!await confirmar('Hay cambios sin guardar en el reporte actual.\n\n¿Descartarlos y crear uno nuevo?'))return;
   repSucio=false;repId='r'+Date.now();
   repPon(repNuevoContenido());
   if(!silencioso){repEditando=true;verVista('rep');repEst('Nuevo reporte (pulse 💾 Guardar para conservarlo)')}
 }
-function repAbrir(id){
+async function repAbrir(id){
   const o=getRep().find(x=>x.id===id);if(!o)return;
-  if(repSucio&&id!==repId&&!confirm('Hay cambios sin guardar en el reporte actual.\n\n¿Descartarlos y abrir el otro?'))return;
+  if(repSucio&&id!==repId&&!await confirmar('Hay cambios sin guardar en el reporte actual.\n\n¿Descartarlos y abrir el otro?'))return;
   repSucio=false;repId=o.id;repPon(o);
   repEditando=true;verVista('rep');
   repSucio=false;repEst('✓ Abierto','#1e7e34');
 }
-function repCerrar(){
-  if(repSucio&&!confirm('Hay cambios sin guardar en este reporte.\n\n¿Cerrarlo y descartar los cambios?'))return;
+async function repCerrar(){
+  if(repSucio&&!await confirmar('Hay cambios sin guardar en este reporte.\n\n¿Cerrarlo y descartar los cambios?'))return;
   repSucio=false;repEditando=false;
   nuevoReporte(true);          // deja un borrador en blanco, sin abrir el editor
   verVista('rephist');
@@ -1985,7 +2059,7 @@ async function repSubirPDF(o,ses){
   if(typeof html2pdf==='undefined')throw new Error('no cargó el generador de PDF (revise la conexión a internet)');
   const im=await getImgs();
   const blob=await html2pdf().set(repPdfOpt(o)).from(repPdfEl(o,im)).outputPdf('blob');
-  const path=`${nubeKey(o.id)}.pdf`;   // carpeta común: cualquier correo autorizado lo ve y lo actualiza
+  const path=`${nubeKey(o.id)}.v2.pdf`;   // carpeta común: cualquier correo autorizado lo ve y lo actualiza
   const {error}=await tfSupabase.storage.from(REP_BUCKET).upload(path,blob,{contentType:'application/pdf',upsert:true});
   if(error)throw error;
   return path;
@@ -2025,27 +2099,29 @@ async function repNubeEliminar(id){
   }catch(e){return{ok:false,error:nubeMsg(e)}}
 }
 async function repVerPDF(id){
+  const w=window.open('','_blank');
+  if(w)try{w.document.write('<p style="font-family:Arial;padding:24px">Preparando PDF…</p>')}catch(e){}
+  const ir=u=>{if(w&&!w.closed)w.location.href=u;else abrirURL(u)};
+  const cerrar=()=>{try{if(w&&!w.closed)w.close()}catch(e){}};
   try{
-    const ses=await nubeSesion();if(!ses){alert('Inicie sesión primero.');return}
+    const ses=await nubeSesion();if(!ses){cerrar();alert('Inicie sesión primero.');return}
     const {data:rows,error}=await tfSupabase.from(REP_TABLA).select('pdf_url,data').eq('rep_id',id).limit(1);
     if(error)throw error;
     const row=rows&&rows[0],p=row&&row.pdf_url;
-    let motivo=p?'':'Este reporte todavía no tiene PDF en la nube.';
-    if(p){
+    if(p&&/\.v2\.pdf$/.test(p)){
       const {data,error:e2}=await tfSupabase.storage.from(REP_BUCKET).createSignedUrl(p,300);
-      if(!e2&&data&&data.signedUrl){abrirURL(data.signedUrl);return}
-      motivo='El PDF no se encuentra en la nube ('+nubeMsg(e2)+').';
+      if(!e2&&data&&data.signedUrl){ir(data.signedUrl);return}
     }
     const o=getRep().find(x=>x.id===id)||(row&&row.data);
-    if(!o){alert(motivo+'\n\nNo se encontraron los datos del reporte para volver a generarlo.');return}
-    if(!confirm(motivo+'\n\n¿Generarlo ahora y subirlo a la nube?'))return;
+    if(!o){cerrar();alert('No se encontraron los datos del reporte para generar el PDF.');return}
     const path=await repSubirPDF(o,ses);
     const {error:e3}=await tfSupabase.from(REP_TABLA).upsert(repFila(o,ses,path),{onConflict:'rep_id'});
     if(e3)throw e3;
+    if(p&&p!==path){try{await tfSupabase.storage.from(REP_BUCKET).remove([p])}catch(e){}}
     const {data:d2,error:e4}=await tfSupabase.storage.from(REP_BUCKET).createSignedUrl(path,300);
     if(e4)throw e4;
-    abrirURL(d2.signedUrl);
-  }catch(e){alert('No se pudo abrir el PDF: '+nubeMsg(e)+REP_AYUDA)}
+    ir(d2.signedUrl);
+  }catch(e){cerrar();alert('No se pudo abrir el PDF: '+nubeMsg(e)+REP_AYUDA)}
 }
 async function repPull(){
   try{
@@ -2078,7 +2154,7 @@ function repRenderHist(){
   });
 }
 async function repEliminar(id){
-  if(!confirm('¿Eliminar reporte?\n\nTambién se borrará su PDF de la nube.'))return;
+  if(!await confirmar('¿Eliminar reporte?\n\nTambién se borrará su PDF de la nube.'))return;
   const l=getRep().filter(x=>x.id!==id);setRep(l);
   if(repId===id){repSucio=false;repEditando=false;nuevoReporte(true)}
   repRenderHist();
@@ -2090,7 +2166,7 @@ async function repExpBkpPDF(){
   const l=getRep().slice().sort((a,b)=>(a.iso||'').localeCompare(b.iso||'')||(a.upd||0)-(b.upd||0));
   if(!l.length){alert('No hay reportes guardados para respaldar.');return}
   if(typeof html2pdf==='undefined'||typeof JSZip==='undefined'){alert('No se pudieron cargar las herramientas de PDF/ZIP (se necesita internet). Revise la conexión y recargue la página.');return}
-  if(!confirm(`Se generará un ZIP con ${l.length} PDF (uno por reporte).\nPuede tardar unos segundos por cada uno.\n\n¿Continuar?`))return;
+  if(!await confirmar(`Se generará un ZIP con ${l.length} PDF (uno por reporte).\nPuede tardar unos segundos por cada uno.\n\n¿Continuar?`))return;
   const btn=$('btn-rbkp-pdf'),txt=btn.textContent;btn.disabled=true;
   try{
     const zip=new JSZip(),im=await getImgs(),usados=new Set();
