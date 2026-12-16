@@ -300,7 +300,7 @@ body{height:100vh;height:100dvh;overflow:hidden;padding:0;display:flex;flex-dire
 
 /* ===== Hoja del reporte (como Word) ===== */
 #vista-reporte.sheet{padding:0;max-width:none;width:var(--rp-w,816px);position:relative;background:#fff;border-top:5px solid #7b3fc4;border-radius:0 0 4px 4px;box-shadow:0 4px 18px rgba(0,0,0,.2)}
-.rp-page{box-sizing:border-box;min-height:var(--rp-h,1056px);padding:.4in .4in .5in .4in;font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.45;color:#000}
+.rp-page{box-sizing:border-box;min-height:var(--rp-h,1056px);padding:.7in .8in .8in .8in;font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.45;color:#000}
 .rp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.35}
 .rp-head-l{width:60%}
 .rp-head-r{width:36%;text-align:center;display:flex;flex-direction:column;align-items:stretch}
@@ -389,16 +389,16 @@ body{background:
 #barra-permiso .pag-row>span:first-child{color:#14532d}
 
 #vista-permiso.sheet{padding:0;max-width:none;width:var(--pm-w,816px);position:relative;background:#fff;border-top:5px solid #15803d;border-radius:0 0 4px 4px;box-shadow:0 4px 18px rgba(0,0,0,.2)}
-.pm-page{box-sizing:border-box;min-height:var(--pm-h,1056px);padding:.4in .4in .5in .4in;font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.4;color:#000}
-.pm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.pm-logo{cursor:pointer;flex:none}
-.pm-logo img{display:block;max-width:200px;max-height:90px}
-.pm-head-r{flex:1;min-width:0;text-align:right}
-#vista-permiso .pm-emp{font-family:Calibri,Carlito,Arial,sans-serif;font-size:24px;color:#44546a;line-height:1.1;text-align:right;margin-top:6px}
-#vista-permiso .pm-tel{font-family:Calibri,Carlito,Arial,sans-serif;font-size:11px;color:#44546a;text-align:right}
-#vista-permiso .pm-mail{font-size:11px;color:#0563c1;text-decoration:underline;margin-top:6px}
-#vista-permiso .pm-fecha{text-align:right;margin-top:14px}
-#vista-permiso .pm-dest{margin-top:18px}
+.pm-page{box-sizing:border-box;min-height:var(--pm-h,1056px);padding:.7in .8in .8in .8in;font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.4;color:#000}
+.pm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.35}
+.pm-head-l{width:60%}
+.pm-head-r{width:36%;text-align:center;display:flex;flex-direction:column;align-items:stretch}
+.pm-logo{cursor:pointer;margin-bottom:6px;text-align:center}
+.pm-logo img{display:inline-block;max-width:190px;max-height:85px}
+#vista-permiso .pm-emp{font-size:18px;font-weight:bold;color:#111;margin-bottom:10px}
+#vista-permiso .pm-lbl{font-weight:bold;color:#1f3864;border-bottom:1.5px solid #8ea9db!important;padding:3px 0;text-align:left}
+#vista-permiso .pm-val{text-align:center;padding:3px 2px}
+#vista-permiso .pm-dest{margin-top:26px}
 #vista-permiso .pm-body{margin-top:14px;text-align:justify;min-height:4em}
 #vista-permiso .pm-hor{margin-top:10px}
 .pm-tabla{width:100%;border-collapse:collapse;margin-top:18px}
@@ -732,14 +732,19 @@ Técnico Supervisor</div>
 <main class="sheet" id="vista-permiso" style="display:none">
   <div class="pm-page" id="pm-page">
     <div class="pm-head">
-      <div class="pm-logo" id="pm-box-logo" onclick="document.getElementById('in-logo').click()" title="Clic para cambiar logo"><img id="pm-img-logo" alt="Logo"></div>
-      <div class="pm-head-r">
+      <div class="pm-head-l">
         <div class="rf pm-emp" id="pm-emp" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
-        <div class="rf pm-tel" id="pm-tel" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+        <div class="tf-contact-row"><div class="tf-icon">📍</div><div class="rf tf-contact-input" id="pm-dir" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+        <div class="tf-contact-row"><div class="tf-icon">📞</div><div class="rf tf-contact-input" id="pm-tel" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+        <div class="tf-contact-row"><div class="tf-icon">✉</div><div class="rf tf-contact-input" id="pm-mail" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+      </div>
+      <div class="pm-head-r">
+        <div class="pm-logo" id="pm-box-logo" onclick="document.getElementById('in-logo').click()" title="Clic para cambiar logo"><img id="pm-img-logo" alt="Logo"></div>
+        <div class="rf pm-lbl" id="pm-lbl-fecha" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+        <div class="rf pm-val" id="pm-fecha" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+        <div class="rf pm-val" id="pm-dist" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
       </div>
     </div>
-    <div class="rf pm-mail" id="pm-mail" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
-    <div class="rf pm-fecha" id="pm-fecha" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
     <div class="rf pm-dest" id="pm-dest" contenteditable="true" spellcheck="true" data-ph="Empresa a la que va dirigido…" oninput="rfIn(this)"></div>
     <div class="rf pm-body" id="pm-body" contenteditable="true" spellcheck="true" data-ph="El motivo de la presente es para informarle que…" oninput="rfIn(this)"></div>
     <div class="rf pm-hor" id="pm-hor" contenteditable="true" spellcheck="false" data-ph="Miércoles 28/10/2026 Horario de 8:00 A 4:00 P/M" oninput="rfIn(this)" style="display:none"></div>
@@ -1746,6 +1751,9 @@ function pbl(h){
       const c=n.cloneNode(true);c.classList.add('pbl');c.style.breakInside='avoid';c.style.pageBreakInside='avoid';
       out.push(c.outerHTML);return;
     }
+    if(n.nodeType===3&&n.textContent.indexOf('\n')>=0){
+      n.textContent.split('\n').forEach((seg,i)=>{if(i>0)flush();if(seg)cur.push(ser(document.createTextNode(seg)))});return;
+    }
     cur.push(ser(n));
   });
   if(cur.length)flush();
@@ -1783,7 +1791,7 @@ function docInner(o,im){
     h+=`<div style="margin-top:12px;font-weight:bold;font-size:13px;line-height:1.4">${pbl(rt(o,'nota-txt',o.notaTxt))}</div>`;
   if(String(o.cierre||"").trim())h+=`<p style="margin:20px 0 0 0;font-size:13.5px;line-height:1.4">${nl(o.cierre)}</p>`;
   const SL='border-bottom:1.5px solid #000;font-weight:bold;font-size:14px;padding:0 0 2px 0;text-align:left';
-  const SP='text-align:center;padding-top:5px;font-weight:bold;font-size:13.5px;line-height:1.35;vertical-align:top';
+  const SP='text-align:center;padding-top:5px;font-weight:bold;font-size:13.5px;line-height:1.35;vertical-align:top;white-space:pre-wrap;word-wrap:break-word';
   h+=`<div class="keep" style="page-break-inside:avoid;break-inside:avoid;padding:0 45px;margin-top:24px">
     <table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse">
       <tr><td width="40%" style="width:40%;height:110px"></td><td width="20%" style="width:20%"></td><td width="40%" align="center" valign="bottom" style="width:40%;height:110px;text-align:center;vertical-align:bottom">${imgTag(im.sello,240,100)}</td></tr>
@@ -1852,14 +1860,14 @@ async function imprimir(o0,inner0){
    Si el documento es más ancho que eso, lo de la derecha se corta (por eso se cortaban los montos).
    Por eso el ancho se calcula igual: pulgadas útiles x 96 px. */
 function pdfEl(o,im){
-  const pg=dimPag(o),wpx=Math.floor((pg.W-0.8)*96);
+  const pg=dimPag(o),wpx=Math.floor((pg.W-1.2)*96);
   const el=document.createElement('div');
   el.style.cssText=`width:${wpx}px;box-sizing:border-box;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif`;
   el.innerHTML=docInner(o,im);
   return el;
 }
 const pdfOpt=o=>({
-  margin:[0.4,0.4,0.5,0.4],filename:nombreArchivo(o)+'.pdf',
+  margin:[0.6,0.6,0.7,0.6],filename:nombreArchivo(o)+'.pdf',
   image:{type:'jpeg',quality:0.98},
   html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},
   jsPDF:{unit:'in',format:[dimPag(o).W,dimPag(o).H],orientation:dimPag(o).land?'landscape':'portrait'},
@@ -2100,7 +2108,7 @@ function repCambiarPagina(){
 function repGuias(){
   const g=$('rp-guias');if(!g||$('vista-reporte').style.display==='none')return;
   const d=dimPag({pag:$('rp-sel-pag').value,ori:$('rp-sel-ori').value});
-  const ch=(d.H-0.9)*96,top=0.4*96,alto=$('rp-page').offsetHeight-0.9*96;
+  const ch=(d.H-1.5)*96,top=0.7*96,alto=$('rp-page').offsetHeight-1.5*96;
   const n=Math.max(0,Math.floor((alto-1)/ch));
   let h='';for(let k=1;k<=n;k++)h+=`<div class="rp-pb" style="top:${Math.round(top+k*ch)}px"><span>Fin de la página ${k}</span></div>`;
   g.innerHTML=h;
@@ -2226,12 +2234,12 @@ function repDocInner(o,im){
   return h+'</div>';
 }
 function repPdfEl(o,im){
-  const pg=dimPag(o),wpx=Math.floor((pg.W-0.8)*96),el=document.createElement('div');
+  const pg=dimPag(o),wpx=Math.floor((pg.W-1.6)*96),el=document.createElement('div');
   el.style.cssText=`width:${wpx}px;box-sizing:border-box;background:#fff;color:#000`;
   el.innerHTML=repDocInner(o,im);return el;
 }
 const repNombreArchivo=o=>`Reporte_${slug(o.titulo)||'sin_titulo'}_${o.iso||hoyISO()}`;
-const repPdfOpt=o=>Object.assign(pdfOpt(o),{filename:repNombreArchivo(o)+'.pdf'});
+const repPdfOpt=o=>Object.assign(pdfOpt(o),{filename:repNombreArchivo(o)+'.pdf',margin:[0.7,0.8,0.8,0.8]});
 const repShim=o=>Object.assign({},o,{num:o.titulo||'Reporte',emp:o.destTxt||''});
 function repActual(){const o=repCollect();if(!o.titulo)o.titulo='Reporte '+o.iso;return o}
 function repImprimir(){return imprimir(repShim(repActual()),repDocInner)}
@@ -2401,7 +2409,7 @@ const PMDB='tf_perm_v1',PMPER='tf_personal_v1';
 const getPm=()=>{try{const a=JSON.parse(localStorage.getItem(PMDB));return Array.isArray(a)?a:[]}catch(e){return[]}};
 const setPm=l=>{try{localStorage.setItem(PMDB,JSON.stringify(l));return true}catch(e){return false}};
 let pmId=null,pmEditando=false,pmSucio=false;
-const PMF=['pm-emp','pm-tel','pm-mail','pm-fecha','pm-dest','pm-body','pm-hor'];
+const PMF=['pm-emp','pm-dir','pm-tel','pm-mail','pm-lbl-fecha','pm-fecha','pm-dist','pm-dest','pm-body','pm-hor'];
 const PM_DEF={emp:'Aire Acondicionado Y Refrigeración',tel:'2532-4617/2293-9206',mail:'turbo-frio@hotmail.com/turbo_frio@yahoo.com',ciudad:'San Salvador'};
 const PM_DEST_VACIO='<b>[NOMBRE DE LA EMPRESA]</b><br>Atte. [Nombre de la persona a quien va dirigido]';
 const PM_CIERRE=' Por lo cual le envío la lista del personal de <b>TURBO-FRIO</b>.';
@@ -2435,6 +2443,8 @@ function pmGetPersonal(){
 }
 function pmSetPersonal(arr,upd){try{localStorage.setItem(PMPER,JSON.stringify({personal:arr,upd:upd||Date.now()}))}catch(e){}}
 const pmPersonaFila=p=>({n:esc(p.n),d:esc('DUI: '+p.dui+(p.sup?' (Supervisor)':''))});
+/* Encabezado igual al de las cotizaciones (toma los datos que tengas puestos allí) */
+function pmEncabezado(iso){const h=repEncabezado(iso),o={};Object.keys(h).forEach(k=>{o[k.replace('rp-','pm-')]=h[k]});return o}
 function pmEst(t,c){const s=$('st-save');s.textContent=t;s.style.color=c||'#475569'}
 
 /* ---------- Tabla de personal ---------- */
@@ -2459,7 +2469,7 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- Opciones ---------- */
 function pmToggle(){$('pm-hor').style.display=$('pm-chk-hor').checked?'block':'none';pmGuias()}
-function pmAlFecha(iso){if(!iso)return;$('pm-fecha').textContent=pmFechaTxt(iso);save()}
+function pmAlFecha(iso){if(!iso)return;$('pm-fecha').textContent=fechaLarga(iso);save()}
 async function pmPlantilla(k){
   $('pm-tpl').value='';
   const t=PM_TPL[k];if(!t)return;
@@ -2499,7 +2509,7 @@ function pmCambiarPagina(){
 function pmGuias(){
   const g=$('pm-guias');if(!g||$('vista-permiso').style.display==='none')return;
   const d=dimPag({pag:$('pm-sel-pag').value,ori:$('pm-sel-ori').value});
-  const ch=(d.H-0.9)*96,top=0.4*96,alto=$('pm-page').offsetHeight-0.9*96;
+  const ch=(d.H-1.5)*96,top=0.7*96,alto=$('pm-page').offsetHeight-1.5*96;
   const n=Math.max(0,Math.floor((alto-1)/ch));
   let h='';for(let k=1;k<=n;k++)h+=`<div class="pm-pb" style="top:${Math.round(top+k*ch)}px"><span>Fin de la página ${k}</span></div>`;
   g.innerHTML=h;
@@ -2515,7 +2525,10 @@ function pmCollect(){
     destTxt:pmTxt(f['pm-dest']).slice(0,120),nPers:people.length};
 }
 function pmPon(o){
-  const base=pmNuevoContenido().f,F=Object.assign({},base,o.f||{});
+  const of=Object.assign({},o.f||{});
+  if(!('pm-dir' in of))['pm-emp','pm-tel','pm-mail','pm-fecha'].forEach(k=>{delete of[k]});   // permisos hechos con el encabezado anterior
+  const F=Object.assign({'pm-dest':'','pm-body':'','pm-hor':''},pmEncabezado(o.iso||hoyISO()),of);
+  {const tl=document.createElement('div');tl.innerHTML=F['pm-tel']||'';const tx=tl.textContent.trim(),nt=fixTel(tx);if(nt!==tx)F['pm-tel']=esc(nt)}
   PMF.forEach(id=>{$(id).innerHTML=limpiaRich(F[id]??'')});
   pmPonPersonas(o.people||[]);
   $('pm-titulo').value=o.titulo||'';$('pm-fecha-iso').value=o.iso||hoyISO();
@@ -2526,8 +2539,7 @@ function pmNuevoContenido(){
   const iso=hoyISO();
   return {titulo:'',iso,horOn:false,
     pag:localStorage.getItem('tf_pm_pag')||'carta',ori:localStorage.getItem('tf_pm_ori')||'v',
-    f:{'pm-emp':esc(PM_DEF.emp),'pm-tel':esc(PM_DEF.tel),'pm-mail':esc(PM_DEF.mail),'pm-fecha':esc(pmFechaTxt(iso)),
-       'pm-dest':PM_DEST_VACIO,'pm-body':PM_TPL.esqueleto.body,'pm-hor':''},
+    f:Object.assign(pmEncabezado(iso),{'pm-dest':PM_DEST_VACIO,'pm-body':PM_TPL.esqueleto.body,'pm-hor':''}),
     people:pmGetPersonal().map(pmPersonaFila)};
 }
 
@@ -2555,7 +2567,7 @@ async function pmDuplicar(id){
   const o=getPm().find(x=>x.id===id);if(!o)return;
   if(pmSucio&&!await confirmar('Hay cambios sin guardar en el permiso actual.\n\n¿Descartarlos y crear la copia?'))return;
   pmSucio=false;pmId='p'+Date.now();
-  const c=JSON.parse(JSON.stringify(o));c.iso=hoyISO();c.f['pm-fecha']=esc(pmFechaTxt(c.iso));c.titulo=(o.titulo||'')+' (copia)';
+  const c=JSON.parse(JSON.stringify(o));c.iso=hoyISO();c.f['pm-fecha']=esc(fechaLarga(c.iso));c.titulo=(o.titulo||'')+' (copia)';
   pmPon(c);pmEditando=true;verVista('perm');
   pmSucio=true;pmEst('Copia lista: cambie la fecha o el texto y pulse 💾 Guardar','#b45309');
 }
@@ -2594,17 +2606,25 @@ async function pmGuardarManual(){
 function pmDocInner(o,im){
   const f=o.f||{},R=id=>limpiaRich(f[id]||'');
   const PRE='white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere';
-  const CAL="Calibri,Carlito,Arial,Helvetica,sans-serif";
+  const AR='font-family:Arial,Helvetica,sans-serif';
+  const contacto=(ic,id)=>`<div style="background:#f2f2f2;padding:4px 8px;font-size:13px;margin-bottom:6px;${AR};${PRE}">${ic} ${R(id)}</div>`;
+  const LBL=`font-weight:bold;color:#1f3864;border-bottom:1.5px solid #8ea9db;padding:3px 0;font-size:13px;text-align:left;${AR}`;
+  const VAL=`text-align:center;padding:3px 2px;font-size:13px;${AR}`;
   let h=`<div style="font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.4;color:#000">`;
   h+=`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse"><tr>
-    <td width="40%" valign="top" style="width:40%;vertical-align:top">${imgTag(im.logo,200,90)}</td>
-    <td width="60%" valign="top" style="width:60%;vertical-align:top;text-align:right">
-      <div style="font-family:${CAL};font-size:24px;color:#44546a;line-height:1.1;margin-top:6px;text-align:right;${PRE}">${R('pm-emp')}</div>
-      <div style="font-family:${CAL};font-size:11px;color:#44546a;text-align:right;${PRE}">${R('pm-tel')}</div>
+    <td width="60%" valign="top" style="width:60%;vertical-align:top;padding-right:14px">
+      <div style="font-size:18px;font-weight:bold;color:#111;margin-bottom:10px;${AR}">${R('pm-emp')}</div>
+      ${contacto('📍','pm-dir')}${contacto('📞','pm-tel')}${contacto('✉','pm-mail')}
+    </td>
+    <td width="40%" valign="top" align="center" style="width:40%;vertical-align:top;text-align:center">
+      <div style="margin-bottom:6px;text-align:center">${imgTag(im.logo,190,85)}</div>
+      <table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse">
+        <tr><td style="${LBL}">${R('pm-lbl-fecha')}</td></tr>
+        <tr><td style="${VAL}">${R('pm-fecha')}</td></tr>
+        <tr><td style="${VAL}">${R('pm-dist')}</td></tr>
+      </table>
     </td></tr></table>`;
-  h+=`<div style="font-size:11px;color:#0563c1;text-decoration:underline;margin-top:6px;${PRE}">${R('pm-mail')}</div>`;
-  h+=`<div style="text-align:right;margin-top:14px;${PRE}">${R('pm-fecha')}</div>`;
-  h+=`<div style="margin-top:18px;${PRE}">${R('pm-dest')}</div>`;
+  h+=`<div style="margin-top:26px;${PRE}">${R('pm-dest')}</div>`;
   h+=`<div style="margin-top:14px;text-align:justify;${PRE}">${pbl(R('pm-body'))}</div>`;
   if(o.horOn)h+=`<div style="margin-top:10px;${PRE}">${pbl(R('pm-hor'))}</div>`;
   const P=o.people||[];
@@ -2616,12 +2636,12 @@ function pmDocInner(o,im){
   return h+'</div>';
 }
 function pmPdfEl(o,im){
-  const pg=dimPag(o),wpx=Math.floor((pg.W-0.8)*96),el=document.createElement('div');
+  const pg=dimPag(o),wpx=Math.floor((pg.W-1.6)*96),el=document.createElement('div');
   el.style.cssText=`width:${wpx}px;box-sizing:border-box;background:#fff;color:#000`;
   el.innerHTML=pmDocInner(o,im);return el;
 }
 const pmNombreArchivo=o=>`Permiso_${slug(o.titulo)||'sin_titulo'}_${o.iso||hoyISO()}`;
-const pmPdfOpt=o=>Object.assign(pdfOpt(o),{filename:pmNombreArchivo(o)+'.pdf'});
+const pmPdfOpt=o=>Object.assign(pdfOpt(o),{filename:pmNombreArchivo(o)+'.pdf',margin:[0.7,0.8,0.8,0.8]});
 const pmShim=o=>Object.assign({},o,{num:o.titulo||'Permiso',emp:o.destTxt||''});
 function pmActual(){const o=pmCollect();if(!o.titulo)o.titulo='Permiso '+o.iso;return o}
 function pmImprimir(){return imprimir(pmShim(pmActual()),pmDocInner)}
