@@ -374,6 +374,70 @@ body{background:
   .sb-nav{display:flex;gap:4px}
   #sidebar .nav-btn{width:auto;white-space:nowrap;flex:none}
 }
+
+/* ===== PERMISOS ===== */
+#sidebar #nav-perm{--c:#15803d;--c-soft:#dcfce7}
+#sidebar #nav-permhist{--c:#0e7490;--c-soft:#cffafe}
+#barra-permiso .pm-meta{background:#e6f6ec;border-left:4px solid #15803d;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-radius:6px;font-size:12.5px;font-weight:bold;color:#14532d}
+#barra-permiso .pm-meta>span:first-child::before{content:"🪪 "}
+#barra-permiso .pm-meta label{display:flex;align-items:center;gap:6px}
+#barra-permiso input[type=text],#barra-permiso input[type=date],#barra-permiso select{font-size:12.5px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#000}
+#pm-titulo{width:260px}
+#barra-permiso .pm-btn{background:#15803d;color:#fff;border:0;border-radius:7px;padding:6px 12px;font-weight:bold;font-size:12.5px;cursor:pointer}
+#barra-permiso .pm-btn:hover{background:#116a32}
+#barra-permiso .pag-row{background:#e6f6ec;border-left-color:#15803d}
+#barra-permiso .pag-row>span:first-child{color:#14532d}
+
+#vista-permiso.sheet{padding:0;max-width:none;width:var(--pm-w,816px);position:relative;background:#fff;border-top:5px solid #15803d;border-radius:0 0 4px 4px;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.pm-page{box-sizing:border-box;min-height:var(--pm-h,1056px);padding:.4in .4in .5in .4in;font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.4;color:#000}
+.pm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.pm-logo{cursor:pointer;flex:none}
+.pm-logo img{display:block;max-width:200px;max-height:90px}
+.pm-head-r{flex:1;min-width:0;text-align:right}
+#vista-permiso .pm-emp{font-family:Calibri,Carlito,Arial,sans-serif;font-size:24px;color:#44546a;line-height:1.1;text-align:right;margin-top:6px}
+#vista-permiso .pm-tel{font-family:Calibri,Carlito,Arial,sans-serif;font-size:11px;color:#44546a;text-align:right}
+#vista-permiso .pm-mail{font-size:11px;color:#0563c1;text-decoration:underline;margin-top:6px}
+#vista-permiso .pm-fecha{text-align:right;margin-top:14px}
+#vista-permiso .pm-dest{margin-top:18px}
+#vista-permiso .pm-body{margin-top:14px;text-align:justify;min-height:4em}
+#vista-permiso .pm-hor{margin-top:10px}
+.pm-tabla{width:100%;border-collapse:collapse;margin-top:18px}
+.pm-tabla td{padding:2px 0;vertical-align:top;font-weight:bold;font-size:11pt}
+.pm-tabla td:nth-child(1){width:58%;padding-right:10px}
+.pm-tabla td.pm-x{width:30px;text-align:right}
+.pm-x button{border:0;background:#fee2e2;color:#b91c1c;width:22px;height:22px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;opacity:0;transition:opacity .12s}
+.pm-tabla tr:hover .pm-x button,.pm-x button:focus{opacity:1}
+.pm-add{margin-top:8px;border:1px dashed #86b79a;background:#f0fbf4;color:#15803d;border-radius:8px;padding:6px 14px;font-weight:bold;font-size:12.5px;cursor:pointer}
+.pm-add:hover{background:#dcfce7}
+#vista-permiso .rf:focus{background:#f6fbf8!important;border-color:transparent!important;box-shadow:0 0 0 1px #86b79a}
+#pm-guias{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none}
+.pm-pb{position:absolute;left:0;right:0;border-top:2px dashed #8fa3bd}
+.pm-pb span{position:absolute;right:8px;top:-9px;background:#fff;padding:0 8px;font:bold 10px Arial,sans-serif;color:#64748b}
+
+/* ===== Permisos guardados ===== */
+#vista-permhist{border-top-color:#0e7490}
+#vista-permhist .hist-head h2{color:#0e7490!important}
+#vista-permhist .hist-head h2::before{content:"🗃 "}
+#vista-permhist .hist-table th{background:#0e7490}
+#vista-permhist .hist-table tbody tr:hover{background:#ecfeff}
+#vista-permhist .btn-open{background:#0e7490}
+#vista-permhist .hist-table td:nth-child(4){white-space:nowrap}
+
+/* ===== Cuadro de personal ===== */
+.tfd-card.pm-dlg{max-width:640px;text-align:left}
+.pm-dlg .tfd-tit{text-align:center}
+.pm-dlg .tfd-msg{text-align:center}
+.pm-plist{max-height:44vh;overflow:auto;margin:10px 0 4px;border:1px solid #e2e8f0;border-radius:10px;padding:6px}
+.pm-prow{display:grid;grid-template-columns:24px 1fr 150px 78px 30px;gap:8px;align-items:center;padding:4px 2px}
+.pm-prow:nth-child(odd){background:#f8fafc}
+.pm-prow input[type=text]{width:100%;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;font-family:inherit;text-transform:uppercase}
+.pm-prow input.pm-pd{text-transform:none}
+.pm-prow label{font-size:12px;color:#475569;display:flex;align-items:center;gap:4px}
+.pm-prow button{border:0;background:#fee2e2;color:#b91c1c;border-radius:6px;cursor:pointer;height:26px;font-size:14px}
+.pm-dlg-top{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pm-dlg-top button{border:1px solid #cbd5e1;background:#f1f5f9;color:#334155;border-radius:7px;padding:5px 11px;font-size:12.5px;font-weight:bold;cursor:pointer}
+.pm-dlg-top button:hover{background:#e2e8f0}
+@media(max-width:600px){.pm-prow{grid-template-columns:24px 1fr 30px}.pm-prow .pm-pd,.pm-prow label{grid-column:2/4}}
 </style>
 </head>
 <body>
@@ -410,6 +474,9 @@ body{background:
     <div class="sb-grp">Reportes</div>
     <button class="nav-btn" id="nav-rep" onclick="verVista('rep')"><span class="sb-ic">📄</span><span class="sb-tx">Editor de Reportes</span></button>
     <button class="nav-btn" id="nav-rephist" onclick="verVista('rephist')"><span class="sb-ic">🗂</span><span class="sb-tx">Reportes Guardados</span><span class="sb-badge"><span id="cnt-r">0</span></span></button>
+    <div class="sb-grp">Permisos</div>
+    <button class="nav-btn" id="nav-perm" onclick="verVista('perm')"><span class="sb-ic">🪪</span><span class="sb-tx">Editor de Permisos</span></button>
+    <button class="nav-btn" id="nav-permhist" onclick="verVista('permhist')"><span class="sb-ic">🗃</span><span class="sb-tx">Permisos Guardados</span><span class="sb-badge"><span id="cnt-p">0</span></span></button>
   </nav>
 </aside>
 <div id="app-main">
@@ -495,6 +562,36 @@ body{background:
       <option value="h">Horizontal</option>
     </select>
     <span id="rp-pag-info" style="font-weight:normal;color:#475569">21.59 x 27.94 cm</span>
+  </div>
+</div>
+<div class="subbar no-print" id="barra-permiso" style="display:none">
+  <div class="pm-meta">
+    <span>Datos del permiso:</span>
+    <label>Título <input type="text" id="pm-titulo" placeholder="Ej: Digicel Lourdes diciembre" oninput="save()"></label>
+    <label>Fecha <input type="date" id="pm-fecha-iso" onchange="pmAlFecha(this.value)"></label>
+    <label>Plantilla
+      <select id="pm-tpl" onchange="pmPlantilla(this.value)">
+        <option value="">Elegir…</option>
+        <option value="esqueleto">Esqueleto (campos en blanco)</option>
+        <option value="mant">Mantenimiento preventivo</option>
+        <option value="inst">Instalación</option>
+        <option value="trabajo">Trabajo especial</option>
+        <option value="dias">Varios días con horario</option>
+      </select>
+    </label>
+  </div>
+  <div class="opt-row">
+    <button type="button" class="pm-btn" onclick="pmPersonal()">👥 Elegir personal</button>
+    <label><input type="checkbox" id="pm-chk-hor" onchange="pmToggle();save()"> Horarios por día</label>
+  </div>
+  <div class="pag-row">
+    <span>Tamaño de página:</span>
+    <select id="pm-sel-pag" onchange="pmCambiarPagina()"></select>
+    <select id="pm-sel-ori" onchange="pmCambiarPagina()">
+      <option value="v">Vertical</option>
+      <option value="h">Horizontal</option>
+    </select>
+    <span id="pm-pag-info" style="font-weight:normal;color:#475569">21.59 x 27.94 cm</span>
   </div>
 </div>
 </div>
@@ -632,6 +729,25 @@ Técnico Supervisor</div>
   </div>
   <div id="rp-guias"></div>
 </main>
+<main class="sheet" id="vista-permiso" style="display:none">
+  <div class="pm-page" id="pm-page">
+    <div class="pm-head">
+      <div class="pm-logo" id="pm-box-logo" onclick="document.getElementById('in-logo').click()" title="Clic para cambiar logo"><img id="pm-img-logo" alt="Logo"></div>
+      <div class="pm-head-r">
+        <div class="rf pm-emp" id="pm-emp" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+        <div class="rf pm-tel" id="pm-tel" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+      </div>
+    </div>
+    <div class="rf pm-mail" id="pm-mail" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+    <div class="rf pm-fecha" id="pm-fecha" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+    <div class="rf pm-dest" id="pm-dest" contenteditable="true" spellcheck="true" data-ph="Empresa a la que va dirigido…" oninput="rfIn(this)"></div>
+    <div class="rf pm-body" id="pm-body" contenteditable="true" spellcheck="true" data-ph="El motivo de la presente es para informarle que…" oninput="rfIn(this)"></div>
+    <div class="rf pm-hor" id="pm-hor" contenteditable="true" spellcheck="false" data-ph="Miércoles 28/10/2026 Horario de 8:00 A 4:00 P/M" oninput="rfIn(this)" style="display:none"></div>
+    <table class="pm-tabla"><tbody id="pm-tb"></tbody></table>
+    <button type="button" class="pm-add no-print" onclick="pmAddFila()">+ Agregar persona</button>
+  </div>
+  <div id="pm-guias"></div>
+</main>
 <section class="hist-panel" id="vista-hist" style="display: block;">
   <div class="hist-head">
     <h2 style="color:#1f4e78;font-size:18px">Historial de Cotizaciones Guardadas</h2>
@@ -659,6 +775,19 @@ Técnico Supervisor</div>
   <table class="hist-table">
     <thead><tr><th>Fecha</th><th>Título</th><th>Destinatario</th><th>Acciones</th></tr></thead>
     <tbody id="rep-hist-body"></tbody>
+  </table>
+</section>
+<section class="hist-panel" id="vista-permhist" style="display:none">
+  <div class="hist-head">
+    <h2 style="font-size:18px">Permisos Guardados</h2>
+    <div class="hist-tools">
+      <input type="text" class="hist-search" id="pm-buscador" placeholder="Buscar empresa, título, fecha..." oninput="pmRenderHist()">
+      <button class="btn-bkp" id="btn-pbkp-pdf" style="background:#b91c1c" onclick="pmExpBkpPDF()" title="ZIP con un PDF por cada permiso">⬇ Respaldo PDF</button>
+    </div>
+  </div>
+  <table class="hist-table">
+    <thead><tr><th>Fecha</th><th>Empresa / Destinatario</th><th>Título</th><th>Acciones</th></tr></thead>
+    <tbody id="perm-hist-body"></tbody>
   </table>
 </section>
 </div>
@@ -913,7 +1042,7 @@ function cambiaCaso(t,m){
 }
 
 (function(){
-  const bar=$('fmt-global'),root={contains:n=>$('vista-editor').contains(n)||$('vista-reporte').contains(n)},selT=$('rt-size'),selC=$('rt-case');
+  const bar=$('fmt-global'),root={contains:n=>$('vista-editor').contains(n)||$('vista-reporte').contains(n)||$('vista-permiso').contains(n)},selT=$('rt-size'),selC=$('rt-case');
   let act=null,tam='';
   const ED='[contenteditable="true"]';
   const FC='input:not([type=file]):not([type=date]):not([type=checkbox]):not([type=hidden]),textarea,[data-sty]';
@@ -1126,27 +1255,34 @@ function cambiaModo(n){
   modo=n;const e=ESTADO[n];if(e){st.textContent=e.t;st.style.color=e.c}
 }
 function verVista(v){
-  if(v==='editor'&&!editando){cambiaModo('cot');nuevaCoti();return}   // sin cotización abierta: el editor empieza con una NUEVA
-  if(v==='rep'&&!repEditando){cambiaModo('rep');nuevoReporte();return} // igual con reportes
-  cambiaModo((v==='rep'||v==='rephist')?'rep':'cot');
-  const ed=v==='editor',rp=v==='rep';
+  const MODO={editor:'cot',hist:'cot',rep:'rep',rephist:'rep',perm:'perm',permhist:'perm'};
+  if(v==='editor'&&!editando){cambiaModo('cot');nuevaCoti();return}          // sin cotización abierta: el editor empieza con una NUEVA
+  if(v==='rep'&&!repEditando){cambiaModo('rep');nuevoReporte();return}       // igual con reportes
+  if(v==='perm'&&!pmEditando){cambiaModo('perm');nuevoPermiso();return}      // e igual con permisos
+  cambiaModo(MODO[v]);
+  const ed=v==='editor',rp=v==='rep',pm=v==='perm',edit=ed||rp||pm;
   $('vista-editor').style.display=ed?'block':'none';
   $('vista-reporte').style.display=rp?'block':'none';
+  $('vista-permiso').style.display=pm?'block':'none';
   $('barra-controles').style.display=ed?'flex':'none';
   $('barra-reporte').style.display=rp?'flex':'none';
-  $('fmt-global').style.display=(ed||rp)?'flex':'none';
+  $('barra-permiso').style.display=pm?'flex':'none';
+  $('fmt-global').style.display=edit?'flex':'none';
   $('vista-hist').style.display=v==='hist'?'block':'none';
   $('vista-rephist').style.display=v==='rephist'?'block':'none';
-  ['editor','hist','rep','rephist'].forEach(k=>$('nav-'+k).classList.toggle('active',k===v));
-  $('btn-opts').style.display=(ed||rp)?'':'none';
-  $('btn-cerrar').style.display=(ed||rp)?'':'none';
+  $('vista-permhist').style.display=v==='permhist'?'block':'none';
+  ['editor','hist','rep','rephist','perm','permhist'].forEach(k=>$('nav-'+k).classList.toggle('active',k===v));
+  $('btn-opts').style.display=edit?'':'none';
+  $('btn-cerrar').style.display=edit?'':'none';
   $('doc-scroll').scrollTop=0;
-  const bar=$(rp?'barra-reporte':'barra-controles');
+  const bar=$(pm?'barra-permiso':rp?'barra-reporte':'barra-controles');
   $('btn-opts').textContent=bar.classList.contains('min')?'⚙ Mostrar opciones ▾':'⚙ Ocultar opciones ▴';
   if(ed){aplicarPagina();autoAll()}
   else if(rp){repAplicarPagina()}
+  else if(pm){pmAplicarPagina()}
   else if(v==='hist')renderHist();
-  else repRenderHist();
+  else if(v==='rephist')repRenderHist();
+  else pmRenderHist();
 }
 async function cerrarCoti(){
   if(sucio&&!await confirmar('Hay cambios sin guardar en esta cotización.\n\n¿Cerrarla y descartar los cambios?'))return;
@@ -1154,7 +1290,7 @@ async function cerrarCoti(){
   nuevaCoti(true);             // deja un borrador en blanco, sin abrir el editor
   verVista('hist');
 }
-function toggleOpts(){const b=$(modo==='rep'?'barra-reporte':'barra-controles'),m=b.classList.toggle('min');$('btn-opts').textContent=m?'⚙ Mostrar opciones ▾':'⚙ Ocultar opciones ▴'}
+function toggleOpts(){const b=$(modo==='perm'?'barra-permiso':modo==='rep'?'barra-reporte':'barra-controles'),m=b.classList.toggle('min');$('btn-opts').textContent=m?'⚙ Mostrar opciones ▾':'⚙ Ocultar opciones ▴'}
 function toggleOpt(){
   [['tabla','box-tabla'],['det','box-det'],['comp','box-comp'],['term','box-term'],['nota','box-nota']]
     .forEach(([k,b])=>{$(b).style.display=$('chk-'+k).checked?'block':'none'});
@@ -1280,6 +1416,7 @@ function collect(){
 let sucio=false;
 function save(){
   if(modo==='rep')return repSave();
+  if(modo==='perm')return pmSave();
   if(!idAct)return false;
   sucio=true;
   $('st-save').textContent='● Cambios sin guardar (pulse 💾 Guardar)';
@@ -1538,6 +1675,7 @@ function verImgs(){
   const lg=localStorage.getItem('tf_img6_logo'),sl=localStorage.getItem('tf_img6_sello');
   if(lg)$('img-logo').src=lg;
   if(sl)$('img-sello').src=sl;
+  const pml=$('pm-img-logo');if(pml)pml.src=$('img-logo').src;
   const sbl=$('sb-logo');if(sbl)sbl.src=$('img-logo').src;
   const ra=$('rp-img-logo'),rb=$('rp-img-sello');if(ra)ra.src=$('img-logo').src;if(rb)rb.src=$('img-sello').src;
 }
@@ -1867,7 +2005,7 @@ window.addEventListener('focus',()=>nubePull());   // al volver a la ventana
 
 /* ============ Inicio ============ */
 window.onload=()=>{
-  verImgs();driveInit();nubePull();repInit();
+  verImgs();driveInit();nubePull();repInit();pmInit();
   const l=getDB();$('cnt-h').textContent=l.length;
   nuevaCoti(true);        // borrador en blanco listo, pero el editor NO se abre
   verVista('hist');       // primer plano: el Historial
@@ -2238,13 +2376,13 @@ async function repExpBkpPDF(){
 }
 
 /* ---------- Botones de la barra superior: actúan sobre lo que esté abierto ---------- */
-const accNueva=()=>modo==='rep'?nuevoReporte():nuevaCoti();
-const accLimpiar=()=>modo==='rep'?repLimpiar():limpiarCoti();
-const accGuardar=()=>modo==='rep'?repGuardarManual():guardarManual();
-const accImprimir=()=>modo==='rep'?repImprimir():imprimir();
-const accPDF=()=>modo==='rep'?repPDFLocal():guardarPDF();
-const accWord=()=>modo==='rep'?repWord():guardarWord();
-const accCerrar=()=>modo==='rep'?repCerrar():cerrarCoti();
+const accNueva=()=>modo==='perm'?nuevoPermiso():modo==='rep'?nuevoReporte():nuevaCoti();
+const accLimpiar=()=>modo==='perm'?pmLimpiar():modo==='rep'?repLimpiar():limpiarCoti();
+const accGuardar=()=>modo==='perm'?pmGuardarManual():modo==='rep'?repGuardarManual():guardarManual();
+const accImprimir=()=>modo==='perm'?pmImprimir():modo==='rep'?repImprimir():imprimir();
+const accPDF=()=>modo==='perm'?pmPDFLocal():modo==='rep'?repPDFLocal():guardarPDF();
+const accWord=()=>modo==='perm'?pmWord():modo==='rep'?repWord():guardarWord();
+const accCerrar=()=>modo==='perm'?pmCerrar():modo==='rep'?repCerrar():cerrarCoti();
 window.addEventListener('beforeunload',e=>{if(repSucio){e.preventDefault();e.returnValue=''}});
 
 function repInit(){
@@ -2253,6 +2391,445 @@ function repInit(){
   nuevoReporte(true);
   repPull();
 }
+</script>
+<script>
+/* =====================================================================
+   PERMISOS: carta de ingreso del personal (editor tipo Word, historial,
+   PDF en Supabase y respaldo ZIP)
+   ===================================================================== */
+const PMDB='tf_perm_v1',PMPER='tf_personal_v1';
+const getPm=()=>{try{const a=JSON.parse(localStorage.getItem(PMDB));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const setPm=l=>{try{localStorage.setItem(PMDB,JSON.stringify(l));return true}catch(e){return false}};
+let pmId=null,pmEditando=false,pmSucio=false;
+const PMF=['pm-emp','pm-tel','pm-mail','pm-fecha','pm-dest','pm-body','pm-hor'];
+const PM_DEF={emp:'Aire Acondicionado Y Refrigeración',tel:'2532-4617/2293-9206',mail:'turbo-frio@hotmail.com/turbo_frio@yahoo.com',ciudad:'San Salvador'};
+const PM_DEST_VACIO='<b>[NOMBRE DE LA EMPRESA]</b><br>Atte. [Nombre de la persona a quien va dirigido]';
+const PM_CIERRE=' Por lo cual le envío la lista del personal de <b>TURBO-FRIO</b>.';
+const PM_TPL={
+  esqueleto:{body:'El motivo de la presente es para informarle que [trabajo a realizar] en [lugar / sucursal] el día [día y fecha] de [hora inicio] a [hora fin].'+PM_CIERRE},
+  mant:{body:'El motivo de la presente es para informarle que se realizará mantenimiento preventivo de los Aires Acondicionados instalados en [lugar / sucursal] el día [día y fecha] de [hora inicio] a [hora fin].'+PM_CIERRE},
+  inst:{body:'El motivo de la presente es para informarle que se realizará instalación de Aire Acondicionado en [lugar / proyecto] el día [día y fecha] de [hora inicio] a [hora fin].'+PM_CIERRE},
+  trabajo:{body:'El motivo de la presente es para informarle que se llevará a cabo el trabajo de [descripción: arranque de cuarto frío, reparación, etc.] en [lugar / sucursal] el día [día y fecha].'+PM_CIERRE},
+  dias:{body:'El motivo de la presente es para informarle que se realizará mantenimiento preventivo de los Aires Acondicionados instalados en [lugar / sucursal], en los siguientes días y horarios.'+PM_CIERRE,
+        hor:'[Día] [dd/mm/aaaa] Horario de [8:00 A 4:00 P/M]<br>[Día] [dd/mm/aaaa] Horario de [8:00 A 4:00 P/M]<br>[Día] [dd/mm/aaaa] Horario de [8:00 A 4:00 P/M]',horOn:true}
+};
+/* Lista base del personal (tomada de los permisos de ejemplo). Se edita desde "Elegir personal". */
+const PERSONAL_DEF=[
+  {n:'OSCAR MANUEL MARTÍNEZ',dui:'01557721-6',sup:true},
+  {n:'JOSUÉ JAVIER MARTÍNEZ',dui:'03663439-0'},
+  {n:'NELSON OSWALDO VASQUEZ',dui:'00783107-0'},
+  {n:'ERICK ALEXANDER FABIÁN',dui:'04112769-1'},
+  {n:'CRISTIAN RICARDO DOMINGUEZ',dui:'05509256-5'},
+  {n:'MARGARITO LUIS DIAZ',dui:'01156525-9'},
+  {n:'WILFREDO ERIBERTO MANCIA',dui:'05305025-8'},
+  {n:'RONALD OSWALDO VASQUEZ',dui:'06148590-4'},
+  {n:'ALDO ENRIQUE CRUZ',dui:'06254041-4'},
+  {n:'MELVIN VLADIMIR LOPEZ',dui:'03914194-8'}
+];
+const pmTxt=h=>{const t=document.createElement('div');t.innerHTML=String(h||'').replace(/<br\s*\/?>|<\/div>|<\/p>/gi,' ');return t.textContent.replace(/\s+/g,' ').trim()};
+const duiDe=t=>((String(t).match(/\d{6,9}-\d/)||[''])[0]);
+const pmFechaTxt=iso=>{const [y,m,d]=iso.split('-').map(Number);return `${PM_DEF.ciudad} ${d} de ${MESES[m-1]} de ${y}`};
+function pmGetPersonal(){
+  try{const o=JSON.parse(localStorage.getItem(PMPER));if(o&&Array.isArray(o.personal)&&o.personal.length)return o.personal}catch(e){}
+  return PERSONAL_DEF.map(x=>Object.assign({},x));
+}
+function pmSetPersonal(arr,upd){try{localStorage.setItem(PMPER,JSON.stringify({personal:arr,upd:upd||Date.now()}))}catch(e){}}
+const pmPersonaFila=p=>({n:esc(p.n),d:esc('DUI: '+p.dui+(p.sup?' (Supervisor)':''))});
+function pmEst(t,c){const s=$('st-save');s.textContent=t;s.style.color=c||'#475569'}
+
+/* ---------- Tabla de personal ---------- */
+const pmFila=(n='',d='')=>`<tr><td><div class="rf pm-cn" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)">${limpiaRich(n)}</div></td><td><div class="rf pm-cd" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)">${limpiaRich(d)}</div></td><td class="pm-x no-print"><button type="button" tabindex="-1" onclick="pmDelFila(this)" title="Quitar de la lista">×</button></td></tr>`;
+function pmPonPersonas(arr){$('pm-tb').innerHTML=(arr||[]).map(p=>pmFila(p.n,p.d)).join('')}
+function pmLeerPersonas(){
+  return [...$('pm-tb').rows].map(tr=>({n:limpiaRich(tr.querySelector('.pm-cn').innerHTML),d:limpiaRich(tr.querySelector('.pm-cd').innerHTML)}))
+    .filter(p=>pmTxt(p.n)||pmTxt(p.d));
+}
+function pmAddFila(){
+  $('pm-tb').insertAdjacentHTML('beforeend',pmFila('','DUI: '));
+  const f=$('pm-tb').lastElementChild.querySelector('.pm-cn');f.focus();save();
+}
+function pmDelFila(b){b.closest('tr').remove();save()}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  const c=e.target&&e.target.closest&&e.target.closest('.pm-cn,.pm-cd');if(!c||!$('pm-tb').contains(c))return;
+  e.preventDefault();
+  if(c.classList.contains('pm-cn')){c.closest('tr').querySelector('.pm-cd').focus()}
+  else{const nx=c.closest('tr').nextElementSibling;if(nx)nx.querySelector('.pm-cn').focus();else pmAddFila()}
+},true);
+
+/* ---------- Opciones ---------- */
+function pmToggle(){$('pm-hor').style.display=$('pm-chk-hor').checked?'block':'none';pmGuias()}
+function pmAlFecha(iso){if(!iso)return;$('pm-fecha').textContent=pmFechaTxt(iso);save()}
+async function pmPlantilla(k){
+  $('pm-tpl').value='';
+  const t=PM_TPL[k];if(!t)return;
+  if(pmTxt($('pm-body').innerHTML)&&!/\[/.test($('pm-body').textContent)&&!await confirmar('Se reemplazará el texto del permiso por la plantilla.\n\nSe conservan la fecha, el destinatario y la lista de personal.\n\n¿Continuar?'))return;
+  $('pm-body').innerHTML=limpiaRich(t.body);
+  if(!pmTxt($('pm-dest').innerHTML)||/\[/.test($('pm-dest').textContent))$('pm-dest').innerHTML=limpiaRich(PM_DEST_VACIO);
+  $('pm-hor').innerHTML=limpiaRich(t.hor||'');
+  $('pm-chk-hor').checked=!!t.horOn;pmToggle();
+  save();
+}
+async function pmLimpiar(){
+  if(!await confirmar('¿Limpiar este permiso?\n\nSe borran el destinatario, el texto y los horarios. Se conservan la fecha y la lista de personal.'))return;
+  $('pm-dest').innerHTML='';$('pm-body').innerHTML='';$('pm-hor').innerHTML='';$('pm-titulo').value='';
+  save();
+}
+
+/* ---------- Tamaño de página ---------- */
+function pmInitPagSel(){
+  const sel=$('pm-sel-pag');if(sel.options.length)return;
+  Object.entries(PAGS).forEach(([k,v])=>{const op=document.createElement('option');op.value=k;op.textContent=`${v[0]} (${v[1]} x ${v[2]} cm)`;sel.appendChild(op)});
+}
+function pmSetPagina(k,ori){pmInitPagSel();$('pm-sel-pag').value=PAGS[k]?k:'carta';$('pm-sel-ori').value=ori==='h'?'h':'v';pmAplicarPagina()}
+function pmAplicarPagina(){
+  const d=dimPag({pag:$('pm-sel-pag').value,ori:$('pm-sel-ori').value});
+  $('pm-pag-info').textContent=`${d.cmW} x ${d.cmH} cm`;
+  const wpx=Math.round(d.W*96),hpx=Math.round(d.H*96),avail=anchoMax();
+  const z=wpx>avail?avail/wpx:1,sh=$('vista-permiso');
+  sh.style.setProperty('--pm-w',wpx+'px');sh.style.setProperty('--pm-h',hpx+'px');sh.style.zoom=z;
+  if(modo==='perm')document.documentElement.style.setProperty('--sheet-w',Math.max(Math.min(640,avail),Math.min(avail,Math.round(wpx*z)))+'px');
+  pmGuias();
+}
+function pmCambiarPagina(){
+  pmAplicarPagina();
+  try{localStorage.setItem('tf_pm_pag',$('pm-sel-pag').value);localStorage.setItem('tf_pm_ori',$('pm-sel-ori').value)}catch(e){}
+  save();
+}
+function pmGuias(){
+  const g=$('pm-guias');if(!g||$('vista-permiso').style.display==='none')return;
+  const d=dimPag({pag:$('pm-sel-pag').value,ori:$('pm-sel-ori').value});
+  const ch=(d.H-0.9)*96,top=0.4*96,alto=$('pm-page').offsetHeight-0.9*96;
+  const n=Math.max(0,Math.floor((alto-1)/ch));
+  let h='';for(let k=1;k<=n;k++)h+=`<div class="pm-pb" style="top:${Math.round(top+k*ch)}px"><span>Fin de la página ${k}</span></div>`;
+  g.innerHTML=h;
+}
+window.addEventListener('resize',()=>{if(modo==='perm'&&$('vista-permiso').style.display!=='none')pmAplicarPagina()});
+
+/* ---------- Leer / poner datos ---------- */
+function pmCollect(){
+  const f={};PMF.forEach(id=>{f[id]=limpiaRich($(id).innerHTML)});
+  const people=pmLeerPersonas();
+  return {id:pmId,titulo:$('pm-titulo').value.trim(),iso:$('pm-fecha-iso').value||hoyISO(),f,people,
+    horOn:$('pm-chk-hor').checked,pag:$('pm-sel-pag').value,ori:$('pm-sel-ori').value,
+    destTxt:pmTxt(f['pm-dest']).slice(0,120),nPers:people.length};
+}
+function pmPon(o){
+  const base=pmNuevoContenido().f,F=Object.assign({},base,o.f||{});
+  PMF.forEach(id=>{$(id).innerHTML=limpiaRich(F[id]??'')});
+  pmPonPersonas(o.people||[]);
+  $('pm-titulo').value=o.titulo||'';$('pm-fecha-iso').value=o.iso||hoyISO();
+  $('pm-chk-hor').checked=!!o.horOn;
+  pmSetPagina(o.pag||'carta',o.ori||'v');pmToggle();
+}
+function pmNuevoContenido(){
+  const iso=hoyISO();
+  return {titulo:'',iso,horOn:false,
+    pag:localStorage.getItem('tf_pm_pag')||'carta',ori:localStorage.getItem('tf_pm_ori')||'v',
+    f:{'pm-emp':esc(PM_DEF.emp),'pm-tel':esc(PM_DEF.tel),'pm-mail':esc(PM_DEF.mail),'pm-fecha':esc(pmFechaTxt(iso)),
+       'pm-dest':PM_DEST_VACIO,'pm-body':PM_TPL.esqueleto.body,'pm-hor':''},
+    people:pmGetPersonal().map(pmPersonaFila)};
+}
+
+/* ---------- Nuevo / abrir / duplicar / cerrar ---------- */
+function pmSave(){
+  if(!pmId)return false;
+  pmSucio=true;pmEst('● Cambios sin guardar (pulse 💾 Guardar)','#b45309');
+  requestAnimationFrame(pmGuias);
+  return true;
+}
+async function nuevoPermiso(silencioso=false){
+  if(pmSucio&&!await confirmar('Hay cambios sin guardar en el permiso actual.\n\n¿Descartarlos y crear uno nuevo?'))return;
+  pmSucio=false;pmId='p'+Date.now();
+  pmPon(pmNuevoContenido());
+  if(!silencioso){pmEditando=true;verVista('perm');pmEst('Nuevo permiso (pulse 💾 Guardar para conservarlo)')}
+}
+async function pmAbrir(id){
+  const o=getPm().find(x=>x.id===id);if(!o)return;
+  if(pmSucio&&id!==pmId&&!await confirmar('Hay cambios sin guardar en el permiso actual.\n\n¿Descartarlos y abrir el otro?'))return;
+  pmSucio=false;pmId=o.id;pmPon(o);
+  pmEditando=true;verVista('perm');
+  pmSucio=false;pmEst('✓ Abierto','#1e7e34');
+}
+async function pmDuplicar(id){
+  const o=getPm().find(x=>x.id===id);if(!o)return;
+  if(pmSucio&&!await confirmar('Hay cambios sin guardar en el permiso actual.\n\n¿Descartarlos y crear la copia?'))return;
+  pmSucio=false;pmId='p'+Date.now();
+  const c=JSON.parse(JSON.stringify(o));c.iso=hoyISO();c.f['pm-fecha']=esc(pmFechaTxt(c.iso));c.titulo=(o.titulo||'')+' (copia)';
+  pmPon(c);pmEditando=true;verVista('perm');
+  pmSucio=true;pmEst('Copia lista: cambie la fecha o el texto y pulse 💾 Guardar','#b45309');
+}
+async function pmCerrar(){
+  if(pmSucio&&!await confirmar('Hay cambios sin guardar en este permiso.\n\n¿Cerrarlo y descartar los cambios?'))return;
+  pmSucio=false;pmEditando=false;
+  nuevoPermiso(true);
+  verVista('permhist');
+}
+
+/* ---------- Guardar ---------- */
+function pmGuardarReal(){
+  if(!pmId)return false;
+  const o=pmCollect();
+  if(!o.titulo){o.titulo=pmTxt(String(o.f['pm-dest']||'').split(/<br\s*\/?>|<\/div>/i)[0]).slice(0,60)||('Permiso '+o.iso);$('pm-titulo').value=o.titulo}
+  o.upd=Date.now();
+  const l=getPm(),i=l.findIndex(x=>x.id===pmId);
+  i>=0?l[i]=o:l.push(o);
+  const ok=setPm(l);
+  $('cnt-p').textContent=l.length;
+  if(ok)pmSucio=false;
+  pmEst(ok?`✓ Guardado (${new Date().toLocaleTimeString()})`:'⚠ NO se pudo guardar (almacenamiento lleno)',ok?'#1e7e34':'#c00000');
+  return ok;
+}
+async function pmGuardarManual(){
+  if(!pmGuardarReal()){alert('No se pudo guardar: el almacenamiento del navegador está lleno.');return}
+  const o=getPm().find(x=>x.id===pmId);
+  let msg=`Permiso "${o.titulo}" guardado en Permisos Guardados.`;
+  const r=await pmNubeGuardar(o);
+  msg+=r.ok?`\n☁ Guardado en la nube${r.pdf?' (con PDF)':' (sin PDF: '+r.pdfErr+')'}.`:`\n⚠ No se pudo guardar en la nube: ${r.error}`;
+  alert(msg);
+  pmEditando=false;pmSucio=false;verVista('permhist');
+}
+
+/* ---------- Documento limpio (PDF / Imprimir / Word) ---------- */
+function pmDocInner(o,im){
+  const f=o.f||{},R=id=>limpiaRich(f[id]||'');
+  const PRE='white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere';
+  const CAL="Calibri,Carlito,Arial,Helvetica,sans-serif";
+  let h=`<div style="font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.4;color:#000">`;
+  h+=`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse"><tr>
+    <td width="40%" valign="top" style="width:40%;vertical-align:top">${imgTag(im.logo,200,90)}</td>
+    <td width="60%" valign="top" style="width:60%;vertical-align:top;text-align:right">
+      <div style="font-family:${CAL};font-size:24px;color:#44546a;line-height:1.1;margin-top:6px;text-align:right;${PRE}">${R('pm-emp')}</div>
+      <div style="font-family:${CAL};font-size:11px;color:#44546a;text-align:right;${PRE}">${R('pm-tel')}</div>
+    </td></tr></table>`;
+  h+=`<div style="font-size:11px;color:#0563c1;text-decoration:underline;margin-top:6px;${PRE}">${R('pm-mail')}</div>`;
+  h+=`<div style="text-align:right;margin-top:14px;${PRE}">${R('pm-fecha')}</div>`;
+  h+=`<div style="margin-top:18px;${PRE}">${R('pm-dest')}</div>`;
+  h+=`<div style="margin-top:14px;text-align:justify;${PRE}">${pbl(R('pm-body'))}</div>`;
+  if(o.horOn)h+=`<div style="margin-top:10px;${PRE}">${pbl(R('pm-hor'))}</div>`;
+  const P=o.people||[];
+  if(P.length){
+    h+=`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:18px">`;
+    h+=P.map(p=>`<tr><td width="58%" style="width:58%;padding:3px 10px 3px 0;vertical-align:top;font-weight:bold;font-size:11pt;${PRE}">${limpiaRich(p.n||'')}</td><td width="42%" style="width:42%;padding:3px 0;vertical-align:top;font-weight:bold;font-size:11pt;${PRE}">${limpiaRich(p.d||'')}</td></tr>`).join('');
+    h+='</table>';
+  }
+  return h+'</div>';
+}
+function pmPdfEl(o,im){
+  const pg=dimPag(o),wpx=Math.floor((pg.W-0.8)*96),el=document.createElement('div');
+  el.style.cssText=`width:${wpx}px;box-sizing:border-box;background:#fff;color:#000`;
+  el.innerHTML=pmDocInner(o,im);return el;
+}
+const pmNombreArchivo=o=>`Permiso_${slug(o.titulo)||'sin_titulo'}_${o.iso||hoyISO()}`;
+const pmPdfOpt=o=>Object.assign(pdfOpt(o),{filename:pmNombreArchivo(o)+'.pdf'});
+const pmShim=o=>Object.assign({},o,{num:o.titulo||'Permiso',emp:o.destTxt||''});
+function pmActual(){const o=pmCollect();if(!o.titulo)o.titulo='Permiso '+o.iso;return o}
+function pmImprimir(){return imprimir(pmShim(pmActual()),pmDocInner)}
+function pmWord(){return guardarWord(pmActual(),pmDocInner,pmNombreArchivo)}
+async function pmPDFLocal(){
+  if(typeof html2pdf==='undefined'){alert('No se pudo cargar el generador de PDF (necesita internet). Se abrirá la ventana de impresión: elija "Guardar como PDF".');return pmImprimir()}
+  const o=pmActual(),im=await getImgs();
+  pmEst('Generando PDF…');
+  try{await html2pdf().set(pmPdfOpt(o)).from(pmPdfEl(o,im)).save();pmEst('✓ PDF descargado','#1e7e34')}
+  catch(e){pmEst('⚠ Error al crear el PDF','#c00000');alert('No se pudo crear el PDF: '+(e&&e.message||e))}
+}
+
+/* ---------- Nube (Supabase): tabla "permisos" + carpeta "permisos-pdf" ---------- */
+const PM_TABLA='permisos',PM_BUCKET='permisos-pdf';
+const PM_AYUDA='\n\nSi el mensaje habla de que no existe la tabla, el bucket o de permisos, ejecute el archivo supabase_permisos.sql en Supabase (SQL Editor).';
+async function pmSubirPDF(o,ses){
+  if(typeof html2pdf==='undefined')throw new Error('no cargó el generador de PDF (revise la conexión a internet)');
+  const im=await getImgs();
+  const blob=await html2pdf().set(pmPdfOpt(o)).from(pmPdfEl(o,im)).outputPdf('blob');
+  const path=`${nubeKey(o.id)}.v2.pdf`;
+  const {error}=await tfSupabase.storage.from(PM_BUCKET).upload(path,blob,{contentType:'application/pdf',upsert:true});
+  if(error)throw error;
+  return path;
+}
+const pmFilaNube=(o,ses,path)=>{
+  const row={permiso_id:o.id,user_id:ses.user.id,titulo:o.titulo,dest:o.destTxt||'',iso:o.iso,data:o,updated_at:new Date().toISOString()};
+  if(path)row.pdf_url=path;
+  return row;
+};
+async function pmNubeGuardar(o){
+  try{
+    const ses=await nubeSesion();
+    if(!ses)return{ok:false,error:'no hay sesión iniciada'};
+    pmEst('☁ Subiendo permiso a la nube…');
+    let path=null,pdfErr='';
+    try{path=await pmSubirPDF(o,ses)}catch(e){pdfErr=nubeMsg(e)}
+    const {error}=await tfSupabase.from(PM_TABLA).upsert(pmFilaNube(o,ses,path),{onConflict:'permiso_id'});
+    if(error)throw error;
+    pmEst(`✓ ${o.titulo} guardado en la nube`,'#1e7e34');
+    return{ok:true,pdf:!!path,pdfErr};
+  }catch(e){
+    pmEst('⚠ Error al guardar en la nube','#c00000');
+    return{ok:false,error:nubeMsg(e)+PM_AYUDA};
+  }
+}
+async function pmNubeEliminar(id){
+  try{
+    const ses=await nubeSesion();
+    if(!ses)return{ok:false,error:'no hay sesión iniciada'};
+    const {data:rows,error:e1}=await tfSupabase.from(PM_TABLA).select('pdf_url').eq('permiso_id',id);
+    if(e1)throw e1;
+    const paths=(rows||[]).map(r=>r.pdf_url).filter(Boolean);
+    if(paths.length){const {error}=await tfSupabase.storage.from(PM_BUCKET).remove(paths);if(error)throw error}
+    const {error}=await tfSupabase.from(PM_TABLA).update({data:{id,borrada:true,upd:Date.now()},pdf_url:null,titulo:'',dest:'',updated_at:new Date().toISOString()}).eq('permiso_id',id);
+    if(error)throw error;
+    return{ok:true};
+  }catch(e){return{ok:false,error:nubeMsg(e)}}
+}
+async function pmVerPDF(id){
+  const w=window.open('','_blank');
+  if(w)try{w.document.write('<p style="font-family:Arial;padding:24px">Preparando PDF…</p>')}catch(e){}
+  const ir=u=>{if(w&&!w.closed)w.location.href=u;else abrirURL(u)};
+  const cerrar=()=>{try{if(w&&!w.closed)w.close()}catch(e){}};
+  try{
+    const ses=await nubeSesion();if(!ses){cerrar();alert('Inicie sesión primero.');return}
+    const {data:rows,error}=await tfSupabase.from(PM_TABLA).select('pdf_url,data').eq('permiso_id',id).limit(1);
+    if(error)throw error;
+    const row=rows&&rows[0],p=row&&row.pdf_url;
+    if(p&&/\.v2\.pdf$/.test(p)){
+      const {data,error:e2}=await tfSupabase.storage.from(PM_BUCKET).createSignedUrl(p,300);
+      if(!e2&&data&&data.signedUrl){ir(data.signedUrl);return}
+    }
+    const o=getPm().find(x=>x.id===id)||(row&&row.data);
+    if(!o){cerrar();alert('No se encontraron los datos del permiso para generar el PDF.');return}
+    const path=await pmSubirPDF(o,ses);
+    const {error:e3}=await tfSupabase.from(PM_TABLA).upsert(pmFilaNube(o,ses,path),{onConflict:'permiso_id'});
+    if(e3)throw e3;
+    if(p&&p!==path){try{await tfSupabase.storage.from(PM_BUCKET).remove([p])}catch(e){}}
+    const {data:d2,error:e4}=await tfSupabase.storage.from(PM_BUCKET).createSignedUrl(path,300);
+    if(e4)throw e4;
+    ir(d2.signedUrl);
+  }catch(e){cerrar();alert('No se pudo abrir el PDF: '+nubeMsg(e)+PM_AYUDA)}
+}
+async function pmPersonalNube(arr,upd){
+  try{
+    const ses=await nubeSesion();if(!ses)return;
+    await tfSupabase.from(PM_TABLA).upsert({permiso_id:'__personal__',user_id:ses.user.id,titulo:'',dest:'',iso:'',data:{id:'__personal__',personal:arr,upd},updated_at:new Date().toISOString()},{onConflict:'permiso_id'});
+  }catch(e){console.warn('personal nube:',e)}
+}
+async function pmPull(){
+  try{
+    const ses=await nubeSesion();if(!ses)return;
+    const {data,error}=await tfSupabase.from(PM_TABLA).select('permiso_id,data').not('data','is',null);
+    if(error)throw error;
+    let l=getPm(),n=0;
+    (data||[]).forEach(r=>{
+      const c=r.data;if(!c||!c.id)return;
+      if(c.id==='__personal__'){
+        let loc=null;try{loc=JSON.parse(localStorage.getItem(PMPER))}catch(e){}
+        if(Array.isArray(c.personal)&&c.personal.length&&(!loc||(c.upd||0)>(loc.upd||0)))pmSetPersonal(c.personal,c.upd);
+        return;
+      }
+      const i=l.findIndex(x=>x.id===c.id);
+      if(c.borrada){if(i>=0&&(c.upd||0)>(l[i].upd||0)){l.splice(i,1);n++}return}
+      if(i<0){l.push(c);n++}
+      else if((c.upd||0)>(l[i].upd||0)){l[i]=c;n++}
+    });
+    if(n){setPm(l);$('cnt-p').textContent=l.length;pmRenderHist()}
+  }catch(e){console.warn('pmPull:',e)}
+}
+window.addEventListener('focus',()=>pmPull());
+setInterval(()=>{if(!document.hidden)pmPull()},20000);
+
+/* ---------- Permisos Guardados ---------- */
+function pmRenderHist(){
+  const l=getPm().sort((a,b)=>(b.iso||'').localeCompare(a.iso||'')||(b.upd||0)-(a.upd||0));
+  const q=$('pm-buscador').value.toLowerCase(),hb=$('perm-hist-body');hb.innerHTML='';$('cnt-p').textContent=l.length;
+  l.forEach(c=>{
+    if(!`${c.iso} ${c.titulo} ${c.destTxt}`.toLowerCase().includes(q))return;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${esc(c.iso)}</td><td><strong>${esc(c.destTxt)||'—'}</strong><div style="font-size:11.5px;color:#64748b">${c.nPers!=null?c.nPers:(c.people||[]).length} persona(s)</div></td><td>${esc(c.titulo)||'Sin título'}</td><td><button class="btn-open" onclick="pmAbrir('${esc(c.id)}')">Abrir / Editar</button><button class="btn-open" onclick="pmVerPDF('${esc(c.id)}')" title="Abrir el PDF guardado en la nube" style="margin-left:4px">PDF</button><button class="btn-open" onclick="pmDuplicar('${esc(c.id)}')" title="Crear un permiso nuevo a partir de este" style="margin-left:4px;background:#475569">Duplicar</button><button class="btn-del-h" onclick="pmEliminar('${esc(c.id)}')">X</button></td>`;
+    hb.appendChild(tr);
+  });
+}
+async function pmEliminar(id){
+  if(!await confirmar('¿Eliminar permiso?\n\nTambién se borrará su PDF de la nube.'))return;
+  const l=getPm().filter(x=>x.id!==id);setPm(l);
+  if(pmId===id){pmSucio=false;pmEditando=false;nuevoPermiso(true)}
+  pmRenderHist();
+  const r=await pmNubeEliminar(id);
+  if(!r.ok)alert('Se eliminó de este equipo, pero NO de la nube:\n'+r.error);
+}
+async function pmExpBkpPDF(){
+  const l=getPm().slice().sort((a,b)=>(a.iso||'').localeCompare(b.iso||'')||(a.upd||0)-(b.upd||0));
+  if(!l.length){alert('No hay permisos guardados para respaldar.');return}
+  if(typeof html2pdf==='undefined'||typeof JSZip==='undefined'){alert('No se pudieron cargar las herramientas de PDF/ZIP (se necesita internet). Revise la conexión y recargue la página.');return}
+  if(!await confirmar(`Se generará un ZIP con ${l.length} PDF (uno por permiso).\nPuede tardar unos segundos por cada uno.\n\n¿Continuar?`))return;
+  const btn=$('btn-pbkp-pdf'),txt=btn.textContent;btn.disabled=true;
+  try{
+    const zip=new JSZip(),im=await getImgs(),usados=new Set();
+    for(let i=0;i<l.length;i++){
+      btn.textContent=`Generando ${i+1} de ${l.length}…`;
+      const o=l[i],blob=await html2pdf().set(pmPdfOpt(o)).from(pmPdfEl(o,im)).outputPdf('blob');
+      let base=pmNombreArchivo(o),k=base,c=2;
+      while(usados.has(k))k=base+'_'+c++;
+      usados.add(k);zip.file(k+'.pdf',blob);
+    }
+    btn.textContent='Comprimiendo…';
+    descargar(await zip.generateAsync({type:'blob'}),`Respaldo_PDF_Permisos_TurboFrio_${hoyISO()}.zip`);
+  }catch(e){alert('No se pudo crear el respaldo en PDF: '+(e&&e.message||e))}
+  finally{btn.disabled=false;btn.textContent=txt}
+}
+
+/* ---------- Elegir / administrar el personal ---------- */
+function pmPersonal(){
+  const roster=pmGetPersonal(),usados=new Set(pmLeerPersonas().map(p=>duiDe(pmTxt(p.d))).filter(Boolean));
+  const ov=document.createElement('div');ov.className='tfd-ov';
+  ov.innerHTML=`<div class="tfd-card tfd-ask-t pm-dlg" role="dialog" aria-modal="true">
+    <div class="tfd-tit">Personal de Turbo Frío</div>
+    <div class="tfd-msg">Marque quién va en este permiso. También puede corregir nombres o DUI, agregar o quitar personas: la lista queda guardada para los próximos permisos.</div>
+    <div class="pm-dlg-top"><button type="button" data-a="todos">Marcar todos</button><button type="button" data-a="ninguno">Quitar todos</button><button type="button" data-a="nuevo">+ Agregar persona</button></div>
+    <div class="pm-plist" id="pm-plist"></div>
+    <div class="tfd-btns"><button type="button" class="tfd-no">Cancelar</button><button type="button" class="tfd-ok">Aplicar al permiso</button></div></div>`;
+  const lista=ov.querySelector('#pm-plist');
+  const fila=(p,chk)=>{
+    const d=document.createElement('div');d.className='pm-prow';
+    d.innerHTML=`<input type="checkbox" class="pm-pk" ${chk?'checked':''}><input type="text" class="pm-pn" placeholder="NOMBRE COMPLETO"><input type="text" class="pm-pd" placeholder="00000000-0"><label><input type="checkbox" class="pm-ps" ${p.sup?'checked':''}>Superv.</label><button type="button" title="Quitar de la lista">🗑</button>`;
+    d.querySelector('.pm-pn').value=p.n||'';d.querySelector('.pm-pd').value=p.dui||'';
+    d.querySelector('button').onclick=()=>d.remove();
+    lista.appendChild(d);return d;
+  };
+  roster.forEach(p=>fila(p,usados.has(p.dui)));
+  ov.querySelector('.pm-dlg-top').onclick=e=>{
+    const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==='nuevo'){const d=fila({n:'',dui:'',sup:false},true);d.querySelector('.pm-pn').focus();lista.scrollTop=lista.scrollHeight}
+    else lista.querySelectorAll('.pm-pk').forEach(c=>c.checked=a==='todos');
+  };
+  const cerrar=()=>{document.removeEventListener('keydown',tecla,true);ov.remove()};
+  const tecla=e=>{if(e.key==='Escape'){e.stopPropagation();cerrar()}};
+  document.addEventListener('keydown',tecla,true);
+  ov.querySelector('.tfd-no').onclick=cerrar;
+  ov.querySelector('.tfd-ok').onclick=()=>{
+    const nuevo=[],elegidos=[];
+    lista.querySelectorAll('.pm-prow').forEach(r=>{
+      const n=r.querySelector('.pm-pn').value.trim().toUpperCase(),dui=r.querySelector('.pm-pd').value.trim();
+      if(!n)return;
+      const p={n,dui,sup:r.querySelector('.pm-ps').checked};
+      nuevo.push(p);if(r.querySelector('.pm-pk').checked)elegidos.push(p);
+    });
+    const upd=Date.now();pmSetPersonal(nuevo,upd);pmPersonalNube(nuevo,upd);
+    // se conservan las filas escritas a mano que no son de la lista
+    const nombres=new Set(nuevo.map(p=>p.dui)),antiguos=new Set(roster.map(p=>p.dui));
+    const manuales=pmLeerPersonas().filter(p=>{const d=duiDe(pmTxt(p.d));return !d||(!nombres.has(d)&&!antiguos.has(d))});
+    pmPonPersonas(elegidos.map(pmPersonaFila).concat(manuales));
+    cerrar();save();
+  };
+  document.body.appendChild(ov);
+  ov.querySelector('.tfd-ok').focus();
+}
+
+function pmInit(){
+  pmInitPagSel();
+  $('cnt-p').textContent=getPm().length;
+  nuevoPermiso(true);
+  pmPull();
+}
+
+window.addEventListener('beforeunload',e=>{if(pmSucio){e.preventDefault();e.returnValue=''}});
 </script>
 
 </body></html>
