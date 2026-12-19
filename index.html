@@ -134,7 +134,7 @@ body{background:linear-gradient(180deg,#dcebfa,#eef2f7 260px)}
 #nav-hist.active{background:#0f8b8d;color:#fff}
 #nav-hist::before{content:"📚 "}
 .btn-new{background:#1e8e5a}
-.btn-new::before{content:"🆕"}
+.btn-new::before{content:"✨ "}
 .btn-save{background:#0b5cab}
 .btn-print{background:#7b3fc4}
 .btn-pdf{background:#c0392b}
@@ -438,6 +438,91 @@ body{background:
 .pm-dlg-top button{border:1px solid #cbd5e1;background:#f1f5f9;color:#334155;border-radius:7px;padding:5px 11px;font-size:12.5px;font-weight:bold;cursor:pointer}
 .pm-dlg-top button:hover{background:#e2e8f0}
 @media(max-width:600px){.pm-prow{grid-template-columns:24px 1fr 30px}.pm-prow .pm-pd,.pm-prow label{grid-column:2/4}}
+
+/* ===== PROGRAMACIONES ===== */
+#sidebar #nav-prog{--c:#be185d;--c-soft:#fce7f3}
+#sidebar #nav-proghist{--c:#4338ca;--c-soft:#e0e7ff}
+#barra-prog .pg-meta{background:#fdecf5;border-left:4px solid #be185d;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-radius:6px;font-size:12.5px;font-weight:bold;color:#831843}
+#barra-prog .pg-meta>span:first-child::before{content:"📆 "}
+#barra-prog .pg-meta label{display:flex;align-items:center;gap:6px}
+#barra-prog input[type=text],#barra-prog input[type=date],#barra-prog select{font-size:12.5px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#000}
+#pg-titulo-doc{width:240px}
+#pg-resp{width:170px}
+#barra-prog .pg-btn{background:#be185d;color:#fff;border:0;border-radius:7px;padding:6px 12px;font-weight:bold;font-size:12.5px;cursor:pointer}
+#barra-prog .pg-btn:hover{background:#9d174d}
+#barra-prog .pg-btn.sec{background:#fff;color:#be185d;border:1px solid #be185d}
+#barra-prog .pg-btn.sec:hover{background:#fdecf5}
+#barra-prog .opt-row{background:#fdecf5;border-left-color:#be185d;color:#831843}
+#barra-prog .opt-row label{color:#831843}
+#barra-prog .pag-row{background:#fdecf5;border-left-color:#be185d}
+#barra-prog .pag-row>span:first-child{color:#831843}
+
+#vista-prog.sheet{padding:0;max-width:none;width:var(--pg-w,816px);position:relative;background:#fff;border-top:5px solid #be185d;border-radius:0 0 4px 4px;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.pg-page{box-sizing:border-box;min-height:var(--pg-h,1056px);padding:.7in .8in .8in .8in;font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.4;color:#000}
+.pg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.35}
+.pg-head-l{width:60%}
+.pg-head-r{width:36%;text-align:center;display:flex;flex-direction:column;align-items:stretch}
+.pg-logo{cursor:pointer;margin-bottom:6px;text-align:center}
+.pg-logo img{display:inline-block;max-width:190px;max-height:85px}
+#vista-prog .pg-emp{font-size:18px;font-weight:bold;color:#111;margin-bottom:10px}
+#vista-prog .pg-lbl{font-weight:bold;color:#1f3864;border-bottom:1.5px solid #8ea9db!important;padding:3px 0;text-align:left}
+#vista-prog .pg-val{text-align:center;padding:3px 2px}
+#vista-prog .pg-dest{margin-top:26px}
+#vista-prog .pg-tit{margin-top:16px;text-align:center;font-weight:bold}
+#vista-prog .pg-intro{margin-top:12px;text-align:justify}
+#vista-prog .pg-ptit{margin-top:24px;font-weight:bold}
+.pg-tabla{width:100%;border-collapse:collapse;margin-top:14px;font-size:11pt}
+.pg-tabla th{font:bold 10px Arial,sans-serif;color:#94a3b8;text-align:left;padding:2px 4px;border-bottom:1px dashed #cbd5e1;text-transform:uppercase;letter-spacing:.04em}
+.pg-tabla td{padding:2px 8px 2px 0;vertical-align:top}
+.pg-tabla .pg-c-u{width:38%}.pg-tabla .pg-c-d{width:12%}.pg-tabla .pg-c-f{width:17%}.pg-tabla .pg-c-n{width:33%}
+.pg-tabla .pg-ffn{font-weight:bold}
+.pg-tabla.tb-tabla th,.pg-tabla.tb-tabla td{border:1px solid #000;padding:3px 6px;color:#000}
+.pg-tabla.tb-tabla th{text-align:center;font:bold 11pt 'Times New Roman',serif;text-transform:none;letter-spacing:0;background:#fff}
+.pg-tabla.tb-tabla .pg-c-num{width:6%;text-align:center}
+.pg-tabla.tb-tabla .pg-c-r{width:22%}.pg-tabla.tb-tabla .pg-c-u{width:32%}.pg-tabla.tb-tabla .pg-c-f{width:40%}
+#pg-tb{counter-reset:pgrow}#pg-tb tr{counter-increment:pgrow}
+.pg-num::before{content:counter(pgrow)}
+.pg-tabla td.pg-x,.pg-tabla th.pg-x{border:0!important;width:96px;padding:0;text-align:right;white-space:nowrap}
+.pg-x button{border:0;background:#f1f5f9;color:#475569;width:24px;height:24px;border-radius:6px;font-size:13px;line-height:1;cursor:pointer;opacity:0;transition:opacity .12s;margin-left:2px}
+.pg-x button:last-child{background:#fee2e2;color:#b91c1c;font-size:15px}
+.pg-tabla tr:hover .pg-x button,.pg-x button:focus{opacity:1}
+.pg-date{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.pg-addrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pg-add{border:1px dashed #d98bb0;background:#fff5fa;color:#be185d;border-radius:8px;padding:6px 14px;font-weight:bold;font-size:12.5px;cursor:pointer}
+.pg-add:hover{background:#fdecf5}
+.pg-ptabla{width:100%;border-collapse:collapse;margin-top:8px}
+.pg-ptabla td{padding:2px 0;vertical-align:top;font-weight:bold;font-size:11pt}
+.pg-ptabla td:nth-child(1){width:58%;padding-right:10px}
+.pg-ptabla.num td:nth-child(1){width:7%;padding-right:0;text-align:center;font-weight:normal}
+.pg-ptabla.num td{font-weight:normal}
+#pg-ptb{counter-reset:pgp}#pg-ptb tr{counter-increment:pgp}
+.pg-ptabla.num .pg-pnum::before{content:counter(pgp)}
+.pg-ptabla td.pg-px{width:30px;text-align:right}
+.pg-px button{border:0;background:#fee2e2;color:#b91c1c;width:22px;height:22px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;opacity:0;transition:opacity .12s}
+.pg-ptabla tr:hover .pg-px button,.pg-px button:focus{opacity:1}
+#vista-prog .rf:focus{background:#fff7fb!important;border-color:transparent!important;box-shadow:0 0 0 1px #e49ac0}
+#pg-guias{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none}
+.pg-pb{position:absolute;left:0;right:0;border-top:2px dashed #8fa3bd}
+.pg-pb span{position:absolute;right:8px;top:-9px;background:#fff;padding:0 8px;font:bold 10px Arial,sans-serif;color:#64748b}
+
+/* ===== Programaciones guardadas ===== */
+#vista-proghist{border-top-color:#4338ca}
+#vista-proghist .hist-head h2{color:#4338ca!important}
+#vista-proghist .hist-head h2::before{content:"🗄 "}
+#vista-proghist .hist-table th{background:#4338ca}
+#vista-proghist .hist-table tbody tr:hover{background:#eef2ff}
+#vista-proghist .btn-open{background:#4338ca}
+#vista-proghist .hist-table td:nth-child(4){white-space:nowrap}
+
+/* ===== Galería de plantillas ===== */
+.tfd-card.pg-gal{max-width:760px}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;max-height:52vh;overflow:auto;margin:12px 0 4px;padding:2px}
+.pg-grp{grid-column:1/-1;font-size:11px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin:8px 2px 0}
+.pg-card{text-align:left;background:#fff;border:1px solid #e2e8f0;border-left:4px solid #be185d;border-radius:10px;padding:10px 12px;cursor:pointer;font-family:inherit;transition:box-shadow .12s,transform .12s}
+.pg-card:hover{box-shadow:0 4px 14px rgba(190,24,93,.2);transform:translateY(-1px)}
+.pg-card b{display:block;font-size:14px;color:#1f4e78}
+.pg-card span{display:block;font-size:12px;color:#64748b;margin-top:3px;line-height:1.3}
+.pg-card.blank{border-left-color:#0f8b8d}
 </style>
 </head>
 <body>
@@ -459,7 +544,7 @@ body{background:
     <button class="btn-drive" id="btn-drive" onclick="botonDrive()" title="Guarda cada cotización (PDF + respaldo) en una carpeta de Google Drive">☁ Drive ✓</button>
     <button class="btn-clear" onclick="accLimpiar()" title="Borra el contenido de lo que tienes abierto">🧹 Limpiar</button>
     <button class="btn-save" onclick="accGuardar()">💾 Guardar</button>
-    <button class="btn-print" onclick="accImprimir()">🖨️ Imprimir</button>
+    <button class="btn-print" onclick="accImprimir()">🖨 Imprimir</button>
     <button class="btn-pdf" onclick="accPDF()" title="Descarga el PDF en la computadora">⬇ PDF</button>
     <button class="btn-word" onclick="accWord()" title="Descarga el documento para Word">⬇ Word</button>
   </div>
@@ -473,10 +558,13 @@ body{background:
     <button class="nav-btn active" id="nav-hist" onclick="verVista('hist')"><span class="sb-ic">📚</span><span class="sb-tx">Historial Guardado</span><span class="sb-badge"><span id="cnt-h">0</span></span></button>
     <div class="sb-grp">Reportes</div>
     <button class="nav-btn" id="nav-rep" onclick="verVista('rep')"><span class="sb-ic">📄</span><span class="sb-tx">Editor de Reportes</span></button>
-    <button class="nav-btn" id="nav-rephist" onclick="verVista('rephist')"><span class="sb-ic">🗂️</span><span class="sb-tx">Reportes Guardados</span><span class="sb-badge"><span id="cnt-r">0</span></span></button>
+    <button class="nav-btn" id="nav-rephist" onclick="verVista('rephist')"><span class="sb-ic">🗂</span><span class="sb-tx">Reportes Guardados</span><span class="sb-badge"><span id="cnt-r">0</span></span></button>
     <div class="sb-grp">Permisos</div>
     <button class="nav-btn" id="nav-perm" onclick="verVista('perm')"><span class="sb-ic">🪪</span><span class="sb-tx">Editor de Permisos</span></button>
-    <button class="nav-btn" id="nav-permhist" onclick="verVista('permhist')"><span class="sb-ic">📋</span><span class="sb-tx">Permisos Guardados</span><span class="sb-badge"><span id="cnt-p">0</span></span></button>
+    <button class="nav-btn" id="nav-permhist" onclick="verVista('permhist')"><span class="sb-ic">🗃</span><span class="sb-tx">Permisos Guardados</span><span class="sb-badge"><span id="cnt-p">0</span></span></button>
+    <div class="sb-grp">Programaciones</div>
+    <button class="nav-btn" id="nav-prog" onclick="verVista('prog')"><span class="sb-ic">📆</span><span class="sb-tx">Programación por cliente</span></button>
+    <button class="nav-btn" id="nav-proghist" onclick="verVista('proghist')"><span class="sb-ic">🗄</span><span class="sb-tx">Programaciones Guardadas</span><span class="sb-badge"><span id="cnt-g">0</span></span></button>
   </nav>
 </aside>
 <div id="app-main">
@@ -592,6 +680,37 @@ body{background:
       <option value="h">Horizontal</option>
     </select>
     <span id="pm-pag-info" style="font-weight:normal;color:#475569">21.59 x 27.94 cm</span>
+  </div>
+</div>
+<div class="subbar no-print" id="barra-prog" style="display:none">
+  <div class="pg-meta">
+    <span>Datos de la programación:</span>
+    <label>Título <input type="text" id="pg-titulo-doc" placeholder="Ej: Digicel diciembre" oninput="save()"></label>
+    <label>Fecha <input type="date" id="pg-fecha-iso" onchange="pgAlFecha(this.value)"></label>
+    <label>Plantilla
+      <select id="pg-tpl" onchange="pgPlantilla(this.value)"></select>
+    </label>
+    <button type="button" class="pg-btn sec" onclick="pgGaleria()">🗂 Ver plantillas por cliente</button>
+  </div>
+  <div class="opt-row">
+    <label>Estilo
+      <select id="pg-estilo" onchange="pgCambiarEstilo()">
+        <option value="lista">Lista simple (ubicación + fecha)</option>
+        <option value="tabla">Tabla con bordes (ítem + responsable)</option>
+      </select>
+    </label>
+    <label id="lbl-chk-dia"><input type="checkbox" id="pg-chk-dia" onchange="pgCambiarEstilo()"> Mostrar día de la semana</label>
+    <label>Responsable <input type="text" id="pg-resp" placeholder="Para la tabla con bordes" oninput="save()"></label>
+    <button type="button" class="pg-btn" onclick="pgPersonal()">👥 Elegir personal</button>
+  </div>
+  <div class="pag-row">
+    <span>Tamaño de página:</span>
+    <select id="pg-sel-pag" onchange="pgCambiarPagina()"></select>
+    <select id="pg-sel-ori" onchange="pgCambiarPagina()">
+      <option value="v">Vertical</option>
+      <option value="h">Horizontal</option>
+    </select>
+    <span id="pg-pag-info" style="font-weight:normal;color:#475569">21.59 x 27.94 cm</span>
   </div>
 </div>
 </div>
@@ -753,6 +872,36 @@ Técnico Supervisor</div>
   </div>
   <div id="pm-guias"></div>
 </main>
+<main class="sheet" id="vista-prog" style="display:none">
+  <div class="pg-page" id="pg-page">
+    <div class="pg-head">
+      <div class="pg-head-l">
+        <div class="rf pg-emp" id="pg-emp" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+        <div class="tf-contact-row"><div class="tf-icon">📍</div><div class="rf tf-contact-input" id="pg-dir" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+        <div class="tf-contact-row"><div class="tf-icon">📞</div><div class="rf tf-contact-input" id="pg-tel" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+        <div class="tf-contact-row"><div class="tf-icon">✉</div><div class="rf tf-contact-input" id="pg-mail" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div></div>
+      </div>
+      <div class="pg-head-r">
+        <div class="pg-logo" id="pg-box-logo" onclick="document.getElementById('in-logo').click()" title="Clic para cambiar logo"><img id="pg-img-logo" alt="Logo"></div>
+        <div class="rf pg-lbl" id="pg-lbl-fecha" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+        <div class="rf pg-val" id="pg-fecha" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+        <div class="rf pg-val" id="pg-dist" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)"></div>
+      </div>
+    </div>
+    <div class="rf pg-dest" id="pg-dest" contenteditable="true" spellcheck="true" data-ph="Empresa a la que va dirigido…" oninput="rfIn(this)"></div>
+    <div class="rf pg-tit" id="pg-titulo" contenteditable="true" spellcheck="true" data-ph="Título de la programación (opcional)" oninput="rfIn(this)"></div>
+    <div class="rf pg-intro" id="pg-intro" contenteditable="true" spellcheck="true" data-ph="Texto de introducción o nota (opcional)" oninput="rfIn(this)"></div>
+    <table class="pg-tabla" id="pg-tabla"><thead id="pg-th"></thead><tbody id="pg-tb"></tbody></table>
+    <div class="pg-addrow no-print">
+      <button type="button" class="pg-add" onclick="pgAddFila()">+ Agregar fila</button>
+      <button type="button" class="pg-add" onclick="pgOrdenar()" title="Ordena por las fechas elegidas con el botón 📅">↕ Ordenar por fecha</button>
+    </div>
+    <div class="rf pg-ptit" id="pg-ptit" contenteditable="true" spellcheck="true" data-m="1" oninput="rfIn(this)"></div>
+    <table class="pg-ptabla" id="pg-ptabla"><tbody id="pg-ptb"></tbody></table>
+    <div class="pg-addrow no-print"><button type="button" class="pg-add" onclick="pgAddPersona()">+ Agregar persona</button></div>
+  </div>
+  <div id="pg-guias"></div>
+</main>
 <section class="hist-panel" id="vista-hist" style="display: block;">
   <div class="hist-head">
     <h2 style="color:#1f4e78;font-size:18px">Historial de Cotizaciones Guardadas</h2>
@@ -793,6 +942,19 @@ Técnico Supervisor</div>
   <table class="hist-table">
     <thead><tr><th>Fecha</th><th>Empresa / Destinatario</th><th>Título</th><th>Acciones</th></tr></thead>
     <tbody id="perm-hist-body"></tbody>
+  </table>
+</section>
+<section class="hist-panel" id="vista-proghist" style="display:none">
+  <div class="hist-head">
+    <h2 style="font-size:18px">Programaciones Guardadas</h2>
+    <div class="hist-tools">
+      <input type="text" class="hist-search" id="pg-buscador" placeholder="Buscar cliente, título, fecha..." oninput="pgRenderHist()">
+      <button class="btn-bkp" id="btn-gbkp-pdf" style="background:#b91c1c" onclick="pgExpBkpPDF()" title="ZIP con un PDF por cada programación">⬇ Respaldo PDF</button>
+    </div>
+  </div>
+  <table class="hist-table">
+    <thead><tr><th>Fecha</th><th>Cliente</th><th>Título</th><th>Acciones</th></tr></thead>
+    <tbody id="prog-hist-body"></tbody>
   </table>
 </section>
 </div>
@@ -1047,7 +1209,7 @@ function cambiaCaso(t,m){
 }
 
 (function(){
-  const bar=$('fmt-global'),root={contains:n=>$('vista-editor').contains(n)||$('vista-reporte').contains(n)||$('vista-permiso').contains(n)},selT=$('rt-size'),selC=$('rt-case');
+  const bar=$('fmt-global'),root={contains:n=>$('vista-editor').contains(n)||$('vista-reporte').contains(n)||$('vista-permiso').contains(n)||$('vista-prog').contains(n)},selT=$('rt-size'),selC=$('rt-case');
   let act=null,tam='';
   const ED='[contenteditable="true"]';
   const FC='input:not([type=file]):not([type=date]):not([type=checkbox]):not([type=hidden]),textarea,[data-sty]';
@@ -1260,34 +1422,40 @@ function cambiaModo(n){
   modo=n;const e=ESTADO[n];if(e){st.textContent=e.t;st.style.color=e.c}
 }
 function verVista(v){
-  const MODO={editor:'cot',hist:'cot',rep:'rep',rephist:'rep',perm:'perm',permhist:'perm'};
+  const MODO={editor:'cot',hist:'cot',rep:'rep',rephist:'rep',perm:'perm',permhist:'perm',prog:'prog',proghist:'prog'};
   if(v==='editor'&&!editando){cambiaModo('cot');nuevaCoti();return}          // sin cotización abierta: el editor empieza con una NUEVA
   if(v==='rep'&&!repEditando){cambiaModo('rep');nuevoReporte();return}       // igual con reportes
-  if(v==='perm'&&!pmEditando){cambiaModo('perm');nuevoPermiso();return}      // e igual con permisos
+  if(v==='perm'&&!pmEditando){cambiaModo('perm');nuevoPermiso();return}      // permisos
+  if(v==='prog'&&!pgEditando){cambiaModo('prog');nuevaProgramacion();return} // y programaciones
   cambiaModo(MODO[v]);
-  const ed=v==='editor',rp=v==='rep',pm=v==='perm',edit=ed||rp||pm;
+  const ed=v==='editor',rp=v==='rep',pm=v==='perm',pg=v==='prog',edit=ed||rp||pm||pg;
   $('vista-editor').style.display=ed?'block':'none';
   $('vista-reporte').style.display=rp?'block':'none';
   $('vista-permiso').style.display=pm?'block':'none';
+  $('vista-prog').style.display=pg?'block':'none';
   $('barra-controles').style.display=ed?'flex':'none';
   $('barra-reporte').style.display=rp?'flex':'none';
   $('barra-permiso').style.display=pm?'flex':'none';
+  $('barra-prog').style.display=pg?'flex':'none';
   $('fmt-global').style.display=edit?'flex':'none';
   $('vista-hist').style.display=v==='hist'?'block':'none';
   $('vista-rephist').style.display=v==='rephist'?'block':'none';
   $('vista-permhist').style.display=v==='permhist'?'block':'none';
-  ['editor','hist','rep','rephist','perm','permhist'].forEach(k=>$('nav-'+k).classList.toggle('active',k===v));
+  $('vista-proghist').style.display=v==='proghist'?'block':'none';
+  ['editor','hist','rep','rephist','perm','permhist','prog','proghist'].forEach(k=>$('nav-'+k).classList.toggle('active',k===v));
   $('btn-opts').style.display=edit?'':'none';
   $('btn-cerrar').style.display=edit?'':'none';
   $('doc-scroll').scrollTop=0;
-  const bar=$(pm?'barra-permiso':rp?'barra-reporte':'barra-controles');
+  const bar=$(pg?'barra-prog':pm?'barra-permiso':rp?'barra-reporte':'barra-controles');
   $('btn-opts').textContent=bar.classList.contains('min')?'⚙ Mostrar opciones ▾':'⚙ Ocultar opciones ▴';
   if(ed){aplicarPagina();autoAll()}
   else if(rp){repAplicarPagina()}
   else if(pm){pmAplicarPagina()}
+  else if(pg){pgAplicarPagina()}
   else if(v==='hist')renderHist();
   else if(v==='rephist')repRenderHist();
-  else pmRenderHist();
+  else if(v==='permhist')pmRenderHist();
+  else pgRenderHist();
 }
 async function cerrarCoti(){
   if(sucio&&!await confirmar('Hay cambios sin guardar en esta cotización.\n\n¿Cerrarla y descartar los cambios?'))return;
@@ -1295,7 +1463,7 @@ async function cerrarCoti(){
   nuevaCoti(true);             // deja un borrador en blanco, sin abrir el editor
   verVista('hist');
 }
-function toggleOpts(){const b=$(modo==='perm'?'barra-permiso':modo==='rep'?'barra-reporte':'barra-controles'),m=b.classList.toggle('min');$('btn-opts').textContent=m?'⚙ Mostrar opciones ▾':'⚙ Ocultar opciones ▴'}
+function toggleOpts(){const b=$(modo==='prog'?'barra-prog':modo==='perm'?'barra-permiso':modo==='rep'?'barra-reporte':'barra-controles'),m=b.classList.toggle('min');$('btn-opts').textContent=m?'⚙ Mostrar opciones ▾':'⚙ Ocultar opciones ▴'}
 function toggleOpt(){
   [['tabla','box-tabla'],['det','box-det'],['comp','box-comp'],['term','box-term'],['nota','box-nota']]
     .forEach(([k,b])=>{$(b).style.display=$('chk-'+k).checked?'block':'none'});
@@ -1422,6 +1590,7 @@ let sucio=false;
 function save(){
   if(modo==='rep')return repSave();
   if(modo==='perm')return pmSave();
+  if(modo==='prog')return pgSave();
   if(!idAct)return false;
   sucio=true;
   $('st-save').textContent='● Cambios sin guardar (pulse 💾 Guardar)';
@@ -1681,6 +1850,7 @@ function verImgs(){
   if(lg)$('img-logo').src=lg;
   if(sl)$('img-sello').src=sl;
   const pml=$('pm-img-logo');if(pml)pml.src=$('img-logo').src;
+  const pgl=$('pg-img-logo');if(pgl)pgl.src=$('img-logo').src;
   const sbl=$('sb-logo');if(sbl)sbl.src=$('img-logo').src;
   const ra=$('rp-img-logo'),rb=$('rp-img-sello');if(ra)ra.src=$('img-logo').src;if(rb)rb.src=$('img-sello').src;
 }
@@ -2013,7 +2183,7 @@ window.addEventListener('focus',()=>nubePull());   // al volver a la ventana
 
 /* ============ Inicio ============ */
 window.onload=()=>{
-  verImgs();driveInit();nubePull();repInit();pmInit();
+  verImgs();driveInit();nubePull();repInit();pmInit();pgInit();
   const l=getDB();$('cnt-h').textContent=l.length;
   nuevaCoti(true);        // borrador en blanco listo, pero el editor NO se abre
   verVista('hist');       // primer plano: el Historial
@@ -2384,13 +2554,13 @@ async function repExpBkpPDF(){
 }
 
 /* ---------- Botones de la barra superior: actúan sobre lo que esté abierto ---------- */
-const accNueva=()=>modo==='perm'?nuevoPermiso():modo==='rep'?nuevoReporte():nuevaCoti();
-const accLimpiar=()=>modo==='perm'?pmLimpiar():modo==='rep'?repLimpiar():limpiarCoti();
-const accGuardar=()=>modo==='perm'?pmGuardarManual():modo==='rep'?repGuardarManual():guardarManual();
-const accImprimir=()=>modo==='perm'?pmImprimir():modo==='rep'?repImprimir():imprimir();
-const accPDF=()=>modo==='perm'?pmPDFLocal():modo==='rep'?repPDFLocal():guardarPDF();
-const accWord=()=>modo==='perm'?pmWord():modo==='rep'?repWord():guardarWord();
-const accCerrar=()=>modo==='perm'?pmCerrar():modo==='rep'?repCerrar():cerrarCoti();
+const accNueva=()=>modo==='prog'?nuevaProgramacion():modo==='perm'?nuevoPermiso():modo==='rep'?nuevoReporte():nuevaCoti();
+const accLimpiar=()=>modo==='prog'?pgLimpiar():modo==='perm'?pmLimpiar():modo==='rep'?repLimpiar():limpiarCoti();
+const accGuardar=()=>modo==='prog'?pgGuardarManual():modo==='perm'?pmGuardarManual():modo==='rep'?repGuardarManual():guardarManual();
+const accImprimir=()=>modo==='prog'?pgImprimir():modo==='perm'?pmImprimir():modo==='rep'?repImprimir():imprimir();
+const accPDF=()=>modo==='prog'?pgPDFLocal():modo==='perm'?pmPDFLocal():modo==='rep'?repPDFLocal():guardarPDF();
+const accWord=()=>modo==='prog'?pgWord():modo==='perm'?pmWord():modo==='rep'?repWord():guardarWord();
+const accCerrar=()=>modo==='prog'?pgCerrar():modo==='perm'?pmCerrar():modo==='rep'?repCerrar():cerrarCoti();
 window.addEventListener('beforeunload',e=>{if(repSucio){e.preventDefault();e.returnValue=''}});
 
 function repInit(){
@@ -2796,8 +2966,9 @@ async function pmExpBkpPDF(){
 }
 
 /* ---------- Elegir / administrar el personal ---------- */
-function pmPersonal(){
-  const roster=pmGetPersonal(),usados=new Set(pmLeerPersonas().map(p=>duiDe(pmTxt(p.d))).filter(Boolean));
+function pmPersonal(T){
+  T=T||{leer:pmLeerPersonas,poner:pmPonPersonas};
+  const roster=pmGetPersonal(),usados=new Set(T.leer().map(p=>duiDe(pmTxt(p.d))).filter(Boolean));
   const ov=document.createElement('div');ov.className='tfd-ov';
   ov.innerHTML=`<div class="tfd-card tfd-ask-t pm-dlg" role="dialog" aria-modal="true">
     <div class="tfd-tit">Personal de Turbo Frío</div>
@@ -2834,8 +3005,8 @@ function pmPersonal(){
     const upd=Date.now();pmSetPersonal(nuevo,upd);pmPersonalNube(nuevo,upd);
     // se conservan las filas escritas a mano que no son de la lista
     const nombres=new Set(nuevo.map(p=>p.dui)),antiguos=new Set(roster.map(p=>p.dui));
-    const manuales=pmLeerPersonas().filter(p=>{const d=duiDe(pmTxt(p.d));return !d||(!nombres.has(d)&&!antiguos.has(d))});
-    pmPonPersonas(elegidos.map(pmPersonaFila).concat(manuales));
+    const manuales=T.leer().filter(p=>{const d=duiDe(pmTxt(p.d));return !d||(!nombres.has(d)&&!antiguos.has(d))});
+    T.poner(elegidos.map(pmPersonaFila).concat(manuales));
     cerrar();save();
   };
   document.body.appendChild(ov);
@@ -2850,6 +3021,561 @@ function pmInit(){
 }
 
 window.addEventListener('beforeunload',e=>{if(pmSucio){e.preventDefault();e.returnValue=''}});
+</script>
+<script>
+/* =====================================================================
+   PROGRAMACIONES POR CLIENTE: calendario mensual de mantenimientos
+   (editor tipo Word, plantillas por cliente, historial, PDF en Supabase)
+   ===================================================================== */
+const PGDB='tf_prog_v1';
+const getPg=()=>{try{const a=JSON.parse(localStorage.getItem(PGDB));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const setPg=l=>{try{localStorage.setItem(PGDB,JSON.stringify(l));return true}catch(e){return false}};
+let pgId=null,pgEditando=false,pgSucio=false;
+const PGF=['pg-emp','pg-dir','pg-tel','pg-mail','pg-lbl-fecha','pg-fecha','pg-dist','pg-dest','pg-titulo','pg-intro','pg-ptit'];
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const PG_DEST_VACIO='<b>[NOMBRE DE LA EMPRESA]</b><br>Atte. [Nombre de la persona a quien va dirigido]';
+const PG_PTIT='PERSONAL DE TURBO FRIO QUE ELABORARÁ DICHOS MANTENIMIENTOS:';
+const PG_TIT_BASE='PROGRAMACIÓN DE MANTENIMIENTO PREVENTIVO DE LOS AIRES ACONDICIONADOS INSTALADOS EN [CLIENTE / SUCURSALES], MES DE {MES} {AÑO}';
+
+/* Mes de la programación: si la fecha es del 25 en adelante, se programa el mes siguiente */
+function pgMes(iso){const [y,m,d]=iso.split('-').map(Number);let mm=m-1,yy=y;if(d>=25){mm++;if(mm>11){mm=0;yy++}}return{mes:MESES[mm],anio:yy}}
+const pgTok=(t,iso)=>{const {mes,anio}=pgMes(iso);return String(t||'').replace(/\{MES\}/g,mes.toUpperCase()).replace(/\{mes\}/g,mes).replace(/\{AÑO\}/g,anio)};
+const pgL=(arr,o={})=>arr.map(x=>typeof x==='string'?Object.assign({u:x},o):Object.assign({},o,x));
+
+/* ---------- Plantillas por cliente (tomadas de las programaciones de ejemplo) ---------- */
+const PG_TPL={
+  almapa:{nombre:'Almapa · Almacenes Bomba',sub:'Lista con fecha · 13 ubicaciones',estilo:'lista',
+    dest:'<b>ALMAPA S.A. DE C.V.</b><br>Atte. Sr. <b>DANILO PEÑA</b>',
+    titulo:'PROGRAMACIÓN MANTENIMIENTOS DE AIRES ACONDICIONADOS INSTALADOS EN ALMACENES BOMBA, MES DE {MES}',
+    ptit:'PERSONAL DE TURBO FRIO QUE ELABORARÁ DICHOS MANTENIMIENTOS:',sup:'03663439-0',
+    filas:pgL(['Almacén Bomba 10 Metrosur','Almacén Bomba 09 Santa Ana','Almacén Bomba Plaza Mundo Apopa','Almacén Bomba 16 Plaza Mundo Soyapango','Almacén Bomba 14 San Miguel','Almacén Bomba 07 Sonsonate','Disma Constitución','Disma Lourdes','Almacén Disma Usulután','Almacén Bomba 30 Merliot','Grupo Mapa Opico','Grupo Mapa Opico','Grupo Mapa Opico'])},
+  digicel:{nombre:'Digicel · Tiendas',sub:'Lista con fecha · 11 tiendas',estilo:'lista',
+    dest:'<b>DIGICEL S.A. DE C.V.</b><br>Sr. <b>VICTOR VELASQUEZ</b>',
+    titulo:'PROGRAMACIÓN DE MANTENIMIENTO PREVENTIVO DE LOS AIRES ACONDICIONADOS INSTALADOS EN TIENDAS DIGICEL MES DE {MES}',
+    ptit:'PERSONAL DE TURBO FRIO QUE ELABORARÁ MANTENIMIENTOS',
+    filas:pgL(['Digicenter Metrocentro 8° etapa','Digicel Ahuachapán','Digicel Metrocentro Santa Ana','Digicel Lourdes','Digicel Cojutepeque','Digicel Mega San Salvador','Digicel Gotera','Digicel Metrocentro San Miguel','Digicel Metrocentro Sonsonate','Digicel Zacatecoluca','Digicel Centro San Miguel'])},
+  deposito:{nombre:'Inversiones Textiles Mas · Depósitos de telas',sub:'Carta con lista · 9 depósitos',estilo:'lista',
+    dest:'<b>INVERSIONES TEXTILES MAS S.A DE C.V.</b>',
+    titulo:'',
+    intro:'El motivo de la presente es para informarle que se efectuará el mantenimiento preventivo de los Aires Acondicionados del mes de {mes} instalados en: <b>Almacenes Depósitos de telas</b>.',
+    ptit:'PERSONAL DE TURBO-FRIO QUE REALIZARÁ MANTENIMIENTOS',
+    filas:pgL(['Depósito Roosevelt','Depósito Paseo Venecia','De Roosevelt San Miguel',{u:'Depósito de telas Cascadas',n:'(Solicitar permiso de 9:00 a 4:00)'},'Depósito San Andrés','Depósito Santa Ana','Depósito San Luis','Depósito Centro 1','Depósito Centro 2'])},
+  grupoq:{nombre:'Grupo Q El Salvador',sub:'Con día y observaciones · 14 filas',estilo:'lista',dia:true,
+    dest:'<b>GRUPO Q EL SALVADOR S.A. DE C.V.</b><br>Arq. <b>SARA VILLAFUERTE</b>',
+    titulo:'PROGRAMACIÓN DE MANTENIMIENTO AIRES ACONDICIONADOS MES DE {MES} {AÑO}',
+    intro:'<b>NOTA: EN ALGUNAS AGENCIAS SE ELABORA EL TRABAJO SIMULTÁNEAMENTE</b>',
+    ptit:'PERSONAL DE TURBO FRIO QUE LABORARÁ EN DICHOS MANTENIMIENTOS',
+    filas:pgL([{u:'Grupo Q Árbol de la paz',n:'(Gerencia y presidencia)'},{u:'Grupo Q Próceres',n:'(CSI 2° planta)'},'Grupo Q CDA Ransa','Auto Pits los Héroes',{u:'Grupo Q Árbol de la paz',n:'(Apartamento, repuestos, Call center, edificio Cherry archivos)'},{u:'Grupo Q Próceres',n:'(Servidor, comedor e Isuzu talleres)'},'Zona Industrial Santa Elena','Auto Pits y Gevesa Santa Elena',{u:'Grupo Q Árbol de la paz',n:'(Auto Pits, usados, comedor sala de reuniones, taller)'},{u:'Grupo Q Próceres',n:'(Hyundai, motores, recursos humanos, área de Chiller y bombas)'},'Grupo Q San Miguel','Escuela Supérate',{u:'Grupo Q Árbol de la paz',n:'(Taller, oficinas de pintura)'},{u:'Grupo Q Próceres',n:'(Empresarial y Pinta Q)'}])},
+  santalucia:{nombre:'Importaciones Santa Lucía',sub:'Carta con lista · 13 sucursales',estilo:'lista',
+    dest:'<b>IMPORTACIONES SANTA LUCIA S.A DE C.V.</b>',
+    titulo:'',
+    intro:'El motivo de la presente es para informarle que se efectuará el mantenimiento preventivo de los Aires Acondicionados instalados en Almacenes Santa Lucía mes de {mes}. Por lo cual le envío la lista del personal de <b>TURBO-FRIO</b>.',
+    ptit:'PERSONAL DE TURBO-FRIO QUE REALIZARÁ MANTENIMIENTOS.',
+    filas:pgL(['Sucursal Metrocentro 8°etapa','Sucursal Metrosur','Sucursal Soyapango','Sucursal Apopa','Sucursal San Martín','Sucursal San Miguel Centro','Sucursal Casa Matriz','Sucursal Bodega 3','Sucursal Eventos Boutique','Sucursal Usulután 20','Sucursal Usulután 28','Sucursal Zacatecoluca','Sucursal Merliot'])},
+  mikemike:{nombre:'Industrias Mike Mike · Tiendas',sub:'Con hora y permiso · 24 tiendas',estilo:'lista',
+    dest:'<b>INDUSTRIAS MIKE MIKE S.A. DE C.V.</b><br>Atte. Arq. <b>CAROLINA HANDAL</b>',
+    titulo:'PROGRAMACIÓN DE MANTENIMIENTO PREVENTIVO DE LOS AIRES Y CORTINAS DE AIRE INSTALADOS EN TIENDAS MIKE MIKE MES DE {MES}',
+    ptit:'PERSONAL DE TURBO FRÍO QUE ELABORARÁ DICHOS MANTENIMIENTOS',
+    filas:(()=>{const P='Favor solicitar permiso';return[['Multi Plaza',1],['San Luis',1],['Metrópolis',1],['Metrocentro 1',1],['8° etapa Metrocentro',1],['Darío'],['Peletería'],['Libertad',1],['Metrocentro Santa Ana',1],['Lourdes',1],['San Vicente'],['Plaza Mundo Apopa',1],['Centro Sonsonate'],['Metrocentro Sonsonate',1],['Metrocentro San Miguel',1],['Centro San Miguel'],['Unicentro Alta Vista',1],['Unicentro Soyapango',1],['Plaza Mundo 1° etapa',1],['Plaza Mundo 4° etapa',1],['Usulután centro'],['Plaza Mundo Usulután',1],['Plaza Merliot',1],['Zacatecoluca']].map(x=>({u:'Tienda Mike Mike '+x[0],n:x[1]?P:''}))})()},
+  molsa:{nombre:'Molinos de El Salvador (Molsa)',sub:'Horarios por día · 6 días',estilo:'lista',dia:true,
+    dest:'<b>MOLINOS DE EL SALVADOR S.A. DE C.V.</b><br>Sr. <b>DARWIN TORRES</b>',
+    titulo:'',
+    intro:'El motivo de la presente es para informarle que se realizará mantenimiento preventivo de los Aires Acondicionados instalados en Molsa San Salvador, correspondiente al mes de <b>{MES} {AÑO}</b>.',
+    ptit:'Personal Autorizado',
+    filas:pgL(['','','','','',''],{n:'Horario de 8:00 A 4:00 P/M'})},
+  acacyc:{nombre:'ACACYC PNC · Agencias',sub:'Tabla con responsable · 19 filas',estilo:'tabla',resp:'Douglas Velasquez',sup:null,
+    dest:'<b>ACACYC PNC DE R.L.</b><br>Señor: Douglas Velasquez',
+    titulo:'PROGRAMACIÓN DEL SERVICIO DE MANTENIMIENTO PREVENTIVO DE LOS AIRES ACONDICIONADOS INSTALADOS EN AGENCIAS ACACYC PNC, CORRESPONDIENTE AL MES DE {MES} {AÑO}',
+    ptit:'PERSONAL AUTORIZADO PARA ELABORACIÓN DEL SERVICIO DE MANTENIMIENTO',
+    filas:pgL(['Agencia Central','Agencia Central','Agencia Central','Agencia Central','Mini Agencia CDI Progreso','Agencia Tránsito Terrestre','Agencia Boulevard Castillano','Agencia Santa Ana','Agencia Ahuachapán','Mini Agencia Cabañas','Agencia San Vicente','Agencia Apopa','Mini Agencia Chalatenango','Agencia Sonsonate','Agencia Gotera Morazán','Mini Agencia La Unión','Agencia San Miguel','Centro de formación San Miguel','Agencia Usulután'],{r:'Douglas Velasquez'})},
+  lancer:{nombre:'Lancer · Oficinas y tiendas',sub:'Tabla con responsable · 3 ubicaciones',estilo:'tabla',resp:'Alexander Dahbura',sup:null,
+    dest:'<b>LANCER LTDA. DE C.V.</b><br>Señor: Alexander Dahbura',
+    titulo:'PROGRAMACIÓN DEL SERVICIO DE MANTENIMIENTO PREVENTIVO DE LOS AIRES ACONDICIONADOS INSTALADOS EN OFICINAS Y TIENDAS LANCER, CORRESPONDIENTE AL MES DE {MES} {AÑO}',
+    ptit:'PERSONAL AUTORIZADO PARA ELABORACIÓN DEL SERVICIO DE MANTENIMIENTO',
+    filas:pgL(['Tienda Metro Centro San Salvador','Tienda San Vicente','Oficinas Administrativas'],{r:'Alexander Dahbura'})},
+  lista:{nombre:'Lista simple en blanco',sub:'Ubicación + fecha, para cualquier cliente',estilo:'lista',blank:true,
+    dest:PG_DEST_VACIO,titulo:PG_TIT_BASE,ptit:PG_PTIT,
+    filas:pgL(['[Ubicación / sucursal]','[Ubicación / sucursal]','[Ubicación / sucursal]','[Ubicación / sucursal]'])},
+  dias:{nombre:'Con día y observaciones en blanco',sub:'Ubicación, día, fecha y nota',estilo:'lista',dia:true,blank:true,
+    dest:PG_DEST_VACIO,titulo:PG_TIT_BASE,intro:'<b>NOTA: [observación general]</b>',ptit:PG_PTIT,
+    filas:pgL(['[Ubicación / sucursal]','[Ubicación / sucursal]','[Ubicación / sucursal]'],{n:'[detalle]'})},
+  tablaenblanco:{nombre:'Tabla con responsable en blanco',sub:'Ítem, responsable, ubicación y fecha',estilo:'tabla',blank:true,sup:null,
+    dest:PG_DEST_VACIO,titulo:'PROGRAMACIÓN DEL SERVICIO DE MANTENIMIENTO PREVENTIVO DE LOS AIRES ACONDICIONADOS INSTALADOS EN [CLIENTE], CORRESPONDIENTE AL MES DE {MES} {AÑO}',
+    ptit:'PERSONAL AUTORIZADO PARA ELABORACIÓN DEL SERVICIO DE MANTENIMIENTO',
+    filas:pgL(['[Ubicación]','[Ubicación]','[Ubicación]'],{r:'[Responsable]'})}
+};
+const PG_ORDEN=['almapa','digicel','deposito','grupoq','santalucia','mikemike','molsa','acacyc','lancer','lista','dias','tablaenblanco'];
+
+function pgEst(t,c){const s=$('st-save');s.textContent=t;s.style.color=c||'#475569'}
+function pgEncabezado(iso){const h=repEncabezado(iso),o={};Object.keys(h).forEach(k=>{o[k.replace('rp-','pg-')]=h[k]});return o}
+function pgPersonasPlantilla(sup){
+  return pmGetPersonal().map(p=>{const q=Object.assign({},p);if(sup!==undefined)q.sup=!!sup&&p.dui===sup;return pmPersonaFila(q)});
+}
+
+/* ---------- Tabla de ubicaciones y fechas ---------- */
+const pgAt=s=>String(s).replace(/"/g,'&quot;');
+function pgFilaHTML(r,estilo,dia){
+  r=r||{};
+  const cel=(k,ph,extra='')=>`<td class="pg-c-${k}"><div class="rf pg-f${k}${extra}" contenteditable="true" spellcheck="false" data-m="1" data-ph="${pgAt(ph)}" oninput="rfIn(this)">${limpiaRich(r[k]||'')}</div></td>`;
+  const ocultos={};
+  if(estilo==='tabla'){['d','n'].forEach(k=>{if(r[k])ocultos[k]=r[k]})}
+  else{if(r.r)ocultos.r=r.r;if(!dia&&r.d)ocultos.d=r.d}
+  let h=`<tr${r.iso?` data-iso="${pgAt(r.iso)}"`:''}${Object.keys(ocultos).length?` data-h="${pgAt(JSON.stringify(ocultos))}"`:''}>`;
+  if(estilo==='tabla')h+=`<td class="pg-c-num pg-num"></td>`+cel('r','Responsable');
+  h+=cel('u','Ubicación / sucursal');
+  if(estilo!=='tabla'&&dia)h+=cel('d','Día');
+  h+=cel('f',estilo==='tabla'?'Fecha programada':'dd/mm/aaaa');
+  if(estilo!=='tabla')h+=cel('n','Observaciones',' pg-ffn');
+  h+=`<td class="pg-x no-print"><button type="button" tabindex="-1" onclick="pgCal(this)" title="Elegir fecha en el calendario">📅</button><input type="date" class="pg-date" tabindex="-1" onchange="pgFechaFila(this)"><button type="button" tabindex="-1" onclick="pgDupFila(this)" title="Duplicar fila">⧉</button><button type="button" tabindex="-1" onclick="pgDelFila(this)" title="Quitar fila">×</button></td></tr>`;
+  return h;
+}
+function pgPonFilas(filas){
+  const est=$('pg-estilo').value,dia=$('pg-chk-dia').checked;
+  const t=$('pg-tabla');t.classList.toggle('tb-tabla',est==='tabla');
+  const th=est==='tabla'?['#','Persona responsable','Ubicación de agencias','Fechas programadas']:['Ubicación'].concat(dia?['Día']:[],['Fecha','Observaciones']);
+  $('pg-th').innerHTML='<tr>'+th.map(x=>`<th${x==='#'?' class="pg-c-num"':''}>${x}</th>`).join('')+'<th class="pg-x"></th></tr>';
+  $('pg-tb').innerHTML=(filas||[]).map(r=>pgFilaHTML(r,est,dia)).join('');
+  $('lbl-chk-dia').style.display=est==='tabla'?'none':'';
+  $('pg-ptabla').classList.toggle('num',est==='tabla');
+}
+function pgLeerFilas(){
+  return [...$('pg-tb').rows].map(tr=>{
+    const g=k=>{const e=tr.querySelector('.pg-f'+k);return e?limpiaRich(e.innerHTML):''};
+    let h={};try{h=JSON.parse(tr.dataset.h||'{}')}catch(e){}
+    const r={u:g('u'),r:g('r')||h.r||'',d:g('d')||h.d||'',f:g('f'),n:g('n')||h.n||'',iso:tr.dataset.iso||''};
+    return r;
+  });
+}
+function pgFilaVacia(r){return !(pmTxt(r.u)||pmTxt(r.f)||pmTxt(r.n)||pmTxt(r.d))}
+function pgAddFila(){
+  const est=$('pg-estilo').value,resp=$('pg-resp').value.trim();
+  $('pg-tb').insertAdjacentHTML('beforeend',pgFilaHTML({r:est==='tabla'?esc(resp):''},est,$('pg-chk-dia').checked));
+  $('pg-tb').lastElementChild.querySelector('.pg-fu').focus();save();
+}
+function pgDelFila(b){b.closest('tr').remove();save()}
+function pgDupFila(b){const tr=b.closest('tr');const r=pgLeerFilas()[[...$('pg-tb').rows].indexOf(tr)];r.iso='';tr.insertAdjacentHTML('afterend',pgFilaHTML(r,$('pg-estilo').value,$('pg-chk-dia').checked));save()}
+function pgCal(b){const i=b.nextElementSibling;try{i.showPicker()}catch(e){i.click()}}
+function pgFechaFila(inp){
+  const iso=inp.value;if(!iso)return;
+  const tr=inp.closest('tr');tr.dataset.iso=iso;
+  const [y,m,d]=iso.split('-').map(Number),dt=new Date(y,m-1,d),dd=String(d).padStart(2,'0'),mm=String(m).padStart(2,'0'),dia=DIAS[dt.getDay()];
+  const set=(c,t)=>{const e=tr.querySelector('.'+c);if(e)e.textContent=t};
+  if($('pg-estilo').value==='tabla')set('pg-ff',`${dia}, ${dd} de ${MESES[m-1]} de ${y}`);
+  else{set('pg-ff',`${dd}/${mm}/${y}`);set('pg-fd',dia)}
+  inp.value='';save();
+}
+function pgOrdenar(){
+  const f=pgLeerFilas();
+  if(!f.some(r=>r.iso)){alert('Para ordenar, elija las fechas con el botón 📅 de cada fila.\n\nLas filas se ordenan por esas fechas.');return}
+  const idx=f.map((r,i)=>[r,i]).sort((a,b)=>(a[0].iso||'9999').localeCompare(b[0].iso||'9999')||a[1]-b[1]).map(x=>x[0]);
+  pgPonFilas(idx);save();
+}
+function pgCambiarEstilo(){
+  const filas=pgLeerFilas();
+  if($('pg-estilo').value==='tabla'&&$('pg-resp').value.trim())filas.forEach(r=>{if(!pmTxt(r.r))r.r=esc($('pg-resp').value.trim())});
+  pgPonFilas(filas);
+  if($('pg-estilo').value==='tabla'&&!pmTxt($('pg-ptit').innerHTML))$('pg-ptit').textContent='PERSONAL AUTORIZADO PARA ELABORACIÓN DEL SERVICIO DE MANTENIMIENTO';
+  save();pgGuias();
+}
+
+/* ---------- Tabla de personal ---------- */
+const pgPFila=(n='',d='')=>`<tr><td class="pg-pnum"></td><td><div class="rf pg-pn" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)">${limpiaRich(n)}</div></td><td><div class="rf pg-pd" contenteditable="true" spellcheck="false" data-m="1" oninput="rfIn(this)">${limpiaRich(d)}</div></td><td class="pg-px no-print"><button type="button" tabindex="-1" onclick="pgDelPersona(this)" title="Quitar de la lista">×</button></td></tr>`;
+function pgPonPersonas(arr){$('pg-ptb').innerHTML=(arr||[]).map(p=>pgPFila(p.n,p.d)).join('')}
+function pgLeerPersonas(){
+  return [...$('pg-ptb').rows].map(tr=>({n:limpiaRich(tr.querySelector('.pg-pn').innerHTML),d:limpiaRich(tr.querySelector('.pg-pd').innerHTML)})).filter(p=>pmTxt(p.n)||pmTxt(p.d));
+}
+function pgAddPersona(){$('pg-ptb').insertAdjacentHTML('beforeend',pgPFila('','DUI: '));$('pg-ptb').lastElementChild.querySelector('.pg-pn').focus();save()}
+function pgDelPersona(b){b.closest('tr').remove();save()}
+function pgPersonal(){pmPersonal({leer:pgLeerPersonas,poner:pgPonPersonas})}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  const c=e.target&&e.target.closest&&e.target.closest('#pg-tb .rf,#pg-ptb .rf');if(!c)return;
+  e.preventDefault();
+  const tr=c.closest('tr'),celdas=[...tr.querySelectorAll('.rf')],i=celdas.indexOf(c);
+  if(i<celdas.length-1){celdas[i+1].focus();return}
+  const nx=tr.nextElementSibling;
+  if(nx)nx.querySelector('.rf').focus();else if(tr.parentElement.id==='pg-tb')pgAddFila();else pgAddPersona();
+},true);
+
+/* ---------- Tamaño de página ---------- */
+function pgInitPagSel(){
+  const sel=$('pg-sel-pag');if(sel.options.length)return;
+  Object.entries(PAGS).forEach(([k,v])=>{const op=document.createElement('option');op.value=k;op.textContent=`${v[0]} (${v[1]} x ${v[2]} cm)`;sel.appendChild(op)});
+}
+function pgSetPagina(k,ori){pgInitPagSel();$('pg-sel-pag').value=PAGS[k]?k:'carta';$('pg-sel-ori').value=ori==='h'?'h':'v';pgAplicarPagina()}
+function pgAplicarPagina(){
+  const d=dimPag({pag:$('pg-sel-pag').value,ori:$('pg-sel-ori').value});
+  $('pg-pag-info').textContent=`${d.cmW} x ${d.cmH} cm`;
+  const wpx=Math.round(d.W*96),hpx=Math.round(d.H*96),avail=anchoMax();
+  const z=wpx>avail?avail/wpx:1,sh=$('vista-prog');
+  sh.style.setProperty('--pg-w',wpx+'px');sh.style.setProperty('--pg-h',hpx+'px');sh.style.zoom=z;
+  if(modo==='prog')document.documentElement.style.setProperty('--sheet-w',Math.max(Math.min(640,avail),Math.min(avail,Math.round(wpx*z)))+'px');
+  pgGuias();
+}
+function pgCambiarPagina(){
+  pgAplicarPagina();
+  try{localStorage.setItem('tf_pg_pag',$('pg-sel-pag').value);localStorage.setItem('tf_pg_ori',$('pg-sel-ori').value)}catch(e){}
+  save();
+}
+function pgGuias(){
+  const g=$('pg-guias');if(!g||$('vista-prog').style.display==='none')return;
+  const d=dimPag({pag:$('pg-sel-pag').value,ori:$('pg-sel-ori').value});
+  const ch=(d.H-1.5)*96,top=0.7*96,alto=$('pg-page').offsetHeight-1.5*96;
+  const n=Math.max(0,Math.floor((alto-1)/ch));
+  let h='';for(let k=1;k<=n;k++)h+=`<div class="pg-pb" style="top:${Math.round(top+k*ch)}px"><span>Fin de la página ${k}</span></div>`;
+  g.innerHTML=h;
+}
+window.addEventListener('resize',()=>{if(modo==='prog'&&$('vista-prog').style.display!=='none')pgAplicarPagina()});
+
+/* ---------- Leer / poner datos ---------- */
+function pgCollect(){
+  const f={};PGF.forEach(id=>{f[id]=limpiaRich($(id).innerHTML)});
+  const filas=pgLeerFilas(),people=pgLeerPersonas();
+  return {id:pgId,titulo:$('pg-titulo-doc').value.trim(),iso:$('pg-fecha-iso').value||hoyISO(),f,filas,people,
+    estilo:$('pg-estilo').value,dia:$('pg-chk-dia').checked,resp:$('pg-resp').value.trim(),
+    pag:$('pg-sel-pag').value,ori:$('pg-sel-ori').value,
+    destTxt:pmTxt(f['pg-dest']).slice(0,120),nFilas:filas.filter(r=>!pgFilaVacia(r)).length,nPers:people.length};
+}
+function pgPon(o){
+  const F=Object.assign({'pg-dest':'','pg-titulo':'','pg-intro':'','pg-ptit':PG_PTIT},pgEncabezado(o.iso||hoyISO()),o.f||{});
+  {const tl=document.createElement('div');tl.innerHTML=F['pg-tel']||'';const tx=tl.textContent.trim(),nt=fixTel(tx);if(nt!==tx)F['pg-tel']=esc(nt)}
+  PGF.forEach(id=>{$(id).innerHTML=limpiaRich(F[id]??'')});
+  $('pg-estilo').value=o.estilo==='tabla'?'tabla':'lista';$('pg-chk-dia').checked=!!o.dia;$('pg-resp').value=o.resp||'';
+  pgPonFilas(o.filas||[]);
+  pgPonPersonas(o.people||[]);
+  $('pg-titulo-doc').value=o.titulo||'';$('pg-fecha-iso').value=o.iso||hoyISO();
+  pgSetPagina(o.pag||'carta',o.ori||'v');
+}
+function pgNuevoContenido(){
+  const iso=hoyISO(),t=PG_TPL.lista;
+  return {titulo:'',iso,estilo:'lista',dia:false,resp:'',
+    pag:localStorage.getItem('tf_pg_pag')||'carta',ori:localStorage.getItem('tf_pg_ori')||'v',
+    f:Object.assign(pgEncabezado(iso),{'pg-dest':PG_DEST_VACIO,'pg-titulo':pgTok(PG_TIT_BASE,iso),'pg-intro':'','pg-ptit':PG_PTIT}),
+    filas:[{u:'',f:'',n:''},{u:'',f:'',n:''},{u:'',f:'',n:''}],
+    people:pgPersonasPlantilla()};
+}
+
+/* ---------- Plantillas ---------- */
+function pgOpcionesPlantilla(){
+  const sel=$('pg-tpl');if(sel.options.length)return;
+  let h='<option value="">Elegir…</option><optgroup label="Por cliente">';
+  PG_ORDEN.filter(k=>!PG_TPL[k].blank).forEach(k=>{h+=`<option value="${k}">${esc(PG_TPL[k].nombre)}</option>`});
+  h+='</optgroup><optgroup label="En blanco">';
+  PG_ORDEN.filter(k=>PG_TPL[k].blank).forEach(k=>{h+=`<option value="${k}">${esc(PG_TPL[k].nombre)}</option>`});
+  sel.innerHTML=h+'</optgroup>';
+}
+async function pgPlantilla(k,sinPreguntar){
+  $('pg-tpl').value='';
+  const t=PG_TPL[k];if(!t)return;
+  const hayFechas=pgLeerFilas().some(r=>pmTxt(r.f));
+  if(!sinPreguntar&&hayFechas&&!await confirmar('Se reemplazarán el cliente, el texto y la lista de ubicaciones por la plantilla.\n\nSe conservan la fecha y el tamaño de página.\n\n¿Continuar?'))return;
+  const iso=$('pg-fecha-iso').value||hoyISO();
+  $('pg-estilo').value=t.estilo;$('pg-chk-dia').checked=!!t.dia;$('pg-resp').value=t.resp||'';
+  $('pg-dest').innerHTML=limpiaRich(t.dest);
+  $('pg-titulo').innerHTML=limpiaRich(pgTok(t.titulo||'',iso));
+  $('pg-intro').innerHTML=limpiaRich(pgTok(t.intro||'',iso));
+  $('pg-ptit').innerHTML=limpiaRich(t.ptit||PG_PTIT);
+  pgPonFilas(t.filas.map(x=>({u:esc(x.u||''),r:esc(x.r||''),d:'',f:'',n:esc(x.n||''),iso:''})));
+  pgPonPersonas(pgPersonasPlantilla(t.sup));
+  if(!$('pg-titulo-doc').value.trim())$('pg-titulo-doc').value=t.blank?'':(t.nombre.split('·')[0].trim()+' '+pgMes(iso).mes);
+  save();
+}
+function pgGaleria(){
+  const ov=document.createElement('div');ov.className='tfd-ov';
+  const card=k=>`<button type="button" class="pg-card${PG_TPL[k].blank?' blank':''}" data-k="${k}"><b>${esc(PG_TPL[k].nombre)}</b><span>${esc(PG_TPL[k].sub)}</span></button>`;
+  ov.innerHTML=`<div class="tfd-card tfd-ask-t pg-gal" role="dialog" aria-modal="true">
+    <div class="tfd-tit">Programación por cliente</div>
+    <div class="tfd-msg">Elija una plantilla para empezar. Quedan las ubicaciones de cada cliente: solo falta poner las fechas del mes. Todo se puede cambiar después.</div>
+    <div class="pg-grid"><div class="pg-grp">Plantillas por cliente</div>${PG_ORDEN.filter(k=>!PG_TPL[k].blank).map(card).join('')}<div class="pg-grp">En blanco</div>${PG_ORDEN.filter(k=>PG_TPL[k].blank).map(card).join('')}</div>
+    <div class="tfd-btns"><button type="button" class="tfd-no">Cerrar</button></div></div>`;
+  const cerrar=()=>{document.removeEventListener('keydown',tecla,true);ov.remove()};
+  const tecla=e=>{if(e.key==='Escape'){e.stopPropagation();cerrar()}};
+  document.addEventListener('keydown',tecla,true);
+  ov.querySelector('.tfd-no').onclick=cerrar;
+  ov.addEventListener('mousedown',e=>{if(e.target===ov)cerrar()});
+  ov.querySelector('.pg-grid').onclick=e=>{const b=e.target.closest('.pg-card');if(!b)return;cerrar();pgPlantilla(b.dataset.k)};
+  document.body.appendChild(ov);
+  ov.querySelector('.pg-card').focus();
+}
+
+/* ---------- Nuevo / abrir / duplicar / cerrar ---------- */
+function pgSave(){
+  if(!pgId)return false;
+  pgSucio=true;pgEst('● Cambios sin guardar (pulse 💾 Guardar)','#b45309');
+  requestAnimationFrame(pgGuias);
+  return true;
+}
+function pgAlFecha(iso){if(!iso)return;$('pg-fecha').textContent=fechaLarga(iso);save()}
+async function nuevaProgramacion(silencioso=false){
+  if(pgSucio&&!await confirmar('Hay cambios sin guardar en la programación actual.\n\n¿Descartarlos y crear una nueva?'))return;
+  pgSucio=false;pgId='g'+Date.now();
+  pgPon(pgNuevoContenido());
+  if(!silencioso){pgEditando=true;verVista('prog');pgEst('Nueva programación (pulse 💾 Guardar para conservarla)');pgGaleria()}
+}
+async function pgAbrir(id){
+  const o=getPg().find(x=>x.id===id);if(!o)return;
+  if(pgSucio&&id!==pgId&&!await confirmar('Hay cambios sin guardar en la programación actual.\n\n¿Descartarlos y abrir la otra?'))return;
+  pgSucio=false;pgId=o.id;pgPon(o);
+  pgEditando=true;verVista('prog');
+  pgSucio=false;pgEst('✓ Abierta','#1e7e34');
+}
+async function pgDuplicar(id){
+  const o=getPg().find(x=>x.id===id);if(!o)return;
+  if(pgSucio&&!await confirmar('Hay cambios sin guardar en la programación actual.\n\n¿Descartarlos y crear la copia?'))return;
+  pgSucio=false;pgId='g'+Date.now();
+  const c=JSON.parse(JSON.stringify(o));c.iso=hoyISO();c.f['pg-fecha']=esc(fechaLarga(c.iso));c.titulo=(o.titulo||'')+' (copia)';
+  (c.filas||[]).forEach(r=>{r.f='';r.d='';r.iso=''});           // la copia conserva ubicaciones y quita las fechas
+  pgPon(c);pgEditando=true;verVista('prog');
+  pgSucio=true;pgEst('Copia lista: ponga las fechas del nuevo mes y pulse 💾 Guardar','#b45309');
+}
+async function pgCerrar(){
+  if(pgSucio&&!await confirmar('Hay cambios sin guardar en esta programación.\n\n¿Cerrarla y descartar los cambios?'))return;
+  pgSucio=false;pgEditando=false;
+  nuevaProgramacion(true);
+  verVista('proghist');
+}
+async function pgLimpiar(){
+  if(!await confirmar('¿Limpiar esta programación?\n\nSe borran el cliente, los textos y las fechas. Se conservan las ubicaciones y el personal.'))return;
+  $('pg-dest').innerHTML='';$('pg-titulo').innerHTML='';$('pg-intro').innerHTML='';$('pg-titulo-doc').value='';
+  pgPonFilas(pgLeerFilas().map(r=>Object.assign(r,{f:'',d:'',iso:''})));
+  save();
+}
+
+/* ---------- Guardar ---------- */
+function pgGuardarReal(){
+  if(!pgId)return false;
+  const o=pgCollect();
+  if(!o.titulo){o.titulo=(pmTxt(String(o.f['pg-dest']||'').split(/<br\s*\/?>|<\/div>/i)[0]).slice(0,50)||'Programación')+' '+pgMes(o.iso).mes;$('pg-titulo-doc').value=o.titulo}
+  o.upd=Date.now();
+  const l=getPg(),i=l.findIndex(x=>x.id===pgId);
+  i>=0?l[i]=o:l.push(o);
+  const ok=setPg(l);
+  $('cnt-g').textContent=l.length;
+  if(ok)pgSucio=false;
+  pgEst(ok?`✓ Guardada (${new Date().toLocaleTimeString()})`:'⚠ NO se pudo guardar (almacenamiento lleno)',ok?'#1e7e34':'#c00000');
+  return ok;
+}
+async function pgGuardarManual(){
+  if(!pgGuardarReal()){alert('No se pudo guardar: el almacenamiento del navegador está lleno.');return}
+  const o=getPg().find(x=>x.id===pgId);
+  let msg=`Programación "${o.titulo}" guardada en Programaciones Guardadas.`;
+  const r=await pgNubeGuardar(o);
+  msg+=r.ok?`\n☁ Guardada en la nube${r.pdf?' (con PDF)':' (sin PDF: '+r.pdfErr+')'}.`:`\n⚠ No se pudo guardar en la nube: ${r.error}`;
+  alert(msg);
+  pgEditando=false;pgSucio=false;verVista('proghist');
+}
+
+/* ---------- Documento limpio (PDF / Imprimir / Word) ---------- */
+function pgDocInner(o,im){
+  const f=o.f||{},R=id=>limpiaRich(f[id]||''),T=id=>pmTxt(f[id]);
+  const PRE='white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere';
+  const AR='font-family:Arial,Helvetica,sans-serif';
+  const contacto=(ic,id)=>`<div style="background:#f2f2f2;padding:4px 8px;font-size:13px;margin-bottom:6px;${AR};${PRE}">${ic} ${R(id)}</div>`;
+  const LBL=`font-weight:bold;color:#1f3864;border-bottom:1.5px solid #8ea9db;padding:3px 0;font-size:13px;text-align:left;${AR}`;
+  const VAL=`text-align:center;padding:3px 2px;font-size:13px;${AR}`;
+  const tabla=o.estilo==='tabla';
+  let h=`<div style="font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.4;color:#000">`;
+  h+=`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse"><tr>
+    <td width="60%" valign="top" style="width:60%;vertical-align:top;padding-right:14px">
+      <div style="font-size:18px;font-weight:bold;color:#111;margin-bottom:10px;${AR}">${R('pg-emp')}</div>
+      ${contacto('📍','pg-dir')}${contacto('📞','pg-tel')}${contacto('✉','pg-mail')}
+    </td>
+    <td width="40%" valign="top" align="center" style="width:40%;vertical-align:top;text-align:center">
+      <div style="margin-bottom:6px;text-align:center">${imgTag(im.logo,190,85)}</div>
+      <table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse">
+        <tr><td style="${LBL}">${R('pg-lbl-fecha')}</td></tr>
+        <tr><td style="${VAL}">${R('pg-fecha')}</td></tr>
+        <tr><td style="${VAL}">${R('pg-dist')}</td></tr>
+      </table>
+    </td></tr></table>`;
+  h+=`<div style="margin-top:26px;${PRE}">${R('pg-dest')}</div>`;
+  if(T('pg-titulo'))h+=`<div style="margin-top:16px;text-align:center;font-weight:bold;${PRE}">${pbl(R('pg-titulo'))}</div>`;
+  if(T('pg-intro'))h+=`<div style="margin-top:12px;text-align:justify;${PRE}">${pbl(R('pg-intro'))}</div>`;
+  const F=(o.filas||[]).filter(r=>pmTxt(r.u)||pmTxt(r.f)||pmTxt(r.n)||pmTxt(r.d)||pmTxt(r.r));
+  const has=k=>F.some(r=>pmTxt(r[k]));
+  if(F.length&&tabla){
+    const B='border:1px solid #000',TD=`${B};padding:3px 6px;font-size:11pt;vertical-align:middle;${PRE}`;
+    h+=`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:16px">
+      <tr><th style="${B};padding:3px 6px;font-size:11pt;text-align:center;width:6%">ITEM</th><th style="${B};padding:3px 6px;font-size:11pt;text-align:center;width:22%">Persona Responsable</th><th style="${B};padding:3px 6px;font-size:11pt;text-align:center;width:32%">Ubicación de Agencias</th><th style="${B};padding:3px 6px;font-size:11pt;text-align:center;width:40%">Fechas Programadas</th></tr>`;
+    h+=F.map((r,i)=>`<tr><td style="${TD};text-align:center">${i+1}</td><td style="${TD}">${limpiaRich(r.r||'')}</td><td style="${TD}">${limpiaRich(r.u||'')}</td><td style="${TD}">${limpiaRich(r.f||'')}</td></tr>`).join('');
+    h+='</table>';
+  }else if(F.length){
+    const cols=[['u',38]];
+    if(o.dia&&has('d'))cols.push(['d',12]);
+    cols.push(['f',17]);
+    if(has('n'))cols.push(['n',33]);
+    const act=cols.filter(([k])=>k==='f'||has(k)),tot=act.reduce((s,c)=>s+c[1],0);
+    h+=`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:16px">`;
+    h+=F.map(r=>`<tr>${act.map(([k,w])=>`<td width="${Math.round(w*100/tot)}%" style="width:${Math.round(w*100/tot)}%;padding:3px 10px 3px 0;vertical-align:top;font-size:11pt;${k==='n'?'font-weight:bold;':''}${PRE}">${limpiaRich(r[k]||'')}</td>`).join('')}</tr>`).join('');
+    h+='</table>';
+  }
+  const P=o.people||[];
+  if(P.length){
+    h+=`<div class="keep" style="break-inside:avoid;page-break-inside:avoid"><div style="margin-top:24px;font-weight:bold;${PRE}">${R('pg-ptit')}</div>`;
+    h+=`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:8px">`;
+    h+=P.map((p,i)=>tabla
+      ?`<tr><td width="7%" style="width:7%;padding:2px 0;vertical-align:top;font-size:11pt;text-align:center">${i+1}</td><td width="53%" style="width:53%;padding:2px 10px 2px 0;vertical-align:top;font-size:11pt;${PRE}">${limpiaRich(p.n||'')}</td><td width="40%" style="width:40%;padding:2px 0;vertical-align:top;font-size:11pt;${PRE}">${limpiaRich(p.d||'')}</td></tr>`
+      :`<tr><td width="58%" style="width:58%;padding:2px 10px 2px 0;vertical-align:top;font-weight:bold;font-size:11pt;${PRE}">${limpiaRich(p.n||'')}</td><td width="42%" style="width:42%;padding:2px 0;vertical-align:top;font-weight:bold;font-size:11pt;${PRE}">${limpiaRich(p.d||'')}</td></tr>`).join('');
+    h+='</table></div>';
+  }
+  return h+'</div>';
+}
+function pgPdfEl(o,im){
+  const pg=dimPag(o),wpx=Math.floor((pg.W-1.6)*96),el=document.createElement('div');
+  el.style.cssText=`width:${wpx}px;box-sizing:border-box;background:#fff;color:#000`;
+  el.innerHTML=pgDocInner(o,im);return el;
+}
+const pgNombreArchivo=o=>`Programacion_${slug(o.titulo)||'sin_titulo'}_${o.iso||hoyISO()}`;
+const pgPdfOpt=o=>Object.assign(pdfOpt(o),{filename:pgNombreArchivo(o)+'.pdf',margin:[0.7,0.8,0.8,0.8]});
+const pgShim=o=>Object.assign({},o,{num:o.titulo||'Programación',emp:o.destTxt||''});
+function pgActual(){const o=pgCollect();if(!o.titulo)o.titulo='Programación '+o.iso;return o}
+function pgImprimir(){return imprimir(pgShim(pgActual()),pgDocInner)}
+function pgWord(){return guardarWord(pgActual(),pgDocInner,pgNombreArchivo)}
+async function pgPDFLocal(){
+  if(typeof html2pdf==='undefined'){alert('No se pudo cargar el generador de PDF (necesita internet). Se abrirá la ventana de impresión: elija "Guardar como PDF".');return pgImprimir()}
+  const o=pgActual(),im=await getImgs();
+  pgEst('Generando PDF…');
+  try{await html2pdf().set(pgPdfOpt(o)).from(pgPdfEl(o,im)).save();pgEst('✓ PDF descargado','#1e7e34')}
+  catch(e){pgEst('⚠ Error al crear el PDF','#c00000');alert('No se pudo crear el PDF: '+(e&&e.message||e))}
+}
+
+/* ---------- Nube (Supabase): tabla "programaciones" + carpeta "programaciones-pdf" ---------- */
+const PG_TABLA='programaciones',PG_BUCKET='programaciones-pdf';
+const PG_AYUDA='\n\nSi el mensaje habla de que no existe la tabla, el bucket o de permisos, ejecute el archivo supabase_programaciones.sql en Supabase (SQL Editor).';
+async function pgSubirPDF(o,ses){
+  if(typeof html2pdf==='undefined')throw new Error('no cargó el generador de PDF (revise la conexión a internet)');
+  const im=await getImgs();
+  const blob=await html2pdf().set(pgPdfOpt(o)).from(pgPdfEl(o,im)).outputPdf('blob');
+  const path=`${nubeKey(o.id)}.v2.pdf`;
+  const {error}=await tfSupabase.storage.from(PG_BUCKET).upload(path,blob,{contentType:'application/pdf',upsert:true});
+  if(error)throw error;
+  return path;
+}
+const pgFilaNube=(o,ses,path)=>{
+  const row={prog_id:o.id,user_id:ses.user.id,titulo:o.titulo,dest:o.destTxt||'',iso:o.iso,data:o,updated_at:new Date().toISOString()};
+  if(path)row.pdf_url=path;
+  return row;
+};
+async function pgNubeGuardar(o){
+  try{
+    const ses=await nubeSesion();
+    if(!ses)return{ok:false,error:'no hay sesión iniciada'};
+    pgEst('☁ Subiendo programación a la nube…');
+    let path=null,pdfErr='';
+    try{path=await pgSubirPDF(o,ses)}catch(e){pdfErr=nubeMsg(e)}
+    const {error}=await tfSupabase.from(PG_TABLA).upsert(pgFilaNube(o,ses,path),{onConflict:'prog_id'});
+    if(error)throw error;
+    pgEst(`✓ ${o.titulo} guardada en la nube`,'#1e7e34');
+    return{ok:true,pdf:!!path,pdfErr};
+  }catch(e){
+    pgEst('⚠ Error al guardar en la nube','#c00000');
+    return{ok:false,error:nubeMsg(e)+PG_AYUDA};
+  }
+}
+async function pgNubeEliminar(id){
+  try{
+    const ses=await nubeSesion();
+    if(!ses)return{ok:false,error:'no hay sesión iniciada'};
+    const {data:rows,error:e1}=await tfSupabase.from(PG_TABLA).select('pdf_url').eq('prog_id',id);
+    if(e1)throw e1;
+    const paths=(rows||[]).map(r=>r.pdf_url).filter(Boolean);
+    if(paths.length){const {error}=await tfSupabase.storage.from(PG_BUCKET).remove(paths);if(error)throw error}
+    const {error}=await tfSupabase.from(PG_TABLA).update({data:{id,borrada:true,upd:Date.now()},pdf_url:null,titulo:'',dest:'',updated_at:new Date().toISOString()}).eq('prog_id',id);
+    if(error)throw error;
+    return{ok:true};
+  }catch(e){return{ok:false,error:nubeMsg(e)}}
+}
+async function pgVerPDF(id){
+  const w=window.open('','_blank');
+  if(w)try{w.document.write('<p style="font-family:Arial;padding:24px">Preparando PDF…</p>')}catch(e){}
+  const ir=u=>{if(w&&!w.closed)w.location.href=u;else abrirURL(u)};
+  const cerrar=()=>{try{if(w&&!w.closed)w.close()}catch(e){}};
+  try{
+    const ses=await nubeSesion();if(!ses){cerrar();alert('Inicie sesión primero.');return}
+    const {data:rows,error}=await tfSupabase.from(PG_TABLA).select('pdf_url,data').eq('prog_id',id).limit(1);
+    if(error)throw error;
+    const row=rows&&rows[0],p=row&&row.pdf_url;
+    if(p&&/\.v2\.pdf$/.test(p)){
+      const {data,error:e2}=await tfSupabase.storage.from(PG_BUCKET).createSignedUrl(p,300);
+      if(!e2&&data&&data.signedUrl){ir(data.signedUrl);return}
+    }
+    const o=getPg().find(x=>x.id===id)||(row&&row.data);
+    if(!o){cerrar();alert('No se encontraron los datos de la programación para generar el PDF.');return}
+    const path=await pgSubirPDF(o,ses);
+    const {error:e3}=await tfSupabase.from(PG_TABLA).upsert(pgFilaNube(o,ses,path),{onConflict:'prog_id'});
+    if(e3)throw e3;
+    if(p&&p!==path){try{await tfSupabase.storage.from(PG_BUCKET).remove([p])}catch(e){}}
+    const {data:d2,error:e4}=await tfSupabase.storage.from(PG_BUCKET).createSignedUrl(path,300);
+    if(e4)throw e4;
+    ir(d2.signedUrl);
+  }catch(e){cerrar();alert('No se pudo abrir el PDF: '+nubeMsg(e)+PG_AYUDA)}
+}
+async function pgPull(){
+  try{
+    const ses=await nubeSesion();if(!ses)return;
+    const {data,error}=await tfSupabase.from(PG_TABLA).select('prog_id,data').not('data','is',null);
+    if(error)throw error;
+    let l=getPg(),n=0;
+    (data||[]).forEach(r=>{
+      const c=r.data;if(!c||!c.id)return;
+      const i=l.findIndex(x=>x.id===c.id);
+      if(c.borrada){if(i>=0&&(c.upd||0)>(l[i].upd||0)){l.splice(i,1);n++}return}
+      if(i<0){l.push(c);n++}
+      else if((c.upd||0)>(l[i].upd||0)){l[i]=c;n++}
+    });
+    if(n){setPg(l);$('cnt-g').textContent=l.length;pgRenderHist()}
+  }catch(e){console.warn('pgPull:',e)}
+}
+window.addEventListener('focus',()=>pgPull());
+setInterval(()=>{if(!document.hidden)pgPull()},20000);
+
+/* ---------- Programaciones Guardadas ---------- */
+function pgRenderHist(){
+  const l=getPg().sort((a,b)=>(b.iso||'').localeCompare(a.iso||'')||(b.upd||0)-(a.upd||0));
+  const q=$('pg-buscador').value.toLowerCase(),hb=$('prog-hist-body');hb.innerHTML='';$('cnt-g').textContent=l.length;
+  l.forEach(c=>{
+    if(!`${c.iso} ${c.titulo} ${c.destTxt}`.toLowerCase().includes(q))return;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${esc(c.iso)}</td><td><strong>${esc(c.destTxt)||'—'}</strong><div style="font-size:11.5px;color:#64748b">${c.nFilas!=null?c.nFilas:(c.filas||[]).length} ubicación(es) · ${c.nPers!=null?c.nPers:(c.people||[]).length} persona(s)</div></td><td>${esc(c.titulo)||'Sin título'}</td><td><button class="btn-open" onclick="pgAbrir('${esc(c.id)}')">Abrir / Editar</button><button class="btn-open" onclick="pgVerPDF('${esc(c.id)}')" title="Abrir el PDF guardado en la nube" style="margin-left:4px">PDF</button><button class="btn-open" onclick="pgDuplicar('${esc(c.id)}')" title="Crear la programación del nuevo mes a partir de esta (sin fechas)" style="margin-left:4px;background:#475569">Duplicar</button><button class="btn-del-h" onclick="pgEliminar('${esc(c.id)}')">X</button></td>`;
+    hb.appendChild(tr);
+  });
+}
+async function pgEliminar(id){
+  if(!await confirmar('¿Eliminar programación?\n\nTambién se borrará su PDF de la nube.'))return;
+  const l=getPg().filter(x=>x.id!==id);setPg(l);
+  if(pgId===id){pgSucio=false;pgEditando=false;nuevaProgramacion(true)}
+  pgRenderHist();
+  const r=await pgNubeEliminar(id);
+  if(!r.ok)alert('Se eliminó de este equipo, pero NO de la nube:\n'+r.error);
+}
+async function pgExpBkpPDF(){
+  const l=getPg().slice().sort((a,b)=>(a.iso||'').localeCompare(b.iso||'')||(a.upd||0)-(b.upd||0));
+  if(!l.length){alert('No hay programaciones guardadas para respaldar.');return}
+  if(typeof html2pdf==='undefined'||typeof JSZip==='undefined'){alert('No se pudieron cargar las herramientas de PDF/ZIP (se necesita internet). Revise la conexión y recargue la página.');return}
+  if(!await confirmar(`Se generará un ZIP con ${l.length} PDF (uno por programación).\nPuede tardar unos segundos por cada uno.\n\n¿Continuar?`))return;
+  const btn=$('btn-gbkp-pdf'),txt=btn.textContent;btn.disabled=true;
+  try{
+    const zip=new JSZip(),im=await getImgs(),usados=new Set();
+    for(let i=0;i<l.length;i++){
+      btn.textContent=`Generando ${i+1} de ${l.length}…`;
+      const o=l[i],blob=await html2pdf().set(pgPdfOpt(o)).from(pgPdfEl(o,im)).outputPdf('blob');
+      let base=pgNombreArchivo(o),k=base,c=2;
+      while(usados.has(k))k=base+'_'+c++;
+      usados.add(k);zip.file(k+'.pdf',blob);
+    }
+    btn.textContent='Comprimiendo…';
+    descargar(await zip.generateAsync({type:'blob'}),`Respaldo_PDF_Programaciones_TurboFrio_${hoyISO()}.zip`);
+  }catch(e){alert('No se pudo crear el respaldo en PDF: '+(e&&e.message||e))}
+  finally{btn.disabled=false;btn.textContent=txt}
+}
+
+function pgInit(){
+  pgInitPagSel();pgOpcionesPlantilla();
+  $('cnt-g').textContent=getPg().length;
+  nuevaProgramacion(true);
+  pgPull();
+}
+window.addEventListener('beforeunload',e=>{if(pgSucio){e.preventDefault();e.returnValue=''}});
 </script>
 
 </body></html>
