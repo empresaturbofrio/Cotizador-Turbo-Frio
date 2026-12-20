@@ -134,7 +134,7 @@ body{background:linear-gradient(180deg,#dcebfa,#eef2f7 260px)}
 #nav-hist.active{background:#0f8b8d;color:#fff}
 #nav-hist::before{content:"📚 "}
 .btn-new{background:#1e8e5a}
-.btn-new::before{content:"✨ "}
+.btn-new::before{content:"✅ "}
 .btn-save{background:#0b5cab}
 .btn-print{background:#7b3fc4}
 .btn-pdf{background:#c0392b}
@@ -269,8 +269,12 @@ body{height:100vh;height:100dvh;overflow:hidden;padding:0;display:flex;flex-dire
 .tf-meta-lbl[contenteditable]:focus,.res-conc[contenteditable]:focus{background:#f8fafc;box-shadow:inset 0 0 0 1px #2e75b6}
 [data-sty]{cursor:text}
 [data-sty]:focus{outline:none;background:#f8fafc;box-shadow:inset 0 0 0 1px #2e75b6}
-.fmtbar #rt-size{min-width:78px}
-.fmtbar #rt-case{width:62px;font-weight:bold}
+.fmtbar #rt-size{min-width:62px;width:62px;padding:0 4px}
+.fmtbar #rt-case{width:56px;font-weight:bold;padding:0 4px}
+.fmtbar #rt-font{width:150px;padding:0 4px}
+.fmtbar #rt-lh{width:96px;padding:0 4px}
+.fmtbar{gap:5px}
+.fmtbar .fb-hint{flex:1 1 100%;margin:2px 0 0 0}
 
 /* ===== Estado de la carpeta de respaldo: ahora bien visible ===== */
 .tb-sub #st-drive{background:#22c55e;color:#052e16;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:bold;box-shadow:0 1px 4px rgba(0,0,0,.3);border:1px solid #16a34a}
@@ -289,7 +293,7 @@ body{height:100vh;height:100dvh;overflow:hidden;padding:0;display:flex;flex-dire
 #nav-rep::before{content:"📄 "}
 #nav-rephist{background:#fdecd9;color:#c2570a;border-top-color:#c2570a}
 #nav-rephist.active{background:#fff;color:#c2570a;border-color:#d6dee8;border-top-color:#c2570a}
-#nav-rephist::before{content:"🗂 "}
+#nav-rephist::before{content:"📁 "}
 
 /* ===== Barra de opciones del reporte ===== */
 #barra-reporte .rp-meta{background:#efe6fa;border-left:4px solid #7b3fc4;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-radius:6px;font-size:12.5px;font-weight:bold;color:#55289a}
@@ -329,7 +333,7 @@ body{height:100vh;height:100dvh;overflow:hidden;padding:0;display:flex;flex-dire
 /* ===== Reportes guardados ===== */
 #vista-rephist{border-top-color:#c2570a}
 #vista-rephist .hist-head h2{color:#c2570a!important}
-#vista-rephist .hist-head h2::before{content:"🗂 "}
+#vista-rephist .hist-head h2::before{content:"📁 "}
 #vista-rephist .hist-table th{background:#c2570a}
 #vista-rephist .hist-table tbody tr:hover{background:#fff1e3}
 #vista-rephist .btn-open{background:#c2570a}
@@ -417,7 +421,7 @@ body{background:
 /* ===== Permisos guardados ===== */
 #vista-permhist{border-top-color:#0e7490}
 #vista-permhist .hist-head h2{color:#0e7490!important}
-#vista-permhist .hist-head h2::before{content:"🗃 "}
+#vista-permhist .hist-head h2::before{content:"📋 "}
 #vista-permhist .hist-table th{background:#0e7490}
 #vista-permhist .hist-table tbody tr:hover{background:#ecfeff}
 #vista-permhist .btn-open{background:#0e7490}
@@ -510,7 +514,7 @@ body{background:
 /* ===== Programaciones guardadas ===== */
 #vista-proghist{border-top-color:#4338ca}
 #vista-proghist .hist-head h2{color:#4338ca!important}
-#vista-proghist .hist-head h2::before{content:"🗄 "}
+#vista-proghist .hist-head h2::before{content:"📌 "}
 #vista-proghist .hist-table th{background:#4338ca}
 #vista-proghist .hist-table tbody tr:hover{background:#eef2ff}
 #vista-proghist .btn-open{background:#4338ca}
@@ -553,7 +557,7 @@ body{background:
     <button class="btn-drive" id="btn-drive" onclick="botonDrive()" title="Guarda cada cotización (PDF + respaldo) en una carpeta de Google Drive">☁ Drive ✓</button>
     <button class="btn-clear" onclick="accLimpiar()" title="Borra el contenido de lo que tienes abierto">🧹 Limpiar</button>
     <button class="btn-save" onclick="accGuardar()">💾 Guardar</button>
-    <button class="btn-print" onclick="accImprimir()">🖨 Imprimir</button>
+    <button class="btn-print" onclick="accImprimir()">🖨️ Imprimir</button>
     <button class="btn-pdf" onclick="accPDF()" title="Descarga el PDF en la computadora">⬇ PDF</button>
     <button class="btn-word" onclick="accWord()" title="Descarga el documento para Word">⬇ Word</button>
   </div>
@@ -567,13 +571,13 @@ body{background:
     <button class="nav-btn active" id="nav-hist" onclick="verVista('hist')"><span class="sb-ic">📚</span><span class="sb-tx">Historial Guardado</span><span class="sb-badge"><span id="cnt-h">0</span></span></button>
     <div class="sb-grp">Reportes</div>
     <button class="nav-btn" id="nav-rep" onclick="verVista('rep')"><span class="sb-ic">📄</span><span class="sb-tx">Editor de Reportes</span></button>
-    <button class="nav-btn" id="nav-rephist" onclick="verVista('rephist')"><span class="sb-ic">🗂</span><span class="sb-tx">Reportes Guardados</span><span class="sb-badge"><span id="cnt-r">0</span></span></button>
+    <button class="nav-btn" id="nav-rephist" onclick="verVista('rephist')"><span class="sb-ic">📁</span><span class="sb-tx">Reportes Guardados</span><span class="sb-badge"><span id="cnt-r">0</span></span></button>
     <div class="sb-grp">Permisos</div>
     <button class="nav-btn" id="nav-perm" onclick="verVista('perm')"><span class="sb-ic">🪪</span><span class="sb-tx">Editor de Permisos</span></button>
-    <button class="nav-btn" id="nav-permhist" onclick="verVista('permhist')"><span class="sb-ic">🗃</span><span class="sb-tx">Permisos Guardados</span><span class="sb-badge"><span id="cnt-p">0</span></span></button>
+    <button class="nav-btn" id="nav-permhist" onclick="verVista('permhist')"><span class="sb-ic">📋</span><span class="sb-tx">Permisos Guardados</span><span class="sb-badge"><span id="cnt-p">0</span></span></button>
     <div class="sb-grp">Programaciones</div>
     <button class="nav-btn" id="nav-prog" onclick="verVista('prog')"><span class="sb-ic">📆</span><span class="sb-tx">Programación por cliente</span></button>
-    <button class="nav-btn" id="nav-proghist" onclick="verVista('proghist')"><span class="sb-ic">🗄</span><span class="sb-tx">Programaciones Guardadas</span><span class="sb-badge"><span id="cnt-g">0</span></span></button>
+    <button class="nav-btn" id="nav-proghist" onclick="verVista('proghist')"><span class="sb-ic">📌</span><span class="sb-tx">Programaciones Guardadas</span><span class="sb-badge"><span id="cnt-g">0</span></span></button>
   </nav>
 </aside>
 <div id="app-main">
@@ -584,6 +588,8 @@ body{background:
 <div class="fmtbar no-print off" id="fmt-global" style="display: none;">
   <span class="fb-lbl">🎨 Formato</span>
   <select id="rt-size" title="Tamaño de letra (pt)"><option value="">Tamaño</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option></select>
+  <select id="rt-font" title="Tipo de letra"><option value="">Letra</option><option value="Times New Roman" style="font-family:'Times New Roman',serif">Times New Roman</option><option value="Arial" style="font-family:Arial,sans-serif">Arial</option><option value="Cambria" style="font-family:Cambria,Georgia,serif">Cambria</option></select>
+  <select id="rt-lh" title="Interlineado (espacio entre renglones)"><option value="">Interlineado</option><option value="1">1.0</option><option value="1.15">1.15</option><option value="1.5">1.5</option><option value="2">2.0</option><option value="2.5">2.5</option><option value="3">3.0</option></select>
   <button type="button" data-cmd="bold" title="Negrita (Ctrl+B)" class=""><b>N</b></button>
   <button type="button" data-cmd="italic" title="Cursiva (Ctrl+I)"><i>K</i></button>
   <button type="button" data-cmd="underline" title="Subrayado (Ctrl+U)"><u>S</u></button>
@@ -1125,8 +1131,9 @@ function limpiaRich(h){
     const tg=c.tagName;
     if(tg==='SPAN'){
       const sty=c.getAttribute('style')||'';
-      const fs=/font-size:\s*([\d.]+pt)/i.exec(sty),fw=/font-weight:\s*(normal|bold|[1-9]00)/i.exec(sty),fi=/font-style:\s*(italic|normal)/i.exec(sty),tdc=/text-decoration(?:-line)?:\s*(underline|none)/i.exec(sty);
+      const ffm=/font-family:\s*([^;]+)/i.exec(sty),fs=/font-size:\s*([\d.]+pt)/i.exec(sty),fw=/font-weight:\s*(normal|bold|[1-9]00)/i.exec(sty),fi=/font-style:\s*(italic|normal)/i.exec(sty),tdc=/text-decoration(?:-line)?:\s*(underline|none)/i.exec(sty);
       [...c.attributes].forEach(a=>c.removeAttribute(a.name));
+      if(ffm){const v=ffm[1],k=/times/i.test(v)?"'Times New Roman',Times,serif":/arial|helvetica/i.test(v)?'Arial,Helvetica,sans-serif':/cambria|georgia/i.test(v)?'Cambria,Georgia,serif':'';if(k)c.style.fontFamily=k}
       if(fs)c.style.fontSize=fs[1];
       if(fw){const v=fw[1].toLowerCase();c.style.fontWeight=(v==='normal'||v==='100'||v==='200'||v==='300'||v==='400')?'normal':'bold'}
       if(fi)c.style.fontStyle=fi[1].toLowerCase();
@@ -1136,8 +1143,10 @@ function limpiaRich(h){
     }
     if(tg==='DIV'||tg==='P'){
       const al=((/text-align:\s*(left|center|right|justify)/i.exec(c.getAttribute('style')||'')||[])[1]||c.getAttribute('align')||'').toLowerCase();
+      const lhm=/line-height:\s*([0-9.]+)\s*(?:;|$)/i.exec(c.getAttribute('style')||'');
       [...c.attributes].forEach(a=>c.removeAttribute(a.name));
       if(/^(left|center|right|justify)$/.test(al))c.style.textAlign=al;
+      if(lhm&&parseFloat(lhm[1])>=0.8&&parseFloat(lhm[1])<=4)c.style.lineHeight=lhm[1];
       return;
     }
     if(/^(B|I|U|BR|UL|OL|LI)$/.test(tg)){[...c.attributes].forEach(a=>c.removeAttribute(a.name));return}
@@ -1176,8 +1185,11 @@ function finEstimado(el){if(rfText(el)==='Estimado: '){const r=document.createRa
 /* ===== Estilo por campo (input / textarea / celdas calculadas): se guarda con la cotización ===== */
 const FST=['emp-dir','emp-tel','emp-mail','cot-fecha-txt','cot-dist','cot-num','td-sub','td-iva','td-tot'];
 const getSt=el=>{try{return JSON.parse(el.dataset.st||'{}')||{}}catch(e){return{}}};
+const FF3={'Times New Roman':"'Times New Roman',Times,serif",'Arial':'Arial,Helvetica,sans-serif','Cambria':'Cambria,Georgia,serif'};
 function aplicaSt(el){
   const s=getSt(el);
+  el.style.fontFamily=s.ff&&FF3[s.ff]?FF3[s.ff]:'';
+  el.style.lineHeight=s.lh?String(s.lh):'';
   el.style.fontSize=s.fs?s.fs+'pt':'';
   el.style.fontWeight=s.b==null?'':(s.b?'bold':'normal');
   el.style.fontStyle=s.i==null?'':(s.i?'italic':'normal');
@@ -1189,7 +1201,7 @@ function cargaSt(el,s){if(!el)return;if(s&&Object.keys(s).length)el.dataset.st=J
 const cargaFST=f=>FST.forEach(id=>cargaSt($(id),f&&f[id]));
 const getFST=()=>{const f={};FST.forEach(id=>{const e=$(id);if(e&&e.dataset.st)f[id]=getSt(e)});return f};
 function getTH(){const m=Object.assign({},TH);document.querySelectorAll('#t-head th[data-k]').forEach(t=>{m[t.dataset.k]=limpiaRich(t.innerHTML)});return m}
-const stCss=s=>{s=s||{};return(s.fs?`font-size:${s.fs}pt;`:'')+(s.b!=null?`font-weight:${s.b?'bold':'normal'};`:'')+(s.i!=null?`font-style:${s.i?'italic':'normal'};`:'')+(s.u!=null?`text-decoration:${s.u?'underline':'none'};`:'')+(s.al?`text-align:${s.al};`:'')};
+const stCss=s=>{s=s||{};return(s.ff&&FF3[s.ff]?`font-family:${FF3[s.ff]};`:'')+(s.lh?`line-height:${s.lh};`:'')+(s.fs?`font-size:${s.fs}pt;`:'')+(s.b!=null?`font-weight:${s.b?'bold':'normal'};`:'')+(s.i!=null?`font-style:${s.i?'italic':'normal'};`:'')+(s.u!=null?`text-decoration:${s.u?'underline':'none'};`:'')+(s.al?`text-align:${s.al};`:'')};
 
 /* ===== Mayúsculas / minúsculas (igual que "Cambiar a mayúsculas o minúsculas" de Word) ===== */
 function cambiaCaso(t,m){
@@ -1216,7 +1228,7 @@ function cambiaCaso(t,m){
 }
 
 (function(){
-  const bar=$('fmt-global'),root={contains:n=>$('vista-editor').contains(n)||$('vista-reporte').contains(n)||$('vista-permiso').contains(n)||$('vista-prog').contains(n)},selT=$('rt-size'),selC=$('rt-case');
+  const bar=$('fmt-global'),root={contains:n=>$('vista-editor').contains(n)||$('vista-reporte').contains(n)||$('vista-permiso').contains(n)||$('vista-prog').contains(n)},selT=$('rt-size'),selC=$('rt-case'),selF=$('rt-font'),selL=$('rt-lh');
   let act=null,tam='';
   const ED='[contenteditable="true"]';
   const FC='input:not([type=file]):not([type=date]):not([type=checkbox]):not([type=hidden]),textarea,[data-sty]';
@@ -1229,7 +1241,7 @@ function cambiaCaso(t,m){
   /* el selector de tamaño muestra el tamaño real del texto donde está el cursor */
   function refleja(){
     selT.querySelectorAll('option[data-tmp]').forEach(o=>o.remove());
-    if(!act||!act.el.isConnected){selT.value='';return}
+    if(!act||!act.el.isConnected){selT.value='';selF.value='';selL.value='';return}
     let e=act.el;
     if(!act.form){const s=getSelection(),a=s.rangeCount?nodoIni(s.getRangeAt(0)):null;if(a&&act.el.contains(a))e=a}
     const v=String(pt(e));
@@ -1239,6 +1251,14 @@ function cambiaCaso(t,m){
       after?selT.insertBefore(op,after):selT.appendChild(op);
     }
     selT.value=v;
+    // tipo de letra e interlineado del lugar donde está el cursor
+    const cs=getComputedStyle(e),fam=cs.fontFamily||'';
+    selF.value=/times|liberation serif|tinos/i.test(fam)?'Times New Roman':/arial|helvetica|liberation sans|arimo/i.test(fam)?'Arial':/cambria|caladea|georgia/i.test(fam)?'Cambria':'';
+    let blk=e,lhv='';
+    if(!act.form)while(blk&&blk!==act.el&&!/^(DIV|P|LI)$/.test(blk.tagName))blk=blk.parentElement;
+    if(blk){const c2=getComputedStyle(blk),fz=parseFloat(c2.fontSize),l=parseFloat(c2.lineHeight);
+      if(fz&&!isNaN(l)){const r=l/fz,m=[1,1.15,1.5,2,2.5,3].find(x=>Math.abs(x-r)<0.04);lhv=m?String(m):''}}
+    selL.value=lhv;
   }
   function estado(){
     bar.querySelectorAll('button[data-cmd]').forEach(b=>{
@@ -1294,7 +1314,7 @@ function cambiaCaso(t,m){
     else if(cmd==='justifyCenter')st.al='center';
     else if(cmd==='justifyRight')st.al='right';
     else if(cmd==='justifyFull')st.al='justify';
-    else if(cmd==='removeFormat'){delete st.fs;delete st.b;delete st.i;delete st.u;delete st.al}
+    else if(cmd==='removeFormat'){delete st.fs;delete st.b;delete st.i;delete st.u;delete st.al;delete st.ff;delete st.lh}
     cargaSt(el,st);
   }
   function quitaFormato(){
@@ -1302,6 +1322,7 @@ function cambiaCaso(t,m){
     const s=getSelection();if(!s.rangeCount)return;
     const r=s.getRangeAt(0);
     act.el.querySelectorAll('span,font').forEach(n=>{if(r.intersectsNode(n))n.replaceWith(...n.childNodes)});
+    act.el.querySelectorAll('div,p').forEach(n=>{if(r.intersectsNode(n))n.style.removeProperty('line-height')});
   }
   bar.querySelectorAll('button[data-cmd]').forEach(b=>{
     b.addEventListener('mousedown',e=>e.preventDefault());
@@ -1338,6 +1359,78 @@ function cambiaCaso(t,m){
     const s=getSelection(),n=s.anchorNode,o=s.anchorOffset;
     cambiaFont(ed,tam,false);
     if(n&&ed.contains(n)){const r=document.createRange();r.setStart(n,o);r.collapse(true);s.removeAllRanges();s.addRange(r)}
+  });
+
+  /* ----- tipo de letra (Times New Roman / Arial / Cambria) ----- */
+  selF.addEventListener('change',()=>{
+    const v=selF.value;
+    if(!v||!act||!act.el.isConnected){refleja();return}
+    if(act.form){const st=getSt(act.el);st.ff=v;cargaSt(act.el,st);focoForm()}
+    else{
+      if(!selRich()){refleja();return}
+      const r=getSelection().getRangeAt(0);
+      act.el.querySelectorAll('span').forEach(n=>{if(n.style.fontFamily&&r.intersectsNode(n))n.style.removeProperty('font-family')});
+      document.execCommand('styleWithCSS',false,true);document.execCommand('fontName',false,v);
+      guarda();restaura();
+    }
+    save();refleja();estado();
+  });
+
+  /* ----- interlineado (1.0 a 3.0, igual que en Word) ----- */
+  /* convierte el contenido en renglones (bloques <div>), aunque el salto de línea esté dentro de otro formato */
+  function aBloques(el){
+    const BL=/^(DIV|P|UL|OL|LI)$/,res=[];
+    const vacio=n=>!n.textContent.length&&!n.querySelector('br,img');
+    while(el.firstChild){
+      const f=el.firstChild;
+      if(f.nodeType===1&&BL.test(f.tagName)){el.removeChild(f);res.push(f);continue}
+      let corte=null;
+      const w=document.createTreeWalker(el,NodeFilter.SHOW_ELEMENT);let n;
+      while((n=w.nextNode())){if(n.tagName==='BR'||BL.test(n.tagName)){corte=n;break}}
+      if(!corte){
+        const d=document.createElement('div');while(el.firstChild)d.appendChild(el.firstChild);
+        if(!vacio(d)||!res.length)res.push(d);
+        break;
+      }
+      const r=document.createRange();r.setStart(el,0);r.setEndBefore(corte);
+      const d=document.createElement('div');d.appendChild(r.extractContents());
+      if(vacio(d))d.appendChild(document.createElement('br'));
+      res.push(d);
+      if(corte.tagName==='BR')corte.remove();
+      else if(corte.parentNode!==el)el.insertBefore(corte,el.firstChild);
+    }
+    return res;
+  }
+  function aplicaLH(el,v){
+    const s=getSelection(),r=s.rangeCount?s.getRangeAt(0):null;
+    const todo=!r||r.collapsed||!el.contains(r.commonAncestorContainer);
+    let mi=null,mf=null;
+    if(!todo){                                   // marcas para recordar dónde empieza y termina la selección
+      mi=document.createElement('span');mi.dataset.mk='1';mf=mi.cloneNode();
+      const r2=r.cloneRange();r2.collapse(false);r2.insertNode(mf);
+      const r1=r.cloneRange();r1.collapse(true);r1.insertNode(mi);
+    }
+    const bl=aBloques(el);
+    if(!bl.length){const b=document.createElement('div');b.appendChild(document.createElement('br'));bl.push(b)}
+    el.replaceChildren(...bl);
+    const idx=m=>bl.findIndex(b=>b===m||b.contains(m));
+    let i0=0,i1=bl.length-1;
+    if(!todo){i0=Math.max(0,idx(mi));i1=idx(mf);if(i1<0)i1=bl.length-1}
+    for(let k=i0;k<=i1;k++)if(!/^(UL|OL|LI)$/.test(bl[k].tagName))bl[k].style.lineHeight=v;
+    s.removeAllRanges();const nr=document.createRange();
+    if(!todo){nr.setStartBefore(mi);nr.setEndAfter(mf);mi.remove();mf.remove()}
+    else{nr.selectNodeContents(el);nr.collapse(false)}
+    s.addRange(nr);
+  }
+  selL.addEventListener('change',()=>{
+    const v=selL.value;
+    if(!v||!act||!act.el.isConnected){refleja();return}
+    if(act.form){const st=getSt(act.el);st.lh=parseFloat(v);cargaSt(act.el,st);focoForm()}
+    else{
+      if(!restaura())return;
+      aplicaLH(act.el,v);guarda();
+    }
+    save();refleja();estado();
   });
 
   /* ----- mayúsculas / minúsculas ----- */
