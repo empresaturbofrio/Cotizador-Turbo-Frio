@@ -490,11 +490,13 @@ body{background:
 .pg-addrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .pg-add{border:1px dashed #d98bb0;background:#fff5fa;color:#be185d;border-radius:8px;padding:6px 14px;font-weight:bold;font-size:12.5px;cursor:pointer}
 .pg-add:hover{background:#fdecf5}
-.pg-ptabla{width:100%;border-collapse:collapse;margin-top:8px}
+.pg-ptabla{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed}
 .pg-ptabla td{padding:2px 0;vertical-align:top;font-weight:bold;font-size:11pt}
-.pg-ptabla td:nth-child(1){width:58%;padding-right:10px}
-.pg-ptabla.num td:nth-child(1){width:7%;padding-right:0;text-align:center;font-weight:normal}
+.pg-ptabla td:nth-child(2){width:58%;padding-right:10px}
+.pg-pnum{display:none;width:7%;text-align:center;font-weight:normal}
+.pg-ptabla.num .pg-pnum{display:table-cell}
 .pg-ptabla.num td{font-weight:normal}
+.pg-ptabla.num td:nth-child(2){width:53%}
 #pg-ptb{counter-reset:pgp}#pg-ptb tr{counter-increment:pgp}
 .pg-ptabla.num .pg-pnum::before{content:counter(pgp)}
 .pg-ptabla td.pg-px{width:30px;text-align:right}
@@ -523,6 +525,13 @@ body{background:
 .pg-card b{display:block;font-size:14px;color:#1f4e78}
 .pg-card span{display:block;font-size:12px;color:#64748b;margin-top:3px;line-height:1.3}
 .pg-card.blank{border-left-color:#0f8b8d}
+
+/* ===== Salto de página visible (espacio entre una página y otra) ===== */
+.pgx{position:absolute;left:0;right:0;background:#fff}
+.pgx i{position:absolute;left:-18px;right:-18px;background:#dbe3ee;box-shadow:inset 0 8px 8px -8px rgba(0,0,0,.32),inset 0 -8px 8px -8px rgba(0,0,0,.32)}
+.pgx i b{position:absolute;right:26px;top:50%;transform:translateY(-50%);font:bold 10px Arial,sans-serif;color:#64748b;letter-spacing:.04em}
+.pgx-d{position:absolute;left:0;right:0;border-top:2px dashed #8fa3bd}
+.pgx-d span{position:absolute;right:8px;top:-9px;background:#fff;padding:0 8px;font:bold 10px Arial,sans-serif;color:#64748b}
 </style>
 </head>
 <body>
@@ -670,6 +679,7 @@ body{background:
   </div>
   <div class="opt-row">
     <button type="button" class="pm-btn" onclick="pmPersonal()">👥 Elegir personal</button>
+    <button type="button" class="pm-btn" onclick="pmAddFila()" style="background:#fff;color:#15803d;border:1px solid #15803d">+ Agregar persona</button>
     <label><input type="checkbox" id="pm-chk-hor" onchange="pmToggle();save()"> Horarios por día</label>
   </div>
   <div class="pag-row">
@@ -702,6 +712,9 @@ body{background:
     <label id="lbl-chk-dia"><input type="checkbox" id="pg-chk-dia" onchange="pgCambiarEstilo()"> Mostrar día de la semana</label>
     <label>Responsable <input type="text" id="pg-resp" placeholder="Para la tabla con bordes" oninput="save()"></label>
     <button type="button" class="pg-btn" onclick="pgPersonal()">👥 Elegir personal</button>
+    <button type="button" class="pg-btn sec" onclick="pgAddFila()">+ Agregar fila</button>
+    <button type="button" class="pg-btn sec" onclick="pgOrdenar()" title="Ordena por las fechas elegidas con el botón 📅">↕ Ordenar por fecha</button>
+    <button type="button" class="pg-btn sec" onclick="pgAddPersona()">+ Agregar persona</button>
   </div>
   <div class="pag-row">
     <span>Tamaño de página:</span>
@@ -868,7 +881,6 @@ Técnico Supervisor</div>
     <div class="rf pm-body" id="pm-body" contenteditable="true" spellcheck="true" data-ph="El motivo de la presente es para informarle que…" oninput="rfIn(this)"></div>
     <div class="rf pm-hor" id="pm-hor" contenteditable="true" spellcheck="false" data-ph="Miércoles 28/10/2026 Horario de 8:00 A 4:00 P/M" oninput="rfIn(this)" style="display:none"></div>
     <table class="pm-tabla"><tbody id="pm-tb"></tbody></table>
-    <button type="button" class="pm-add no-print" onclick="pmAddFila()">+ Agregar persona</button>
   </div>
   <div id="pm-guias"></div>
 </main>
@@ -892,13 +904,8 @@ Técnico Supervisor</div>
     <div class="rf pg-tit" id="pg-titulo" contenteditable="true" spellcheck="true" data-ph="Título de la programación (opcional)" oninput="rfIn(this)"></div>
     <div class="rf pg-intro" id="pg-intro" contenteditable="true" spellcheck="true" data-ph="Texto de introducción o nota (opcional)" oninput="rfIn(this)"></div>
     <table class="pg-tabla" id="pg-tabla"><thead id="pg-th"></thead><tbody id="pg-tb"></tbody></table>
-    <div class="pg-addrow no-print">
-      <button type="button" class="pg-add" onclick="pgAddFila()">+ Agregar fila</button>
-      <button type="button" class="pg-add" onclick="pgOrdenar()" title="Ordena por las fechas elegidas con el botón 📅">↕ Ordenar por fecha</button>
-    </div>
     <div class="rf pg-ptit" id="pg-ptit" contenteditable="true" spellcheck="true" data-m="1" oninput="rfIn(this)"></div>
     <table class="pg-ptabla" id="pg-ptabla"><tbody id="pg-ptb"></tbody></table>
-    <div class="pg-addrow no-print"><button type="button" class="pg-add" onclick="pgAddPersona()">+ Agregar persona</button></div>
   </div>
   <div id="pg-guias"></div>
 </main>
@@ -1906,19 +1913,24 @@ function resumenHTML(o){
   return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;table-layout:fixed;border-collapse:collapse;margin-top:16px"><colgroup><col><col width="28" style="width:28px"><col width="130" style="width:130px"></colgroup>${h}</table>`;
 }
 function cajaHTML(tit,txt,o,idT,idX){
-  return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:12px"><tr><td bgcolor="#f8fafc" style="border-left:3px solid #1f4e78;background:#f8fafc;padding:8px 12px"><div style="font-weight:bold;font-size:13.5px;color:#1f4e78;text-decoration:underline;margin-bottom:4px">${o?rt(o,idT,tit):esc(tit)}</div><div style="font-size:13px;line-height:1.45">${pbl(o?rt(o,idX,txt):nl(txt))}</div></td></tr></table>`;
+  const BX='border-left:3px solid #1f4e78;background:#f8fafc;padding-left:12px;padding-right:12px;font-size:13px;line-height:1.45';
+  const head=`<div class="pbl" style="${BX};padding-top:8px;padding-bottom:4px;font-weight:bold;font-size:13.5px;color:#1f4e78;text-decoration:underline;break-inside:avoid;page-break-inside:avoid">${o?rt(o,idT,tit):esc(tit)}</div>`;
+  const tail=`<div class="pbl" style="${BX};height:8px;font-size:0;line-height:0;break-inside:avoid;page-break-inside:avoid"></div>`;
+  return `<div style="margin-top:12px">${pbl(o?rt(o,idX,txt):nl(txt),{s:BX,head,tail})}</div>`;
 }
 /* Cada renglón de un texto largo va en su propio bloque "indivisible": el PDF nunca lo parte a la mitad entre dos páginas */
-function pbl(h){
+function pbl(h,opt){
+  opt=opt||{};
+  const S='break-inside:avoid;page-break-inside:avoid'+(opt.s?';'+opt.s:'');
   const t=document.createElement('template');t.innerHTML=String(h||'');
-  const out=[],S='break-inside:avoid;page-break-inside:avoid';let cur=[];
+  const out=[];let cur=[];
   const ser=n=>{const d=document.createElement('div');d.appendChild(n.cloneNode(true));return d.innerHTML};
   const flush=()=>{out.push(`<div class="pbl" style="${S}">${cur.length?cur.join(''):'<br>'}</div>`);cur=[]};
   [...t.content.childNodes].forEach(n=>{
     if(n.nodeType===1&&n.tagName==='BR'){flush();return}
     if(n.nodeType===1&&/^(DIV|P|LI)$/.test(n.tagName)){
       if(cur.length)flush();
-      const c=n.cloneNode(true);c.classList.add('pbl');c.style.breakInside='avoid';c.style.pageBreakInside='avoid';
+      const c=n.cloneNode(true);c.classList.add('pbl');c.style.cssText+=';'+S;
       out.push(c.outerHTML);return;
     }
     if(n.nodeType===3&&n.textContent.indexOf('\n')>=0){
@@ -1927,6 +1939,9 @@ function pbl(h){
     cur.push(ser(n));
   });
   if(cur.length)flush();
+  // el encabezado va pegado al primer renglón (nunca queda solo al final de una página)
+  if(opt.head){if(out.length)out[0]=`<div class="keep" style="break-inside:avoid;page-break-inside:avoid">${opt.head}${out[0]}</div>`;else out.push(opt.head)}
+  if(opt.tail)out.push(opt.tail);
   return out.join('');
 }
 function docInner(o,im){
@@ -1956,7 +1971,7 @@ function docInner(o,im){
   if(o.onComp&&String(o.compTxt||'').trim())h+=cajaHTML(o.compTit,o.compTxt,o,'comp-tit','comp-txt');
   h+=resumenHTML(o);
   if(o.onTerm!==false&&String(o.termTxt||'').trim())
-    h+=`<div class="keep" style="margin-top:16px;break-inside:avoid;page-break-inside:avoid"><div class="pbl" style="font-weight:bold;font-size:13.5px;margin-bottom:4px;break-inside:avoid;page-break-inside:avoid">${rt(o,'term-tit',o.termTit)}</div><div style="font-size:13px;line-height:1.45">${pbl(o.termHtml!=null?limpiaRich(o.termHtml):bold(nl(o.termTxt)))}</div></div>`;
+    h+=`<div style="margin-top:16px;font-size:13px;line-height:1.45">${pbl(o.termHtml!=null?limpiaRich(o.termHtml):bold(nl(o.termTxt)),{head:`<div class="pbl" style="font-weight:bold;font-size:13.5px;margin-bottom:4px;break-inside:avoid;page-break-inside:avoid">${rt(o,'term-tit',o.termTit)}</div>`})}</div>`;
   if(o.onNota&&String(o.notaTxt||'').trim())
     h+=`<div style="margin-top:12px;font-weight:bold;font-size:13px;line-height:1.4">${pbl(rt(o,'nota-txt',o.notaTxt))}</div>`;
   if(String(o.cierre||"").trim())h+=`<p style="margin:20px 0 0 0;font-size:13.5px;line-height:1.4">${nl(o.cierre)}</p>`;
@@ -2276,12 +2291,8 @@ function repCambiarPagina(){
 }
 /* Líneas punteadas donde el PDF cambia de página */
 function repGuias(){
-  const g=$('rp-guias');if(!g||$('vista-reporte').style.display==='none')return;
-  const d=dimPag({pag:$('rp-sel-pag').value,ori:$('rp-sel-ori').value});
-  const ch=(d.H-1.5)*96,top=0.7*96,alto=$('rp-page').offsetHeight-1.5*96;
-  const n=Math.max(0,Math.floor((alto-1)/ch));
-  let h='';for(let k=1;k<=n;k++)h+=`<div class="rp-pb" style="top:${Math.round(top+k*ch)}px"><span>Fin de la página ${k}</span></div>`;
-  g.innerHTML=h;
+  paginarHoja({page:'rp-page',guias:'rp-guias',sheet:'vista-reporte',selPag:'rp-sel-pag',selOri:'rp-sel-ori',units:()=>[...['.rp-head','#rp-dest'].map(q=>$('rp-page').querySelector(q)).filter(Boolean).map(el=>({el})),
+      {el:$('rp-body'),max:.25},{el:$('rp-keep')}]});
 }
 window.addEventListener('resize',()=>{if(modo==='rep'&&$('vista-reporte').style.display!=='none')repAplicarPagina()});
 
@@ -2677,12 +2688,8 @@ function pmCambiarPagina(){
   save();
 }
 function pmGuias(){
-  const g=$('pm-guias');if(!g||$('vista-permiso').style.display==='none')return;
-  const d=dimPag({pag:$('pm-sel-pag').value,ori:$('pm-sel-ori').value});
-  const ch=(d.H-1.5)*96,top=0.7*96,alto=$('pm-page').offsetHeight-1.5*96;
-  const n=Math.max(0,Math.floor((alto-1)/ch));
-  let h='';for(let k=1;k<=n;k++)h+=`<div class="pm-pb" style="top:${Math.round(top+k*ch)}px"><span>Fin de la página ${k}</span></div>`;
-  g.innerHTML=h;
+  paginarHoja({page:'pm-page',guias:'pm-guias',sheet:'vista-permiso',selPag:'pm-sel-pag',selOri:'pm-sel-ori',units:()=>[...['.pm-head','#pm-dest','#pm-body','#pm-hor'].map(q=>$('pm-page').querySelector(q)).filter(Boolean).map(el=>({el})),
+      ...[...$('pm-tb').rows].map(el=>({el}))]});
 }
 window.addEventListener('resize',()=>{if(modo==='perm'&&$('vista-permiso').style.display!=='none')pmAplicarPagina()});
 
@@ -3133,7 +3140,7 @@ function pgPonFilas(filas){
   const est=$('pg-estilo').value,dia=$('pg-chk-dia').checked;
   const t=$('pg-tabla');t.classList.toggle('tb-tabla',est==='tabla');
   const th=est==='tabla'?['#','Persona responsable','Ubicación de agencias','Fechas programadas']:['Ubicación'].concat(dia?['Día']:[],['Fecha','Observaciones']);
-  $('pg-th').innerHTML='<tr>'+th.map(x=>`<th${x==='#'?' class="pg-c-num"':''}>${x}</th>`).join('')+'<th class="pg-x"></th></tr>';
+  $('pg-th').innerHTML=est==='tabla'?'<tr>'+th.map(x=>`<th${x==='#'?' class="pg-c-num"':''}>${x}</th>`).join('')+'<th class="pg-x"></th></tr>':'';
   $('pg-tb').innerHTML=(filas||[]).map(r=>pgFilaHTML(r,est,dia)).join('');
   $('lbl-chk-dia').style.display=est==='tabla'?'none':'';
   $('pg-ptabla').classList.toggle('num',est==='tabla');
@@ -3218,12 +3225,11 @@ function pgCambiarPagina(){
   save();
 }
 function pgGuias(){
-  const g=$('pg-guias');if(!g||$('vista-prog').style.display==='none')return;
-  const d=dimPag({pag:$('pg-sel-pag').value,ori:$('pg-sel-ori').value});
-  const ch=(d.H-1.5)*96,top=0.7*96,alto=$('pg-page').offsetHeight-1.5*96;
-  const n=Math.max(0,Math.floor((alto-1)/ch));
-  let h='';for(let k=1;k<=n;k++)h+=`<div class="pg-pb" style="top:${Math.round(top+k*ch)}px"><span>Fin de la página ${k}</span></div>`;
-  g.innerHTML=h;
+  paginarHoja({page:'pg-page',guias:'pg-guias',sheet:'vista-prog',selPag:'pg-sel-pag',selOri:'pg-sel-ori',units:()=>[...['.pg-head','#pg-dest','#pg-titulo','#pg-intro'].map(q=>$('pg-page').querySelector(q)).filter(Boolean).map(el=>({el})),
+      ...($('pg-th').rows[0]?[{el:$('pg-th').rows[0],keepNext:true}]:[]),
+      ...[...$('pg-tb').rows].map(el=>({el})),
+      {el:$('pg-ptit'),keepNext:true},
+      ...[...$('pg-ptb').rows].map(el=>({el}))]});
 }
 window.addEventListener('resize',()=>{if(modo==='prog'&&$('vista-prog').style.display!=='none')pgAplicarPagina()});
 
@@ -3411,12 +3417,13 @@ function pgDocInner(o,im){
   }
   const P=o.people||[];
   if(P.length){
-    h+=`<div class="keep" style="break-inside:avoid;page-break-inside:avoid"><div style="margin-top:24px;font-weight:bold;${PRE}">${R('pg-ptit')}</div>`;
-    h+=`<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-top:8px">`;
-    h+=P.map((p,i)=>tabla
+    const fila=(p,i)=>tabla
       ?`<tr><td width="7%" style="width:7%;padding:2px 0;vertical-align:top;font-size:11pt;text-align:center">${i+1}</td><td width="53%" style="width:53%;padding:2px 10px 2px 0;vertical-align:top;font-size:11pt;${PRE}">${limpiaRich(p.n||'')}</td><td width="40%" style="width:40%;padding:2px 0;vertical-align:top;font-size:11pt;${PRE}">${limpiaRich(p.d||'')}</td></tr>`
-      :`<tr><td width="58%" style="width:58%;padding:2px 10px 2px 0;vertical-align:top;font-weight:bold;font-size:11pt;${PRE}">${limpiaRich(p.n||'')}</td><td width="42%" style="width:42%;padding:2px 0;vertical-align:top;font-weight:bold;font-size:11pt;${PRE}">${limpiaRich(p.d||'')}</td></tr>`).join('');
-    h+='</table></div>';
+      :`<tr><td width="58%" style="width:58%;padding:2px 10px 2px 0;vertical-align:top;font-weight:bold;font-size:11pt;${PRE}">${limpiaRich(p.n||'')}</td><td width="42%" style="width:42%;padding:2px 0;vertical-align:top;font-weight:bold;font-size:11pt;${PRE}">${limpiaRich(p.d||'')}</td></tr>`;
+    const TB='width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse';
+    // el título va pegado a la primera persona; el resto sigue fila por fila
+    h+=`<div class="keep" style="break-inside:avoid;page-break-inside:avoid"><div style="margin-top:24px;font-weight:bold;${PRE}">${R('pg-ptit')}</div><table ${TB};margin-top:8px">${fila(P[0],0)}</table></div>`;
+    if(P.length>1)h+=`<table ${TB}">${P.slice(1).map((p,i)=>fila(p,i+1)).join('')}</table>`;
   }
   return h+'</div>';
 }
@@ -3576,6 +3583,61 @@ function pgInit(){
   pgPull();
 }
 window.addEventListener('beforeunload',e=>{if(pgSucio){e.preventDefault();e.returnValue=''}});
+</script>
+<script>
+/* =====================================================================
+   Paginación visual de las hojas (reportes, permisos y programaciones):
+   cada bloque que no cabe al final de una página se empuja a la siguiente
+   y se muestra un espacio gris entre las dos hojas, como en Word.
+   ===================================================================== */
+function paginarHoja(c){
+  const page=$(c.page),g=$(c.guias),sh=$(c.sheet);
+  if(!page||!g||!sh||sh.style.display==='none')return;
+  const d=dimPag({pag:$(c.selPag).value,ori:$(c.selOri).value});
+  const cs=getComputedStyle(page),pt=parseFloat(cs.paddingTop),pb=parseFloat(cs.paddingBottom);
+  const H=d.H*96,G=22,ch=H-pt-pb,pitch=H+G,zoom=parseFloat(sh.style.zoom)||1;
+  // 1) volver al diseño natural
+  page.querySelectorAll('[data-pgp]').forEach(el=>{
+    if(el.tagName==='TR')el.querySelectorAll(':scope>td,:scope>th').forEach(td=>{td.style.paddingTop=''});else el.style.marginTop='';
+    el.removeAttribute('data-pgp');
+  });
+  page.style.minHeight='';g.innerHTML='';
+  // hojas muy grandes (se reducen con zoom): solo una línea punteada de referencia
+  if(zoom!==1){
+    const n=Math.max(0,Math.floor((page.offsetHeight-pt-pb-1)/ch));let h='';
+    for(let k=1;k<=n;k++)h+=`<div class="pgx-d" style="top:${Math.round(pt+k*ch)}px"><span>Fin de la página ${k}</span></div>`;
+    g.innerHTML=h;return;
+  }
+  // 2) empujar a la página siguiente lo que no cabe
+  const top0=page.getBoundingClientRect().top;
+  const U=c.units().filter(u=>u.el&&u.el.getClientRects().length);
+  const malos=new Set();
+  U.forEach((u,i)=>{
+    const el=u.el,r=el.getBoundingClientRect(),top=r.top-top0;
+    let bottom=r.bottom-top0;
+    if(u.keepNext&&U[i+1])bottom=U[i+1].el.getBoundingClientRect().bottom-top0;
+    const h=bottom-top;if(h<=1)return;
+    const k=Math.max(0,Math.floor((top-pt+0.5)/pitch)),fin=k*pitch+pt+ch,sig=(k+1)*pitch+pt;
+    if(bottom<=fin+0.5)return;
+    if(h>ch*(u.max||1)){malos.add(k);return}          // no cabe ni en una hoja entera: se parte en el PDF
+    const delta=sig-top;
+    if(el.tagName==='TR')el.querySelectorAll(':scope>td,:scope>th').forEach(td=>{td.style.paddingTop=(parseFloat(getComputedStyle(td).paddingTop)+delta)+'px'});
+    else el.style.marginTop=(parseFloat(getComputedStyle(el).marginTop)+delta)+'px';
+    el.setAttribute('data-pgp','1');
+  });
+  // 3) alto total: siempre hojas completas
+  const fin=page.getBoundingClientRect().bottom-top0;
+  const n=Math.max(1,Math.ceil((fin+G)/pitch));
+  page.style.minHeight=(n*pitch-G)+'px';
+  // 4) espacio entre hojas
+  let h='';
+  for(let k=0;k<n-1;k++){
+    const zt=k*pitch+H-pb;
+    if(malos.has(k))h+=`<div class="pgx-d" style="top:${Math.round(zt)}px"><span>Fin de la página ${k+1}</span></div>`;
+    else h+=`<div class="pgx" style="top:${Math.round(zt)}px;height:${Math.round(pb+G+pt)}px"><i style="top:${Math.round(pb)}px;height:${G}px"><b>Página ${k+1} ▲ ▼ Página ${k+2}</b></i></div>`;
+  }
+  g.innerHTML=h;
+}
 </script>
 
 </body></html>
