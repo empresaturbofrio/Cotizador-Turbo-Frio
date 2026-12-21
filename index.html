@@ -3893,11 +3893,13 @@ async function pgVerPDF(id){
     ir(d2.signedUrl);
   }catch(e){cerrar();alert('No se pudo abrir el PDF: '+nubeMsg(e)+PG_AYUDA)}
 }
+let pgPullErr='';
 async function pgPull(){
   try{
     const ses=await nubeSesion();if(!ses)return;
     const {data,error}=await tfSupabase.from(PG_TABLA).select('prog_id,data').not('data','is',null);
     if(error)throw error;
+    if(pgPullErr){pgPullErr='';pgRenderHist()}
     let l=getPg(),n=0;
     (data||[]).forEach(r=>{
       const c=r.data;if(!c||!c.id)return;
@@ -3907,7 +3909,7 @@ async function pgPull(){
       else if((c.upd||0)>(l[i].upd||0)){l[i]=c;n++}
     });
     if(n){setPg(l);$('cnt-g').textContent=l.length;pgRenderHist()}
-  }catch(e){console.warn('pgPull:',e)}
+  }catch(e){console.warn('pgPull:',e);pgPullErr=(typeof nubeMsg==='function'?nubeMsg(e):String(e&&e.message||e));try{pgRenderHist()}catch(_){}}
 }
 window.addEventListener('focus',()=>pgPull());
 setInterval(()=>{if(!document.hidden)pgPull()},20000);
@@ -3930,6 +3932,7 @@ function pgRenderHist(){
     tr.innerHTML=`<td>${esc(c.iso)}</td><td><strong>${esc(c.destTxt)||'—'}</strong><div style="font-size:11.5px;color:#64748b">${c.nFilas!=null?c.nFilas:(c.filas||[]).length} ubicación(es) · ${c.nPers!=null?c.nPers:(c.people||[]).length} persona(s)</div></td><td>${esc(c.titulo)||'Sin título'}</td><td><button class="btn-open" onclick="pgAbrir('${esc(c.id)}')">Abrir / Editar</button><button class="btn-open" onclick="pgVerPDF('${esc(c.id)}')" title="Abrir el PDF guardado en la nube" style="margin-left:4px">PDF</button><button class="btn-open" onclick="pgDuplicar('${esc(c.id)}')" title="Crear la programación del nuevo mes a partir de esta (sin fechas)" style="margin-left:4px;background:#475569">Duplicar</button><button class="btn-del-h" onclick="pgEliminar('${esc(c.id)}')">X</button></td>`;
     hb.appendChild(tr);
   });
+  if(!hb.children.length)hb.innerHTML=`<tr><td colspan="4" style="text-align:center;padding:22px;color:#64748b">${pgPullErr?'⚠ No se pudieron leer las programaciones de la nube: '+esc(pgPullErr):'No hay programaciones guardadas en este equipo ni en la nube.'}</td></tr>`;
 }
 async function pgEliminar(id){
   if(!await confirmar('¿Eliminar programación?\n\nTambién se borrará su PDF de la nube.'))return;
