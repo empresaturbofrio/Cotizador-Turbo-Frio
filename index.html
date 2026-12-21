@@ -1068,6 +1068,8 @@ Técnico Supervisor</div>
     <h2 style="font-size:18px">Historial de Reportes</h2>
     <div class="hist-tools">
       <input type="text" class="hist-search" id="rp-buscador" placeholder="Buscar título, fecha, destinatario..." oninput="repRenderHist()">
+      <button class="btn-bkp" onclick="bkpExportar('rep')">⬇ Respaldo</button>
+      <button class="btn-bkp" style="background:#475569" onclick="bkpElegir('rep')">⬆ Restaurar</button>
       <button class="btn-bkp" id="btn-rbkp-pdf" style="background:#b91c1c" onclick="repExpBkpPDF()" title="ZIP con un PDF por cada reporte">⬇ Respaldo PDF</button>
     </div>
   </div>
@@ -1081,6 +1083,8 @@ Técnico Supervisor</div>
     <h2 style="font-size:18px">Historial de Permisos</h2>
     <div class="hist-tools">
       <input type="text" class="hist-search" id="pm-buscador" placeholder="Buscar empresa, título, fecha..." oninput="pmRenderHist()">
+      <button class="btn-bkp" onclick="bkpExportar('perm')">⬇ Respaldo</button>
+      <button class="btn-bkp" style="background:#475569" onclick="bkpElegir('perm')">⬆ Restaurar</button>
       <button class="btn-bkp" id="btn-pbkp-pdf" style="background:#b91c1c" onclick="pmExpBkpPDF()" title="ZIP con un PDF por cada permiso">⬇ Respaldo PDF</button>
     </div>
   </div>
@@ -1095,6 +1099,8 @@ Técnico Supervisor</div>
     <div class="hist-tools">
       <select id="pg-mes-f" class="hist-search" style="width:auto" onchange="pgRenderHist()" title="Ver un mes"></select>
       <input type="text" class="hist-search" id="pg-buscador" placeholder="Buscar cliente, título, fecha..." oninput="pgRenderHist()">
+      <button class="btn-bkp" onclick="bkpExportar('prog')">⬇ Respaldo</button>
+      <button class="btn-bkp" style="background:#475569" onclick="bkpElegir('prog')">⬆ Restaurar</button>
       <button class="btn-bkp" id="btn-gbkp-pdf" style="background:#b91c1c" onclick="pgExpBkpPDF()" title="ZIP con un PDF por cada programación">⬇ Respaldo PDF</button>
     </div>
   </div>
@@ -1238,6 +1244,7 @@ Técnico Supervisor</div>
 </section>
 <section class="vp-tab" id="vp-tab-hist">
   <div class="meta">Cada programación guardada aparece aquí. «Abrir» la carga para verla, editarla o imprimirla.</div>
+  <div class="row" style="margin-bottom:10px"><button type="button" onclick="bkpExportarVisitas()">⬇ Respaldo</button><button type="button" onclick="bkpElegir('visitas')">⬆ Restaurar</button></div>
   <div style="overflow:auto"><table class="grid"><thead><tr><th>Programación</th><th>Visitas</th><th>Última modificación</th><th></th></tr></thead><tbody id="vp-hBody"></tbody></table></div>
 </section>
 </div>
@@ -4276,7 +4283,22 @@ async function guardar(){
   if(r.error) return toast('No se pudo guardar: '+r.error.message);
   if(!curId) curId=r.data.id;
   dirty=false; setStatus(); toast('Programación guardada ✔');
+  if(S.prog.length){
+    try{
+      const blob=pdf(true); if(!blob) throw new Error('no se pudo generar (revise la conexión a internet)');
+      const {error}=await sb.storage.from(PG_BUCKET).upload(rutaPDF(curId),blob,{contentType:'application/pdf',upsert:true});
+      if(error) throw error;
+      toast('Programación guardada con su PDF en la nube ✔');
+    }catch(e){ alert('La programación se guardó, pero su PDF NO se subió a la nube:\n'+(e.message||e)); }
+  }
   await cargarHist(); if(!rpSel) rpSel=curId;
+}
+const rutaPDF=id=>`visitas/${id}.pdf`;
+async function verPDF(id){
+  const win=window.open('','_blank');   // se abre antes de esperar, para que el navegador no la bloquee
+  const {data,error}=await sb.storage.from(PG_BUCKET).createSignedUrl(rutaPDF(id),300);
+  if(error){ if(win) win.close(); return toast('No se pudo abrir el PDF. Si es una programación antigua, ábrala y pulse Guardar.'); }
+  if(win) win.location=data.signedUrl; else location.href=data.signedUrl;
 }
 async function confirmarCambios(){
   if(!dirty) return true;
@@ -4336,10 +4358,11 @@ async function renderHist(){
   hist=data=data.filter(p=>p.data&&Array.isArray(p.data.prog)); badge();
   const MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],mk=p=>{const d=new Date(p.updated_at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
   let ult='';
-  $('hBody').innerHTML=data.map(p=>{const k=mk(p);let h='';if(k!==ult){ult=k;const n=data.filter(x=>mk(x)===k).length,[y,m]=k.split('-').map(Number);h=`<tr><td colspan="4" style="background:#e0e7ff;color:#4338ca;font-weight:bold;font-size:14px;padding:10px">📅 ${MN[m-1]} ${y} <span style="font-weight:normal;font-size:12.5px">· ${n} registro${n===1?'':'s'}</span></td></tr>`}return h+`<tr data-id="${p.id}"><td>${esc(p.titulo)}${p.id===curId?' <span class="tag">ABIERTA</span>':''}</td><td>${(p.data.prog||[]).length}</td><td>${new Date(p.updated_at).toLocaleString('es-SV')}</td><td class="sm"><button class="hop">Abrir</button> <button class="hrp">📝 Reportes</button> <button class="icon danger hdx" title="Eliminar">🗑</button></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Aún no hay programaciones guardadas.</td></tr>';
+  $('hBody').innerHTML=data.map(p=>{const k=mk(p);let h='';if(k!==ult){ult=k;const n=data.filter(x=>mk(x)===k).length,[y,m]=k.split('-').map(Number);h=`<tr><td colspan="4" style="background:#e0e7ff;color:#4338ca;font-weight:bold;font-size:14px;padding:10px">📅 ${MN[m-1]} ${y} <span style="font-weight:normal;font-size:12.5px">· ${n} registro${n===1?'':'s'}</span></td></tr>`}return h+`<tr data-id="${p.id}"><td>${esc(p.titulo)}${p.id===curId?' <span class="tag">ABIERTA</span>':''}</td><td>${(p.data.prog||[]).length}</td><td>${new Date(p.updated_at).toLocaleString('es-SV')}</td><td class="sm"><button class="hpdf" title="Abrir el PDF guardado en la nube">PDF</button> <button class="hop">Abrir</button> <button class="hrp">📝 Reportes</button> <button class="icon danger hdx" title="Eliminar">🗑</button></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Aún no hay programaciones guardadas.</td></tr>';
 }
 $('hBody').onclick=async e=>{
   const tr=e.target.closest('tr'); if(!tr||!tr.dataset.id) return; const p=hist.find(x=>x.id===tr.dataset.id); if(!p) return;
+  if(e.target.classList.contains('hpdf')) return verPDF(p.id);
   if(e.target.classList.contains('hrp')){ rpSel=p.id; showTab('rep'); }
   else if(e.target.classList.contains('hop')){
     if(p.id!==curId && !(await confirmarCambios())) return;
@@ -4348,6 +4371,7 @@ $('hBody').onclick=async e=>{
     if(!(await confirmar('¿Eliminar definitivamente «'+p.titulo+'» del historial?\n\nSus reportes quedarán como «sueltos».'))) return;
     const {data:del,error}=await sb.from('programaciones').delete().eq('id',p.id).select('id'); if(error) return toast('Error: '+error.message);
     if(!del||!del.length) return toast('No se pudo eliminar: falta el permiso de borrado en Supabase (ejecute supabase_programaciones_mes.sql).');
+    await sb.storage.from(PG_BUCKET).remove([rutaPDF(p.id)]);
     if(p.id===curId){ S.prog=[]; S.titulo=''; curId=null; opened=false; dirty=false; setStatus(); renderAll(); } renderHist();
   }
 };
@@ -4444,7 +4468,9 @@ function imprimir(){
   const t=document.title; document.title=tit;
   setTimeout(()=>{ fr.contentWindow.focus(); fr.contentWindow.print(); setTimeout(()=>{ fr.remove(); document.title=t; },1500); },350);
 }
-function pdf(){
+function pdf(todo){
+  const antes={...flt}; if(todo===true) Object.assign(flt,{c:'',fr:'',q:'',d:'',h:''});   // al guardar: todas las visitas, sin filtros
+  try{
   const rows=filtered(); if(!rows.length) return toast('No hay visitas para exportar con esos filtros');
   if(!window.jspdf||!window.jspdf.jsPDF) return toast('No se pudo cargar el generador de PDF (se necesita internet). Recargue la página.');
   const [,w,h]=papel(), M=13, d=new jspdf.jsPDF({unit:'mm',format:[w,h],orientation:'portrait'});
@@ -4457,7 +4483,9 @@ function pdf(){
   let prev=null,alt=false; const alts=[];
   const body=rows.map(r=>{ if(r.f!==prev){ alt=!alt; prev=r.f; } alts.push(alt); return [label(r),dayName(r.f),fmt(r.f)]; });
   d.autoTable({startY:y+2,head:[['CLIENTE','DÍA','FECHA']],body,margin:{left:M,right:M,bottom:M},theme:'grid',styles:{fontSize:fs,cellPadding:1.8,lineColor:[154,167,184],lineWidth:.2,textColor:0},headStyles:{fillColor:[11,92,171],textColor:255},didParseCell:k=>{ if(k.section==='body'&&alts[k.row.index]) k.cell.styles.fillColor=[238,243,249]; }});
+  if(todo===true) return d.output('blob');   // para subirlo a la nube
   d.save('programacion-'+iso(new Date())+'.pdf');
+  }finally{ Object.assign(flt,antes); }
 }
 function wordFile(name,body){
   const [,w,h]=papel();
@@ -4518,5 +4546,90 @@ window.VP={enter,reset,view,nueva,guardar,cerrar,limpiar,imprimir,pdf,word,isDir
   h.addEventListener('pointerup',fin);h.addEventListener('pointercancel',fin);
   h.addEventListener('dblclick',()=>{document.documentElement.style.removeProperty('--sbw');try{localStorage.removeItem(K)}catch(e){}window.dispatchEvent(new Event('resize'))});
 })();
+</script>
+<script>
+/* ===== Respaldo y restauración en JSON para las demás secciones ===== */
+const BKP={
+  rep:{nombre:'Reportes',get:getRep,set:setRep,pull:repPull,pinta:repRenderHist,tabla:REP_TABLA,fila:repFila,clave:'rep_id'},
+  perm:{nombre:'Permisos',get:getPm,set:setPm,pull:pmPull,pinta:pmRenderHist,tabla:PM_TABLA,fila:pmFilaNube,clave:'permiso_id'},
+  prog:{nombre:'Programaciones',get:getPg,set:setPg,pull:pgPull,pinta:pgRenderHist,tabla:PG_TABLA,fila:pgFilaNube,clave:'prog_id'}
+};
+const bkpBajar=(nombre,obj)=>descargar(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),`Respaldo_${nombre}_TurboFrio_${hoyISO()}.json`);
+async function bkpExportar(k){
+  const m=BKP[k];
+  await m.pull();   // primero trae lo que guardaron los demás usuarios
+  const items=m.get();
+  if(!items.length){alert('No hay nada que respaldar.');return}
+  bkpBajar(m.nombre,{tipo:k,version:1,items});
+}
+/* trae todas las filas (Supabase entrega como máximo 1000 por consulta) */
+async function bkpTodo(tabla){
+  let l=[];
+  for(let i=0;;i+=1000){
+    const {data,error}=await tfSupabase.from(tabla).select('*').order('id').range(i,i+999);
+    if(error)throw error;
+    l=l.concat(data);
+    if(data.length<1000)return l;
+  }
+}
+async function bkpExportarVisitas(){
+  try{
+    const programaciones=(await bkpTodo('programaciones')).filter(p=>p.data&&Array.isArray(p.data.prog));
+    const reportes=(await bkpTodo('reportes')).filter(r=>r.cliente&&r.fecha);
+    if(!programaciones.length&&!reportes.length){alert('No hay nada que respaldar.');return}
+    bkpBajar('Visitas',{tipo:'visitas',version:1,programaciones,reportes});
+  }catch(e){alert('No se pudo crear el respaldo: '+(e.message||e))}
+}
+function bkpElegir(k){
+  const inp=document.createElement('input');inp.type='file';inp.accept='.json';
+  inp.onchange=async()=>{
+    const f=inp.files[0];if(!f)return;
+    let a;
+    try{a=JSON.parse(await f.text())}catch(e){alert('Archivo inválido');return}
+    if(!a||a.tipo!==k){alert('Este archivo no es un respaldo de esta sección.');return}
+    try{k==='visitas'?await bkpRestaurarVisitas(a):await bkpRestaurar(k,a)}
+    catch(e){alert('No se pudo restaurar: '+(e.message||e))}
+  };
+  inp.click();
+}
+async function bkpRestaurar(k,a){
+  const m=BKP[k],val=(a.items||[]).filter(x=>x&&x.id&&!x.borrada);
+  if(!await confirmar(`El respaldo trae ${val.length} registro(s).\nSe unirán a los actuales (si ya existe, se reemplaza por el del respaldo), también en la nube.\n\n¿Continuar?`))return;
+  const l=m.get();
+  val.forEach(x=>{x.upd=Date.now();const i=l.findIndex(y=>y.id===x.id);i>=0?l[i]=x:l.push(x)});
+  if(!m.set(l)){alert('No se pudo restaurar: el almacenamiento del navegador está lleno.');return}
+  m.pinta();
+  const ses=await nubeSesion();
+  let fallos=ses?0:val.length,motivo=ses?'':'no hay sesión iniciada';
+  if(ses)for(const x of val){
+    const {error}=await tfSupabase.from(m.tabla).upsert(m.fila(x,ses,null),{onConflict:m.clave});
+    if(error){fallos++;motivo=error.message}
+  }
+  alert(`Restaurados ${val.length} en este equipo.`+(fallos?`\n⚠ ${fallos} no se subieron a la nube: ${motivo}`:'\n☁ También en la nube. El PDF se vuelve a crear al abrirlo.'));
+}
+async function bkpRestaurarVisitas(a){
+  if(VP.isDirty()){alert('Primero guarde la programación de visitas que tiene abierta.');return}
+  const progs=a.programaciones||[],reps=a.reportes||[];
+  if(!await confirmar(`El respaldo trae ${progs.length} programación(es) y ${reps.length} reporte(s) de visita.\nLas programaciones que ya existen se reemplazan; de los reportes solo se agregan los que falten.\n\n¿Continuar?`))return;
+  const hayP=new Set((await bkpTodo('programaciones')).map(p=>String(p.id)));
+  const firma=r=>JSON.stringify([r.programacion_id,r.fecha,r.cliente,r.sucursal,r.tipo,r.detalle]);
+  const actuales=await bkpTodo('reportes');
+  const hayR=new Set(actuales.map(r=>String(r.id))),hayF=new Set(actuales.map(firma));
+  let fallos=0,motivo='';
+  const anota=error=>{if(error){fallos++;motivo=error.message}};
+  for(const p of progs){
+    const row={titulo:p.titulo,data:p.data,updated_at:p.updated_at};
+    const t=tfSupabase.from('programaciones');
+    anota((await (hayP.has(String(p.id))?t.update(row).eq('id',p.id):t.insert({id:p.id,...row}))).error);
+  }
+  for(const r of reps){
+    if(hayR.has(String(r.id))||hayF.has(firma(r)))continue;
+    let {error}=await tfSupabase.from('reportes').insert(r);
+    if(error){const {id,...sinId}=r;({error}=await tfSupabase.from('reportes').insert(sinId))}
+    anota(error);
+  }
+  await VP.enter(true);VP.view('hist');
+  alert(fallos?`Restauración incompleta: ${fallos} registro(s) fallaron.\n${motivo}`:'Restauración de visitas terminada.\nPara recrear un PDF, abra la programación y pulse Guardar.');
+}
 </script>
 </body></html>
