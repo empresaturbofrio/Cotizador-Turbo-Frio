@@ -4318,7 +4318,8 @@ $('fFrec').onchange=e=>{ flt.fr=e.target.value; renderProg(); };
 async function renderHist(){
   const {data,error}=await sb.from('programaciones').select('*').order('updated_at',{ascending:false});
   if(error){ $('hBody').innerHTML=`<tr><td colspan="4" class="empty">Error: ${esc(error.message)}</td></tr>`; return; }
-  hist=data=data.filter(p=>p.data&&Array.isArray(p.data.prog)); badge();
+  hist = data.filter(p => p.data && Array.isArray(p.data.prog));
+badge();
   const MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],mk=p=>{const d=new Date(p.updated_at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
   let ult='';
   $('hBody').innerHTML=data.map(p=>{const k=mk(p);let h='';if(k!==ult){ult=k;const n=data.filter(x=>mk(x)===k).length,[y,m]=k.split('-').map(Number);h=`<tr><td colspan="4" style="background:#e0e7ff;color:#4338ca;font-weight:bold;font-size:14px;padding:10px">📅 ${MN[m-1]} ${y} <span style="font-weight:normal;font-size:12.5px">· ${n} registro${n===1?'':'s'}</span></td></tr>`}return h+`<tr data-id="${p.id}"><td>${esc(p.titulo)}${p.id===curId?' <span class="tag">ABIERTA</span>':''}</td><td>${(p.data.prog||[]).length}</td><td>${new Date(p.updated_at).toLocaleString('es-SV')}</td><td class="sm"><button class="hop">Abrir</button> <button class="hrp">📝 Reportes</button> <button class="icon danger hdx" title="Eliminar">🗑</button></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Aún no hay programaciones guardadas.</td></tr>';
