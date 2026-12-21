@@ -625,6 +625,7 @@ body.sb-dragging{cursor:col-resize;user-select:none}
 .vp select.fr{font-size:12px;padding:2px 4px;max-width:120px}
 .vp #vp-tab-prog{--ac:#0b5cab;--acl:#e3effb}
 .vp #vp-tab-add{--ac:#1e8e5a;--acl:#e1f4ea}
+.vp div.hdr{border:1px dashed #0b5cab;border-radius:8px;background:#e3effb;padding:8px 12px;margin-bottom:12px}
 .vp #vp-tab-cat{--ac:#c2570a;--acl:#fdecd9}
 .vp #vp-tab-rep{--ac:#7b3fc4;--acl:#efe6fa}
 .vp #vp-tab-hist{--ac:#0f8b8d;--acl:#dff3f3}
@@ -697,9 +698,9 @@ body.sb-dragging{cursor:col-resize;user-select:none}
     <div class="sb-grp">Visitas programadas</div>
     <button class="nav-btn" id="nav-vprog" onclick="verVista('vprog')"><span class="sb-ic">📅</span><span class="sb-tx">Programación de visitas</span></button>
     <button class="nav-btn" id="nav-vadd" onclick="verVista('vadd')"><span class="sb-ic">➕</span><span class="sb-tx">Agregar visitas</span></button>
-    <button class="nav-btn" id="nav-vcat" onclick="verVista('vcat')"><span class="sb-ic">🏢</span><span class="sb-tx">Clientes y sucursales</span></button>
     <button class="nav-btn" id="nav-vrep" onclick="verVista('vrep')"><span class="sb-ic">📝</span><span class="sb-tx">Reportes de visitas</span></button>
     <button class="nav-btn" id="nav-vhist" onclick="verVista('vhist')"><span class="sb-ic">📚</span><span class="sb-tx">Historial de visitas</span><span class="sb-badge"><span id="cnt-vh">0</span></span></button>
+    <button class="nav-btn" id="nav-vcat" onclick="verVista('vcat')"><span class="sb-ic">🏢</span><span class="sb-tx">Clientes y sucursales</span></button>
   </nav>
 </aside>
 <div id="sb-resize" class="no-print" title="Arrastre para ensanchar o angostar el menú (doble clic: tamaño original)" role="separator" aria-orientation="vertical"></div>
@@ -1111,17 +1112,17 @@ Técnico Supervisor</div>
 </section>
 <div class="vp" id="vista-vis" style="display:none">
 <section class="vp-tab" id="vp-tab-prog">
-  <details class="hdr">
-    <summary>Encabezado del PDF</summary>
+  <div class="hdr">
+    <strong>Encabezado del PDF</strong>
     <div class="row" style="margin-top:10px">
       <label class="f grow">Título<input id="vp-inTitulo"></label>
       <label class="f grow">Nombre / responsable<input id="vp-inEnc"></label>
     </div>
-  </details>
+  </div>
 
   <div class="row">
     <label class="f grow">Cliente<select id="vp-fCliente"></select></label>
-    <label class="f">Frecuencia<select id="vp-fFrec"><option value="">Todas</option><option>MENSUAL</option><option>BIMESTRAL</option><option>TRIMESTRAL</option></select></label>
+    <label class="f">Frecuencia<select id="vp-fFrec"><option value="">Todas</option><option>MENSUAL</option><option>BIMESTRAL</option><option>TRIMESTRAL</option><option>CUATRIMESTRAL</option></select></label>
     <label class="f grow">Buscar<input id="vp-fQ" placeholder="sucursal, día, fecha…"></label>
     <label class="f">Desde<input type="date" id="vp-fDesde"></label>
     <label class="f">Hasta<input type="date" id="vp-fHasta"></label>
@@ -1157,17 +1158,7 @@ Técnico Supervisor</div>
 
 
 <section class="vp-tab" id="vp-tab-add">
-  <details class="hdr" open><summary>📘 Ejemplo de cómo llenar la programación</summary>
-    <ol style="margin:8px 0 6px;padding-left:20px">
-      <li>Elige el cliente, por ejemplo <b>ALMAPA</b>.</li>
-      <li>Marca las sucursales que se visitarán.</li>
-      <li>Elige una fecha (ej. <b>15-12-2026</b>) y pulsa <b>Añadir fecha</b>. Puedes añadir varias.</li>
-      <li>Pulsa <b>Agregar a la programación</b>: las visitas aparecen en la pestaña Programación.</li>
-      <li>Al terminar, pulsa <b>💾 Guardar</b> (barra superior). Nada se guarda hasta que lo hagas.</li>
-    </ol>
-    <table class="grid" style="max-width:520px"><thead><tr><th>Cliente / Sucursal</th><th>Día</th><th>Fecha</th></tr></thead>
-    <tbody><tr><td>ALMAPA - SUCURSAL 1</td><td class="day">MARTES</td><td>15-DIC-2026</td></tr></tbody></table>
-  </details>
+  
   <div class="row">
     <label class="f grow">1. Cliente<select id="vp-aCliente"></select></label>
     <label class="f grow">¿No está? Nuevo cliente
@@ -1201,6 +1192,7 @@ Técnico Supervisor</div>
 
 
 <section class="vp-tab" id="vp-tab-cat">
+  <div class="meta">☁ Los cambios se guardan solos; no necesita abrir una programación.</div>
   <div class="cols">
     <div class="panel">
       <h3>Clientes</h3>
@@ -1226,7 +1218,7 @@ Técnico Supervisor</div>
       <label class="f grow">¿Qué se hizo? (describe el tipo de visita)<input id="vp-rDet" placeholder="Ej. Limpieza de condensadores, cambio de compresor…"></label>
       <label class="f">Reportes recibidos<input type="number" min="0" id="vp-rCant" value="1" style="width:120px"></label></div>
     <div class="row" style="margin-top:10px"><div class="grow" style="min-width:260px">
-      <div class="row" style="justify-content:space-between;align-items:center"><strong style="font-size:12.5px;color:var(--muted)">👷 Técnicos que asistieron</strong><span><button class="qbtn" id="vp-rTecAll" type="button">Todos</button> <button class="qbtn" id="vp-rTecNone" type="button">Ninguno</button></span></div>
+      <div class="row" style="justify-content:space-between;align-items:center"><strong style="font-size:12.5px;color:var(--muted)">👷 Técnicos que asistieron <small>(× elimina de la lista)</small></strong><span><button class="qbtn" id="vp-rTecAll" type="button">Todos</button> <button class="qbtn" id="vp-rTecNone" type="button">Ninguno</button></span></div>
       <div class="checks" id="vp-rTecs" style="max-height:170px"></div>
       <div class="row" style="flex-wrap:nowrap"><input id="vp-rTecNew" class="grow" placeholder="Otro técnico que no está en la lista"><button id="vp-rTecNewBtn" type="button">Agregar</button></div>
     </div>
@@ -1244,8 +1236,8 @@ Técnico Supervisor</div>
 </section>
 <section class="vp-tab" id="vp-tab-hist">
   <div class="meta">Cada programación guardada aparece aquí. «Abrir» la carga para verla, editarla o imprimirla.</div>
-  <div class="row" style="margin-bottom:10px"><button type="button" onclick="bkpExportarVisitas()">⬇ Respaldo</button><button type="button" onclick="bkpElegir('visitas')">⬆ Restaurar</button></div>
-  <div style="overflow:auto"><table class="grid"><thead><tr><th>Programación</th><th>Visitas</th><th>Última modificación</th><th></th></tr></thead><tbody id="vp-hBody"></tbody></table></div>
+  <div class="row" style="margin-bottom:10px"><button type="button" onclick="bkpExportarVisitas()">⬇ Respaldo JSON</button><button type="button" onclick="VP.respaldoPDF()">⬇ Respaldo PDF</button><button type="button" onclick="bkpElegir('visitas')">⬆ Restaurar</button></div>
+  <div style="overflow:auto"><table class="grid"><thead><tr><th>Programación</th><th>Visitas</th><th>Última modificación</th><th>En la nube</th><th></th></tr></thead><tbody id="vp-hBody"></tbody></table></div>
 </section>
 </div>
 </div>
@@ -4073,7 +4065,7 @@ function filtered(){
   const q = norm(flt.q).trim();
   return S.prog.map((r,i)=>({r,i})).filter(({r})=>{
     if(flt.c && r.c !== flt.c) return false;
-    if(flt.fr && (S.freq||{})[r.c] !== flt.fr) return false;
+    if(flt.fr && frq(r.c,r.s) !== flt.fr) return false;
     if(flt.d && r.f < flt.d) return false;
     if(flt.h && r.f > flt.h) return false;
     if(q){
@@ -4099,7 +4091,7 @@ function renderProg(){
   for(const r of rows){
     html += `<tr data-id="${r.id}"${r.f!==prev?' class="newdate"':''}>
       <td class="sm"><input type="checkbox" class="rs" ${ui.sel.has(r.id)?'checked':''}></td>
-      <td>${esc(label(r))}${(S.freq||{})[r.c]?` <span class="tag" data-t="${S.freq[r.c]}">${S.freq[r.c]}</span>`:''}</td>
+      <td>${esc(label(r))}${frq(r.c,r.s)?` <span class="tag" data-t="${frq(r.c,r.s)}">${frq(r.c,r.s)}</span>`:''}</td>
       <td class="day">${dayName(r.f)}</td>
       <td class="sm"><input type="date" class="rd" value="${r.f}"></td>
       <td class="sm"><button class="icon rr" title="Registrar reporte de esta visita">📝</button> <button class="icon danger rx" title="Eliminar">🗑</button></td></tr>`;
@@ -4192,10 +4184,10 @@ $('aGo').onclick = () => {
 function renderCat(){
   const names = [...S.clientes].sort(cmp);
   if(!names.includes(ui.catClient)) ui.catClient = names[0] || '';
-  $('cList').innerHTML = names.map(c=>`<li class="${c===ui.catClient?'sel':''}" data-c="${esc(c)}"><span class="n">${esc(c)}</span><small>${sucOf(c).length}</small>${frSel(c)}<button class="icon" data-act="ren" title="Renombrar">✎</button><button class="icon danger" data-act="del" title="Eliminar">🗑</button></li>`).join('');
+  $('cList').innerHTML = names.map(c=>`<li class="${c===ui.catClient?'sel':''}" data-c="${esc(c)}"><span class="n">${esc(c)}</span><small>${sucOf(c).length}</small><button class="icon" data-act="ren" title="Renombrar">✎</button><button class="icon danger" data-act="del" title="Eliminar">🗑</button></li>`).join('');
   $('sTitle').textContent = ui.catClient ? 'Sucursales de ' + ui.catClient : 'Sucursales';
   const ss = sucOf(ui.catClient);
-  $('sList').innerHTML = ss.map(s=>`<li data-s="${esc(s)}"><span class="n" style="cursor:default">${esc(s)}</span><button class="icon" data-act="ren" title="Renombrar">✎</button><button class="icon danger" data-act="del" title="Eliminar">🗑</button></li>`).join('') || '<li class="meta">Sin sucursales.</li>';
+  $('sList').innerHTML = ss.map(s=>`<li data-s="${esc(s)}"><span class="n" style="cursor:default">${esc(s)}</span>${frSel(ui.catClient,s)}<button class="icon" data-act="ren" title="Renombrar">✎</button><button class="icon danger" data-act="del" title="Eliminar">🗑</button></li>`).join('') || '<li class="meta">Sin sucursales.</li>';
 }
 $('cList').onclick = async e => {
   if(e.target.tagName==='SELECT') return; const li = e.target.closest('li'); if(!li) return; const c = li.dataset.c; const act = e.target.dataset.act;
@@ -4203,7 +4195,7 @@ $('cList').onclick = async e => {
     const n = ((await pedir('Renombrar cliente','Nuevo nombre del cliente:', c))||'').trim().replace(/\s+/g,' ').toUpperCase();
     if(!n || n===c) return;
     if(S.clientes.some(x=>x!==c && norm(x)===norm(n))) return toast('Ya existe un cliente con ese nombre');
-    S.clientes = S.clientes.map(x=>x===c?n:x); if(S.freq&&S.freq[c]){S.freq[n]=S.freq[c];delete S.freq[c];} S.sucursales.forEach(x=>{if(x.c===c)x.c=n}); S.prog.forEach(x=>{if(x.c===c)x.c=n});
+    S.clientes = S.clientes.map(x=>x===c?n:x); sucOf(c).forEach(x=>moverFrec(c,x,n,x)); S.sucursales.forEach(x=>{if(x.c===c)x.c=n}); S.prog.forEach(x=>{if(x.c===c)x.c=n});
     if(flt.c===c) flt.c=n; if(ui.addClient===c) ui.addClient=n; ui.catClient=n; save(); renderAll(); toast('Cliente renombrado');
   } else if(act==='del'){
     const n = S.prog.filter(r=>r.c===c).length;
@@ -4213,12 +4205,12 @@ $('cList').onclick = async e => {
   } else { ui.catClient = c; renderCat(); }
 };
 $('sList').onclick = async e => {
-  const li = e.target.closest('li[data-s]'); if(!li) return; const s = li.dataset.s; const act = e.target.dataset.act;
+  const li = e.target.closest('li[data-s]'); if(!li || e.target.tagName==='SELECT') return; const s = li.dataset.s; const act = e.target.dataset.act;
   if(act==='ren'){
     const n = ((await pedir('Renombrar sucursal','Nuevo nombre de la sucursal:', s))||'').trim().replace(/\s+/g,' ').toUpperCase();
     if(!n || n===s) return;
     if(S.sucursales.some(x=>x.c===ui.catClient && x.s!==s && norm(x.s)===norm(n))) return toast('Ya existe esa sucursal');
-    S.sucursales.forEach(x=>{if(x.c===ui.catClient && x.s===s) x.s=n}); S.prog.forEach(x=>{if(x.c===ui.catClient && x.s===s) x.s=n});
+    moverFrec(ui.catClient,s,ui.catClient,n); S.sucursales.forEach(x=>{if(x.c===ui.catClient && x.s===s) x.s=n}); S.prog.forEach(x=>{if(x.c===ui.catClient && x.s===s) x.s=n});
     save(); renderAll(); toast('Sucursal renombrada (también en la programación)');
   } else if(act==='del'){
     const n = S.prog.filter(r=>r.c===ui.catClient && r.s===s).length;
@@ -4260,12 +4252,36 @@ $('fileImport').onchange = e => {
 const sb=tfSupabase;   // misma conexión y misma sesión que el cotizador
 let opened=false, curId=null, dirty=false, hist=[], reps=[];
 const TIPOS=['MANTENIMIENTO','INSTALACIÓN','PROYECTO','OTRO SERVICIO','EMERGENCIA','OTRO'];
-const FREQS=['MENSUAL','BIMESTRAL','TRIMESTRAL'];
+const FREQS=['MENSUAL','BIMESTRAL','TRIMESTRAL','CUATRIMESTRAL'];
 const PAPELES=[['Carta (8,5 x 11 pulg.)',215.9,279.4],['A4 (210 x 297 mm)',210,297],['Oficio 9 (215 x 315 mm)',215,315],['8,5 x 13 pulg.',215.9,330.2],['México-Oficio (8,5 x 13,4 pulg.)',215.9,340.4],['Legal (8,5 x 14 pulg.)',215.9,355.6],['Ejecutivo (7,25 x 10,5 pulg.)',184.2,266.7],['Sobre #10 (4,125 x 9,5 pulg.)',104.8,241.3],['8 x 10 pulg.',203.2,254],['5 x 7 pulg.',127,177.8],['4 x 6 pulg.',101.6,152.4],['3,5 x 5 pulg.',88.9,127],['A6 (105 x 148 mm)',105,148]];
-const frSel=c=>`<select class="fr" title="Frecuencia de visita"><option value="">Sin frecuencia</option>${FREQS.map(f=>`<option ${(S.freq||{})[c]===f?'selected':''}>${f}</option>`).join('')}</select>`;
+const frSel=(c,x)=>`<select class="fr" title="Frecuencia de visita"><option value="">Sin frecuencia</option>${FREQS.map(f=>`<option ${frq(c,x)===f?'selected':''}>${f}</option>`).join('')}</select>`;
 
 /* guardado manual: nada se guarda hasta pulsar el botón 💾 Guardar de la barra superior */
-function save(){ dirty=true; setStatus(); }
+function save(){ if(opened) dirty=true; setStatus(); catSave(); }
+const BK='visitas', BKR='reportes-visitas';
+const frq=(c,x)=>(S.freq||{})[c+'|'+x]||'';
+function moverFrec(c,x,c2,x2){ const f=frq(c,x); if(f){ delete S.freq[c+'|'+x]; S.freq[c2+'|'+x2]=f; } }
+let catOk=false, catPrev='', catCola=Promise.resolve();
+const catDe=o=>({clientes:o.clientes,sucursales:o.sucursales,freq:o.freq||{},tecnicos:o.tecnicos||[]});
+function catSave(){
+  if(!catOk) return; const t=JSON.stringify(catDe(S)); if(t===catPrev) return; catPrev=t;
+  catCola=catCola.then(async()=>{
+    const {error}=await sb.storage.from(BK).upload('catalogo.json',new Blob([t],{type:'application/json'}),{contentType:'application/json',upsert:true,cacheControl:'0'});
+    if(error){ catPrev=''; toast('NO se guardó en la nube: '+error.message); } else toast('Guardado automáticamente ☁');
+  }).catch(()=>{ catPrev=''; toast('Sin conexión: el cambio no se guardó'); });
+}
+async function catLoad(){
+  catOk=false;
+  const {data,error}=await sb.storage.from(BK).createSignedUrl('catalogo.json',60);
+  let c=null;
+  if(data){ const x=await fetch(data.signedUrl,{cache:'no-store'}); if(x.ok) c=await x.json(); else return toast('No se pudo leer el catálogo de la nube'); }
+  else if(!/object not found/i.test(error.message)) return toast('Catálogo en la nube no disponible (¿ejecutó supabase_visitas.sql?): '+error.message);
+  if(c) Object.assign(S,c);
+  S.freq=S.freq||{};
+  Object.keys(S.freq).filter(k=>!k.includes('|')).forEach(k=>{ sucOf(k).forEach(x=>S.freq[k+'|'+x]=S.freq[k]); delete S.freq[k]; });
+  if(!S.tecnicos) S.tecnicos=(typeof pmGetPersonal==='function'?pmGetPersonal():[]).map(p=>p.n);
+  catPrev=c?JSON.stringify(catDe(S)):''; catOk=true; catSave();
+}
 function statusSet(t,c){ const st=$g('st-save'); if(modo==='vis'){ st.textContent=t; st.style.color=c; } else ESTADO.vis={t,c}; }
 function setStatus(){
   if(!opened) statusSet('Visitas: sin programación abierta (abra una del Historial o pulse + Nueva)','#475569');
@@ -4286,17 +4302,18 @@ async function guardar(){
   if(S.prog.length){
     try{
       const blob=pdf(true); if(!blob) throw new Error('no se pudo generar (revise la conexión a internet)');
-      const {error}=await sb.storage.from(PG_BUCKET).upload(rutaPDF(curId),blob,{contentType:'application/pdf',upsert:true});
+      const {error}=await sb.storage.from(BK).upload(rutaPDF(curId),blob,{contentType:'application/pdf',upsert:true});
       if(error) throw error;
       toast('Programación guardada con su PDF en la nube ✔');
     }catch(e){ alert('La programación se guardó, pero su PDF NO se subió a la nube:\n'+(e.message||e)); }
   }
-  await cargarHist(); if(!rpSel) rpSel=curId;
+  await cargarHist(); if(!rpSel) rpSel=curId; showTab('hist');
 }
-const rutaPDF=id=>`visitas/${id}.pdf`;
+const rutaPDF=id=>`programaciones/${id}.pdf`;
 async function verPDF(id){
   const win=window.open('','_blank');   // se abre antes de esperar, para que el navegador no la bloquee
-  const {data,error}=await sb.storage.from(PG_BUCKET).createSignedUrl(rutaPDF(id),300);
+  let {data,error}=await sb.storage.from(BK).createSignedUrl(rutaPDF(id),300);
+  if(error) ({data,error}=await sb.storage.from('programaciones-pdf').createSignedUrl(`visitas/${id}.pdf`,300));   // PDF antiguos
   if(error){ if(win) win.close(); return toast('No se pudo abrir el PDF. Si es una programación antigua, ábrala y pulse Guardar.'); }
   if(win) win.location=data.signedUrl; else location.href=data.signedUrl;
 }
@@ -4309,7 +4326,7 @@ async function nueva(){
   if(!(await confirmarCambios())) return;
   const t=await pedir('Nueva programación','Título de la nueva programación:','PROGRAMACIÓN TURBO FRIO MES DE ');
   if(t===null) return;
-  S={titulo:t.trim().toUpperCase(),encargado:S.encargado,clientes:S.clientes,sucursales:S.sucursales,freq:S.freq||{},prog:[]};
+  S={titulo:t.trim().toUpperCase(),encargado:S.encargado,clientes:S.clientes,sucursales:S.sucursales,freq:S.freq||{},tecnicos:S.tecnicos,prog:[]};
   curId=null; dirty=true; opened=true; ui.sel.clear(); renderAll(); setStatus(); showTab('add');
   toast('Programación en blanco (clientes y frecuencias se conservan). Agrega visitas y pulsa Guardar.');
 }
@@ -4335,6 +4352,7 @@ async function enter(force){
     if(error) toast('Error al cargar: '+error.message);
     const base=(data&&data.length&&data[0].data)?data[0].data:fresh();
     S={titulo:'',encargado:base.encargado||'',clientes:base.clientes||SEED.clientes,sucursales:base.sucursales||SEED.sucursales,freq:base.freq||{},prog:[]}; curId=null; dirty=false; opened=false;
+    await catLoad();
     const r=await sb.from('reportes').select('*').order('fecha',{ascending:false}).limit(2000);
     reps=(r.data||[]).filter(x=>x.fecha&&x.cliente);
     await cargarHist(); rpSel=curId||''; renderAll(); renderRep(); setStatus();
@@ -4342,23 +4360,24 @@ async function enter(force){
   }finally{ entering=false; }
 }
 function reset(){   // al cerrar sesión no queda nada en pantalla
-  S=fresh(); curId=null; dirty=false; opened=false; hist=[]; reps=[]; rpSel=''; ready=false; ui.sel.clear();
+  catOk=false; S=fresh(); curId=null; dirty=false; opened=false; hist=[]; reps=[]; rpSel=''; ready=false; ui.sel.clear();
   renderAll(); renderRep(); badge(); setStatus();
 }
 
 /* ---- pestañas extra ---- */
 const showTab=k=>verVista('v'+k);   // las pestañas ahora son entradas del menú lateral
-$('cList').addEventListener('change',e=>{ if(!e.target.classList.contains('fr')) return; const c=e.target.closest('li').dataset.c; S.freq=S.freq||{}; e.target.value?S.freq[c]=e.target.value:delete S.freq[c]; save(); renderProg(); });
+$('sList').addEventListener('change',e=>{ if(!e.target.classList.contains('fr')) return; const k=ui.catClient+'|'+e.target.closest('li').dataset.s; S.freq=S.freq||{}; e.target.value?S.freq[k]=e.target.value:delete S.freq[k]; save(); renderProg(); });
 $('fFrec').onchange=e=>{ flt.fr=e.target.value; renderProg(); };
 
 /* ---- historial ---- */
 async function renderHist(){
   const {data,error}=await sb.from('programaciones').select('*').order('updated_at',{ascending:false});
-  if(error){ $('hBody').innerHTML=`<tr><td colspan="4" class="empty">Error: ${esc(error.message)}</td></tr>`; return; }
+  if(error){ $('hBody').innerHTML=`<tr><td colspan="5" class="empty">Error: ${esc(error.message)}</td></tr>`; return; }
+  const l=await sb.storage.from(BK).list('programaciones',{limit:1000}), conPDF=new Set((l.data||[]).map(f=>f.name));
   hist=data=data.filter(p=>p.data&&Array.isArray(p.data.prog)); badge();
   const MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],mk=p=>{const d=new Date(p.updated_at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
   let ult='';
-  $('hBody').innerHTML=data.map(p=>{const k=mk(p);let h='';if(k!==ult){ult=k;const n=data.filter(x=>mk(x)===k).length,[y,m]=k.split('-').map(Number);h=`<tr><td colspan="4" style="background:#e0e7ff;color:#4338ca;font-weight:bold;font-size:14px;padding:10px">📅 ${MN[m-1]} ${y} <span style="font-weight:normal;font-size:12.5px">· ${n} registro${n===1?'':'s'}</span></td></tr>`}return h+`<tr data-id="${p.id}"><td>${esc(p.titulo)}${p.id===curId?' <span class="tag">ABIERTA</span>':''}</td><td>${(p.data.prog||[]).length}</td><td>${new Date(p.updated_at).toLocaleString('es-SV')}</td><td class="sm"><button class="hpdf" title="Abrir el PDF guardado en la nube">PDF</button> <button class="hop">Abrir</button> <button class="hrp">📝 Reportes</button> <button class="icon danger hdx" title="Eliminar">🗑</button></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Aún no hay programaciones guardadas.</td></tr>';
+  $('hBody').innerHTML=data.map(p=>{const k=mk(p);let h='';if(k!==ult){ult=k;const n=data.filter(x=>mk(x)===k).length,[y,m]=k.split('-').map(Number);h=`<tr><td colspan="5" style="background:#e0e7ff;color:#4338ca;font-weight:bold;font-size:14px;padding:10px">📅 ${MN[m-1]} ${y} <span style="font-weight:normal;font-size:12.5px">· ${n} registro${n===1?'':'s'}</span></td></tr>`}return h+`<tr data-id="${p.id}"><td>${esc(p.titulo)}${p.id===curId?' <span class="tag">ABIERTA</span>':''}</td><td>${(p.data.prog||[]).length}</td><td>${new Date(p.updated_at).toLocaleString('es-SV')}</td><td>${conPDF.has(p.id+'.pdf')?'☁ Guardada con PDF':'☁ Guardada'}</td><td class="sm"><button class="hpdf" title="Abrir el PDF guardado en la nube">PDF</button> <button class="hop">Abrir</button> <button class="hrp">📝 Reportes</button> <button class="icon danger hdx" title="Eliminar">🗑</button></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">Aún no hay programaciones guardadas.</td></tr>';
 }
 $('hBody').onclick=async e=>{
   const tr=e.target.closest('tr'); if(!tr||!tr.dataset.id) return; const p=hist.find(x=>x.id===tr.dataset.id); if(!p) return;
@@ -4366,12 +4385,12 @@ $('hBody').onclick=async e=>{
   if(e.target.classList.contains('hrp')){ rpSel=p.id; showTab('rep'); }
   else if(e.target.classList.contains('hop')){
     if(p.id!==curId && !(await confirmarCambios())) return;
-    S=JSON.parse(JSON.stringify(p.data)); S.freq=S.freq||{}; curId=p.id; dirty=false; opened=true; ui.sel.clear(); renderAll(); setStatus(); showTab('prog');
+    S={...JSON.parse(JSON.stringify(p.data)),...JSON.parse(JSON.stringify(catDe(S)))}; curId=p.id; dirty=false; opened=true; ui.sel.clear(); renderAll(); setStatus(); showTab('prog');
   } else if(e.target.classList.contains('hdx')){
     if(!(await confirmar('¿Eliminar definitivamente «'+p.titulo+'» del historial?\n\nSus reportes quedarán como «sueltos».'))) return;
     const {data:del,error}=await sb.from('programaciones').delete().eq('id',p.id).select('id'); if(error) return toast('Error: '+error.message);
     if(!del||!del.length) return toast('No se pudo eliminar: falta el permiso de borrado en Supabase (ejecute supabase_programaciones_mes.sql).');
-    await sb.storage.from(PG_BUCKET).remove([rutaPDF(p.id)]);
+    await sb.storage.from(BK).remove([rutaPDF(p.id)]);
     if(p.id===curId){ S.prog=[]; S.titulo=''; curId=null; opened=false; dirty=false; setStatus(); renderAll(); } renderHist();
   }
 };
@@ -4410,7 +4429,7 @@ function renderRep(){
 const repsF=()=>{ const c=$('rfCli').value,t=$('rfTipo').value,d=$('rfD').value,h=$('rfH').value; return reps.filter(r=>(rpSel==='__none'?!r.programacion_id:r.programacion_id===rpSel)&&(!c||r.cliente===c)&&(!t||r.tipo===t)&&(!d||r.fecha>=d)&&(!h||r.fecha<=h)); };
 function renderRepList(){
   const L=repsF();
-  $('rBody').innerHTML=L.map(r=>`<tr data-id="${r.id}"><td class="sm">${fmt(r.fecha)}</td><td>${esc(r.sucursal||r.cliente)}</td><td><span class="tag" data-t="${esc(r.tipo)}">${esc(r.tipo)}</span></td><td>${esc(r.detalle||'')}</td><td>${r.cantidad}</td><td>${esc(tecTxt(r))}</td><td>${esc(r.notas||'')}</td><td class="sm"><button class="icon danger rdx" title="Eliminar">🗑</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Sin reportes con esos filtros.</td></tr>';
+  $('rBody').innerHTML=L.map(r=>`<tr data-id="${r.id}"><td class="sm">${fmt(r.fecha)}</td><td>${esc(r.sucursal||r.cliente)}</td><td><span class="tag" data-t="${esc(r.tipo)}">${esc(r.tipo)}</span></td><td>${esc(r.detalle||'')}</td><td>${r.cantidad}</td><td>${esc(tecTxt(r))}</td><td>${esc(r.notas||'')}</td><td class="sm"><button class="icon rpdf" title="Ver PDF en la nube">📄</button> <button class="icon danger rdx" title="Eliminar">🗑</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Sin reportes con esos filtros.</td></tr>';
   $('rMeta').textContent=`${L.length} visita(s) registrada(s) · ${L.reduce((a,r)=>a+(+r.cantidad||0),0)} reporte(s) recibido(s) · ${L.reduce((a,r)=>a+(+r.cant_tecnicos||0),0)} asistencia(s) de técnicos`;
 }
 ['rCli'].forEach(i=>$(i).onchange=renderRep);
@@ -4419,14 +4438,17 @@ $('rGo').onclick=async()=>{
   const o={programacion_id:rpSel==='__none'?null:rpSel,fecha:$('rFecha').value,cliente:$('rCli').value,sucursal:$('rSuc').value||null,tipo:$('rTipo').value,detalle:$('rDet').value.trim()||null,cantidad:Math.max(0,parseInt($('rCant').value)||0),notas:$('rNota').value.trim()||null,tecnicos:[...tec.sel],cant_tecnicos:Math.max(0,parseInt($('rNTec').value)||0)};
   if(!o.fecha||!o.cliente) return toast('Elige cliente y fecha');
   const {data,error}=await sb.from('reportes').insert(o).select().single(); if(error) return toast('Error: '+error.message);
+  await subirRep(data);
   reps.push(data); reps.sort((a,b)=>b.fecha.localeCompare(a.fecha));
   $('rDet').value=''; $('rNota').value=''; $('rCant').value=1; renderRepList(); renderVis(); toast('Reporte guardado ✔');
 };
 $('rBody').onclick=async e=>{
+  if(e.target.classList.contains('rpdf')) return verRep(e.target.closest('tr').dataset.id);
   if(!e.target.classList.contains('rdx')) return; const id=e.target.closest('tr').dataset.id;
   if(!(await confirmar('¿Eliminar este reporte?'))) return;
   const {error}=await sb.from('reportes').delete().eq('id',id); if(error) return toast('Error: '+error.message);
-  reps=reps.filter(r=>r.id!==id); renderRepList(); renderVis();
+  await sb.storage.from(BKR).remove([id+'.pdf']);
+  reps=reps.filter(r=>String(r.id)!==id); renderRepList(); renderVis();
 };
 $('progBody').addEventListener('click',e=>{
   if(!e.target.classList.contains('rr')) return; const r=S.prog.find(x=>x.id===e.target.closest('tr').dataset.id); if(!r) return;
@@ -4434,16 +4456,19 @@ $('progBody').addEventListener('click',e=>{
 });
 
 /* ---- técnicos que asistieron a la visita ---- */
-const tec={sel:new Set(),extra:[]};
+const tec={sel:new Set()};
 function tecTxt(r){const n=Array.isArray(r.tecnicos)?r.tecnicos:[];return String(r.cant_tecnicos||n.length||0)+(n.length?' · '+n.join(', '):'')}
-const tecLista=()=>[...new Set((typeof pmGetPersonal==='function'?pmGetPersonal():[]).map(p=>p.n).concat(tec.extra))];
+const tecLista=()=>S.tecnicos||[];
 function renderTec(){
-  $('rTecs').innerHTML=tecLista().map(n=>`<label><input type="checkbox" data-n="${esc(n)}" ${tec.sel.has(n)?'checked':''}>${esc(n)}</label>`).join('')||'<span class="meta">No hay técnicos en la lista.</span>';
+  $('rTecs').innerHTML=tecLista().map(n=>`<label><input type="checkbox" data-n="${esc(n)}" ${tec.sel.has(n)?'checked':''}>${esc(n)} <button type="button" class="icon danger tdel" data-x="${esc(n)}" title="Eliminar de la lista">×</button></label>`).join('')||'<span class="meta">No hay técnicos en la lista.</span>';
 }
+$('rTecs').onclick=async e=>{ const n=e.target.dataset.x; if(n==null) return; e.preventDefault();
+  if(!(await confirmar(`¿Eliminar a ${n} de la lista de técnicos?\nLos reportes ya guardados no cambian.`))) return;
+  S.tecnicos=S.tecnicos.filter(x=>x!==n); tec.sel.delete(n); $('rNTec').value=tec.sel.size; catSave(); renderTec(); };
 $('rTecs').onchange=e=>{const n=e.target.dataset.n;if(n==null)return;e.target.checked?tec.sel.add(n):tec.sel.delete(n);$('rNTec').value=tec.sel.size};
 $('rTecAll').onclick=()=>{tecLista().forEach(n=>tec.sel.add(n));renderTec();$('rNTec').value=tec.sel.size};
 $('rTecNone').onclick=()=>{tec.sel.clear();renderTec();$('rNTec').value=0};
-$('rTecNewBtn').onclick=()=>{const n=$('rTecNew').value.trim().replace(/\s+/g,' ').toUpperCase();if(!n)return;if(!tecLista().includes(n))tec.extra.push(n);tec.sel.add(n);$('rTecNew').value='';renderTec();$('rNTec').value=tec.sel.size};
+$('rTecNewBtn').onclick=()=>{const n=$('rTecNew').value.trim().replace(/\s+/g,' ').toUpperCase();if(!n)return;if(!tecLista().includes(n))S.tecnicos=[...tecLista(),n];catSave();tec.sel.add(n);$('rTecNew').value='';renderTec();$('rNTec').value=tec.sel.size};
 $('rTecNew').onkeydown=e=>{if(e.key==='Enter')$('rTecNewBtn').click()};
 
 /* ---- papel, impresión, PDF y Word ---- */
@@ -4500,6 +4525,38 @@ $('rWord').onclick=()=>{
   wordFile('reportes-visitas-'+iso(new Date()),`<h1>REPORTES DE VISITAS - TURBO FRIO</h1><div class="pm">${esc($('rMeta').textContent)}</div><table><tr><th>FECHA</th><th>CLIENTE / SUCURSAL</th><th>TIPO</th><th>DETALLE</th><th>REPORTES</th><th>TÉCNICOS</th><th>NOTAS</th></tr>${rows}</table>`);
 };
 
+/* ---- PDF de reportes y respaldo completo en PDF ---- */
+const CAB=['FECHA','CLIENTE / SUCURSAL','TIPO','DETALLE','REPORTES','TÉCNICOS','NOTAS'];
+const filaRep=r=>[fmt(r.fecha),r.sucursal||r.cliente,r.tipo,r.detalle||'',String(r.cantidad),tecTxt(r),r.notas||''];
+function pdfRep(r){
+  const d=new jspdf.jsPDF({unit:'mm',format:'letter'});
+  d.setFontSize(14); d.text('REPORTE DE VISITA - TURBO FRIO',14,16);
+  d.autoTable({startY:22,theme:'grid',body:CAB.map((c,i)=>[c,filaRep(r)[i]]),columnStyles:{0:{fontStyle:'bold',cellWidth:45}}});
+  return d.output('blob');
+}
+async function subirRep(r){
+  try{ const {error}=await sb.storage.from(BKR).upload(r.id+'.pdf',pdfRep(r),{contentType:'application/pdf',upsert:true}); if(error) throw error; return true; }
+  catch(e){ alert('El reporte se guardó, pero su PDF NO se subió:\n'+(e.message||e)); return false; }
+}
+async function verRep(id){
+  const win=window.open('','_blank'), firmar=()=>sb.storage.from(BKR).createSignedUrl(id+'.pdf',300);
+  let {data}=await firmar();
+  if(!data && await subirRep(reps.find(r=>String(r.id)===id))) ({data}=await firmar());   // reportes anteriores: se crea ahora
+  if(!data){ if(win) win.close(); return toast('No se pudo abrir el PDF'); }
+  if(win) win.location=data.signedUrl; else location.href=data.signedUrl;
+}
+async function respaldoPDF(){
+  if(!await cargarHist()) return toast('No se pudo leer el historial');
+  const q=await sb.from('reportes').select('*').order('fecha',{ascending:false}).limit(5000);
+  if(q.error) return toast('Error: '+q.error.message);
+  const d=new jspdf.jsPDF({unit:'mm',format:'letter',orientation:'landscape'});
+  let y=14; const tabla=(t,head,body)=>{ if(y>180){d.addPage();y=14} d.setFontSize(12); d.text(t,14,y); d.autoTable({startY:y+3,head:[head],body,styles:{fontSize:8}}); y=d.lastAutoTable.finalY+10; };
+  hist.forEach(p=>tabla(p.titulo,['CLIENTE / SUCURSAL','DÍA','FECHA'],p.data.prog.map(v=>[label(v),dayName(v.f),fmt(v.f)])));
+  tabla('REPORTES DE VISITA',CAB,q.data.filter(r=>r.cliente&&r.fecha).map(filaRep));
+  tabla('CLIENTES Y SUCURSALES',['CLIENTE','SUCURSAL','FRECUENCIA'],S.sucursales.map(x=>[x.c,x.s,frq(x.c,x.s)]));
+  d.save('Respaldo_Visitas_'+iso(new Date())+'.pdf');
+}
+
 /* ---------- arranque ---------- */
 function renderAll(){ $('inTitulo').value = S.titulo||''; $('inEnc').value = S.encargado||''; renderProg(); renderAdd(); renderCat(); }
 renderAll();
@@ -4530,7 +4587,7 @@ function view(v){
 }
 
 /* ---- API que usa el resto del cotizador ---- */
-window.VP={enter,reset,view,nueva,guardar,cerrar,limpiar,imprimir,pdf,word,isDirty:()=>dirty};
+window.VP={respaldoPDF,catalogo:()=>catDe(S),ponerCatalogo:c=>{Object.assign(S,c);catSave();renderAll()},enter,reset,view,nueva,guardar,cerrar,limpiar,imprimir,pdf,word,isDirty:()=>dirty};
 })();
 </script>
 <script>
@@ -4577,7 +4634,7 @@ async function bkpExportarVisitas(){
     const programaciones=(await bkpTodo('programaciones')).filter(p=>p.data&&Array.isArray(p.data.prog));
     const reportes=(await bkpTodo('reportes')).filter(r=>r.cliente&&r.fecha);
     if(!programaciones.length&&!reportes.length){alert('No hay nada que respaldar.');return}
-    bkpBajar('Visitas',{tipo:'visitas',version:1,programaciones,reportes});
+    bkpBajar('Visitas',{tipo:'visitas',version:1,programaciones,reportes,catalogo:VP.catalogo()});
   }catch(e){alert('No se pudo crear el respaldo: '+(e.message||e))}
 }
 function bkpElegir(k){
@@ -4608,6 +4665,7 @@ async function bkpRestaurar(k,a){
   alert(`Restaurados ${val.length} en este equipo.`+(fallos?`\n⚠ ${fallos} no se subieron a la nube: ${motivo}`:'\n☁ También en la nube. El PDF se vuelve a crear al abrirlo.'));
 }
 async function bkpRestaurarVisitas(a){
+  if(a.catalogo && await confirmar('¿Restaurar también clientes, sucursales, frecuencias y técnicos?\nReemplaza la lista actual.')) VP.ponerCatalogo(a.catalogo);
   if(VP.isDirty()){alert('Primero guarde la programación de visitas que tiene abierta.');return}
   const progs=a.programaciones||[],reps=a.reportes||[];
   if(!await confirmar(`El respaldo trae ${progs.length} programación(es) y ${reps.length} reporte(s) de visita.\nLas programaciones que ya existen se reemplazan; de los reportes solo se agregan los que falten.\n\n¿Continuar?`))return;
