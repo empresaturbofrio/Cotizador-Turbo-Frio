@@ -350,7 +350,11 @@ body{background:
   #e7edf4}
 #app-body{flex:1 1 auto;min-height:0;display:flex;align-items:stretch}
 #app-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
-#sidebar{flex:none;width:236px;margin:14px 0 14px 14px;padding:14px 12px 18px;background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(15,40,80,.14);overflow-y:auto;overflow-x:hidden;border-top:4px solid #c0392b}
+#sidebar{flex:none;width:var(--sbw,236px);margin:14px 0 14px 14px;padding:14px 12px 18px;background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(15,40,80,.14);overflow-y:auto;overflow-x:hidden;border-top:4px solid #c0392b}
+#sb-resize{flex:none;width:12px;margin:14px 0;cursor:col-resize;position:relative;touch-action:none;user-select:none}
+#sb-resize::after{content:"";position:absolute;left:4px;top:50%;width:4px;height:48px;margin-top:-24px;border-radius:4px;background:#b6c3d4;transition:background .12s,height .12s}
+#sb-resize:hover::after,#sb-resize.drag::after{background:#0b5cab;height:80px;margin-top:-40px}
+body.sb-dragging{cursor:col-resize;user-select:none}
 .sb-logo{text-align:center;padding:2px 4px 10px;border-bottom:1px solid #e8edf3;margin-bottom:6px}
 .sb-logo img{max-width:100%;max-height:78px}
 .sb-grp{font-size:11px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin:16px 8px 5px}
@@ -375,6 +379,7 @@ body{background:
 #top-static .tabsrow:not(:has(.opts-toggle:not([style*="none"]))){margin-top:0}
 @media(max-width:900px){
   #app-body{flex-direction:column}
+  #sb-resize{display:none}
   #sidebar{width:auto;margin:8px 10px 0;padding:6px;border-top-width:3px;overflow-x:auto;overflow-y:hidden}
   .sb-logo,.sb-grp{display:none}
   .sb-nav{display:flex;gap:4px}
@@ -512,6 +517,12 @@ body{background:
 #pg-guias{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none}
 .pg-pb{position:absolute;left:0;right:0;border-top:2px dashed #8fa3bd}
 .pg-pb span{position:absolute;right:8px;top:-9px;background:#fff;padding:0 8px;font:bold 10px Arial,sans-serif;color:#64748b}
+
+/* La hoja del editor ocupa el mismo espacio que el PDF: sin bordes de edición ni columnas de botones que ensanchen o alarguen el contenido */
+#vista-prog .rf:not(.pg-lbl){border-width:0!important}
+#vista-prog .pg-tabla tr,#vista-prog .pg-ptabla tr{position:relative}
+#vista-prog .pg-tabla td.pg-x,#vista-prog .pg-tabla th.pg-x{position:absolute;right:-88px;top:0;width:auto;height:auto}
+#vista-prog .pg-ptabla td.pg-px{position:absolute;right:-34px;top:0;width:auto}
 
 /* ===== Programaciones guardadas ===== */
 #vista-proghist{border-top-color:#4338ca}
@@ -691,6 +702,7 @@ body{background:
     <button class="nav-btn" id="nav-vhist" onclick="verVista('vhist')"><span class="sb-ic">📚</span><span class="sb-tx">Historial de visitas</span><span class="sb-badge"><span id="cnt-vh">0</span></span></button>
   </nav>
 </aside>
+<div id="sb-resize" class="no-print" title="Arrastre para ensanchar o angostar el menú (doble clic: tamaño original)" role="separator" aria-orientation="vertical"></div>
 <div id="app-main">
 <div id="top-static">
 <div class="tabsrow nav-tabs no-print">
@@ -4318,8 +4330,7 @@ $('fFrec').onchange=e=>{ flt.fr=e.target.value; renderProg(); };
 async function renderHist(){
   const {data,error}=await sb.from('programaciones').select('*').order('updated_at',{ascending:false});
   if(error){ $('hBody').innerHTML=`<tr><td colspan="4" class="empty">Error: ${esc(error.message)}</td></tr>`; return; }
-  hist = data.filter(p => p.data && Array.isArray(p.data.prog));
-badge();
+  hist=data=data.filter(p=>p.data&&Array.isArray(p.data.prog)); badge();
   const MN=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],mk=p=>{const d=new Date(p.updated_at);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
   let ult='';
   $('hBody').innerHTML=data.map(p=>{const k=mk(p);let h='';if(k!==ult){ult=k;const n=data.filter(x=>mk(x)===k).length,[y,m]=k.split('-').map(Number);h=`<tr><td colspan="4" style="background:#e0e7ff;color:#4338ca;font-weight:bold;font-size:14px;padding:10px">📅 ${MN[m-1]} ${y} <span style="font-weight:normal;font-size:12.5px">· ${n} registro${n===1?'':'s'}</span></td></tr>`}return h+`<tr data-id="${p.id}"><td>${esc(p.titulo)}${p.id===curId?' <span class="tag">ABIERTA</span>':''}</td><td>${(p.data.prog||[]).length}</td><td>${new Date(p.updated_at).toLocaleString('es-SV')}</td><td class="sm"><button class="hop">Abrir</button> <button class="hrp">📝 Reportes</button> <button class="icon danger hdx" title="Eliminar">🗑</button></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Aún no hay programaciones guardadas.</td></tr>';
@@ -4489,6 +4500,20 @@ function view(v){
 
 /* ---- API que usa el resto del cotizador ---- */
 window.VP={enter,reset,view,nueva,guardar,cerrar,limpiar,imprimir,pdf,word,isDirty:()=>dirty};
+})();
+</script>
+<script>
+(function(){
+  const h=document.getElementById('sb-resize'),sb=document.getElementById('sidebar');if(!h||!sb)return;
+  const MIN=150,MAX=420,K='tf_sbw';
+  const set=w=>{w=Math.max(MIN,Math.min(MAX,Math.round(w)));document.documentElement.style.setProperty('--sbw',w+'px');return w};
+  try{const v=parseInt(localStorage.getItem(K));if(v)set(v)}catch(e){}
+  let x0=0,w0=0;
+  h.addEventListener('pointerdown',e=>{x0=e.clientX;w0=sb.getBoundingClientRect().width;h.setPointerCapture(e.pointerId);h.classList.add('drag');document.body.classList.add('sb-dragging')});
+  h.addEventListener('pointermove',e=>{if(!h.classList.contains('drag'))return;set(w0+e.clientX-x0)});
+  const fin=e=>{if(!h.classList.contains('drag'))return;h.classList.remove('drag');document.body.classList.remove('sb-dragging');try{localStorage.setItem(K,String(Math.round(sb.getBoundingClientRect().width)))}catch(_){}window.dispatchEvent(new Event('resize'))};
+  h.addEventListener('pointerup',fin);h.addEventListener('pointercancel',fin);
+  h.addEventListener('dblclick',()=>{document.documentElement.style.removeProperty('--sbw');try{localStorage.removeItem(K)}catch(e){}window.dispatchEvent(new Event('resize'))});
 })();
 </script>
 </body></html>
